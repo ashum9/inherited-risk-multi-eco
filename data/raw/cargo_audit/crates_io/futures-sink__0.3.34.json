@@ -1,0 +1,9 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/futures-sink/0.3.34/dependencies",
+  "retrieved_at": "2026-12-07T15:09:28Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": []
+  }
+}

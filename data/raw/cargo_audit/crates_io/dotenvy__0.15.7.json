@@ -1,0 +1,46 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/dotenvy/0.15.7/dependencies",
+  "retrieved_at": "2026-12-07T15:09:06Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 6126910,
+        "version_id": 756327,
+        "crate_id": "once_cell",
+        "req": "^1.16.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 6126911,
+        "version_id": 756327,
+        "crate_id": "tempfile",
+        "req": "^3.3.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 6126909,
+        "version_id": 756327,
+        "crate_id": "clap",
+        "req": "^3.2",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

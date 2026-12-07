@@ -1,0 +1,61 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/errno/0.3.15/dependencies",
+  "retrieved_at": "2026-12-07T15:09:23Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 43466131,
+        "version_id": 3796251,
+        "crate_id": "libc",
+        "req": "^0.2",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(target_os=\"hermit\")",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 43466132,
+        "version_id": 3796251,
+        "crate_id": "libc",
+        "req": "^0.2",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(target_os=\"wasi\")",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 43466133,
+        "version_id": 3796251,
+        "crate_id": "libc",
+        "req": "^0.2",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(unix)",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 43466134,
+        "version_id": 3796251,
+        "crate_id": "windows-sys",
+        "req": ">=0.52, <0.62",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "Win32_Foundation",
+          "Win32_System_Diagnostics_Debug"
+        ],
+        "target": "cfg(windows)",
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

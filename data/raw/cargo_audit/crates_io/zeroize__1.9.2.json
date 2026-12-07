@@ -1,0 +1,46 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/zeroize/1.9.2/dependencies",
+  "retrieved_at": "2026-12-07T15:10:30Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 44201079,
+        "version_id": 3855212,
+        "crate_id": "criterion",
+        "req": "^0.7",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(any(unix, windows))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 44201077,
+        "version_id": 3855212,
+        "crate_id": "serde",
+        "req": "^1",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 44201078,
+        "version_id": 3855212,
+        "crate_id": "zeroize_derive",
+        "req": "^1.5",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

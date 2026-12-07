@@ -1,0 +1,340 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/tokio/1.41.0/dependencies",
+  "retrieved_at": "2026-12-07T15:08:52Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 12391715,
+        "version_id": 1310911,
+        "crate_id": "async-stream",
+        "req": "^0.3",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391728,
+        "version_id": 1310911,
+        "crate_id": "backtrace",
+        "req": "^0.3.58",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(tokio_taskdump)",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 12391716,
+        "version_id": 1310911,
+        "crate_id": "futures",
+        "req": "^0.3.0",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "async-await"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391732,
+        "version_id": 1310911,
+        "crate_id": "libc",
+        "req": "^0.2.149",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(unix)",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391721,
+        "version_id": 1310911,
+        "crate_id": "loom",
+        "req": "^0.7",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "futures",
+          "checkpoint"
+        ],
+        "target": "cfg(loom)",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391727,
+        "version_id": 1310911,
+        "crate_id": "mio-aio",
+        "req": "^0.9.0",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "tokio"
+        ],
+        "target": "cfg(target_os = \"freebsd\")",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391717,
+        "version_id": 1310911,
+        "crate_id": "mockall",
+        "req": "^0.11.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391733,
+        "version_id": 1310911,
+        "crate_id": "nix",
+        "req": "^0.29.0",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "aio",
+          "fs",
+          "socket"
+        ],
+        "target": "cfg(unix)",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391713,
+        "version_id": 1310911,
+        "crate_id": "pin-project-lite",
+        "req": "^0.2.11",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 12391724,
+        "version_id": 1310911,
+        "crate_id": "proptest",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(not(target_family = \"wasm\"))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391722,
+        "version_id": 1310911,
+        "crate_id": "rand",
+        "req": "^0.8.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391725,
+        "version_id": 1310911,
+        "crate_id": "socket2",
+        "req": "^0.5.5",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(not(target_family = \"wasm\"))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391726,
+        "version_id": 1310911,
+        "crate_id": "tempfile",
+        "req": "^3.1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(not(target_family = \"wasm\"))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391718,
+        "version_id": 1310911,
+        "crate_id": "tokio-stream",
+        "req": "^0.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391719,
+        "version_id": 1310911,
+        "crate_id": "tokio-test",
+        "req": "^0.4.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391720,
+        "version_id": 1310911,
+        "crate_id": "wasm-bindgen-test",
+        "req": "^0.3.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(all(target_family = \"wasm\", not(target_os = \"wasi\")))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391735,
+        "version_id": 1310911,
+        "crate_id": "windows-sys",
+        "req": "^0.52",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "Win32_Foundation",
+          "Win32_Security_Authorization"
+        ],
+        "target": "cfg(windows)",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12391710,
+        "version_id": 1310911,
+        "crate_id": "bytes",
+        "req": "^1.0.0",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 12391730,
+        "version_id": 1310911,
+        "crate_id": "libc",
+        "req": "^0.2.149",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(unix)",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 12391711,
+        "version_id": 1310911,
+        "crate_id": "mio",
+        "req": "^1.0.1",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 12391712,
+        "version_id": 1310911,
+        "crate_id": "parking_lot",
+        "req": "^0.12.0",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 12391731,
+        "version_id": 1310911,
+        "crate_id": "signal-hook-registry",
+        "req": "^1.1.1",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(unix)",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 12391723,
+        "version_id": 1310911,
+        "crate_id": "socket2",
+        "req": "^0.5.5",
+        "optional": true,
+        "default_features": true,
+        "features": [
+          "all"
+        ],
+        "target": "cfg(not(target_family = \"wasm\"))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 12391714,
+        "version_id": 1310911,
+        "crate_id": "tokio-macros",
+        "req": "~2.4.0",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 12391729,
+        "version_id": 1310911,
+        "crate_id": "tracing",
+        "req": "^0.1.29",
+        "optional": true,
+        "default_features": false,
+        "features": [
+          "std"
+        ],
+        "target": "cfg(tokio_unstable)",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 12391734,
+        "version_id": 1310911,
+        "crate_id": "windows-sys",
+        "req": "^0.52",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(windows)",
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

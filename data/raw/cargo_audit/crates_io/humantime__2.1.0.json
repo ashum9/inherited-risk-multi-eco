@@ -1,0 +1,46 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/humantime/2.1.0/dependencies",
+  "retrieved_at": "2026-12-07T15:09:03Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 2014267,
+        "version_id": 327060,
+        "crate_id": "chrono",
+        "req": "^0.4",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 2014268,
+        "version_id": 327060,
+        "crate_id": "rand",
+        "req": "^0.6",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 2014269,
+        "version_id": 327060,
+        "crate_id": "time",
+        "req": "^0.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      }
+    ]
+  }
+}

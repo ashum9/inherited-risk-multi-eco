@@ -1,0 +1,9 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/windows_aarch64_msvc/0.52.6/dependencies",
+  "retrieved_at": "2026-12-07T15:10:25Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": []
+  }
+}

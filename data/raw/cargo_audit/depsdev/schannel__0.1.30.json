@@ -1,0 +1,58 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/schannel/versions/0.1.30:dependencies",
+  "retrieved_at": "2026-12-07T15:10:00Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "schannel",
+          "version": "0.1.30"
+        },
+        "bundled": false,
+        "relation": "SELF",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "windows-link",
+          "version": "0.2.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "windows-sys",
+          "version": "0.61.2"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      }
+    ],
+    "edges": [
+      {
+        "fromNode": 0,
+        "toNode": 2,
+        "requirement": "^0.61"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 2,
+        "requirement": "^0.61"
+      },
+      {
+        "fromNode": 2,
+        "toNode": 1,
+        "requirement": "^0.2.1"
+      }
+    ],
+    "error": ""
+  }
+}

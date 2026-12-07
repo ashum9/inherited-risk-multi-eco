@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/tokio-native-tls/versions/0.3.1:dependencies",
+  "retrieved_at": "2026-12-07T15:10:12Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "security_framework/^0.2: no candidates found"
+  }
+}

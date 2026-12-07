@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="458" viewBox="0 0 780 458" role="img" aria-label="deps.dev vs true runtime dependencies on Cargo crates">
+  <rect width="100%" height="100%" fill="#ffffff" rx="8"/>
+  <text x="24" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#111827">Cargo Dependency Counts: deps.dev Tree vs. True Runtime (cargo tree --edges normal)</text>
+  <rect x="24" y="46" width="14" height="14" fill="#d97706" rx="2"/>
+  <text x="44" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#374151">deps.dev :dependencies (includes root dev &amp; optional edges)</text>
+  <rect x="420" y="46" width="14" height="14" fill="#059669" rx="2"/>
+  <text x="440" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#374151">Runtime (cargo tree --edges normal, default features)</text>
+  <line x1="24" y1="70" x2="756" y2="70" stroke="#f3f4f6" stroke-width="1"/>
+  <text x="24" y="94" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="600" fill="#111827">serde@1.0.200</text>
+  <rect x="210" y="80" width="29" height="15" fill="#d97706" rx="3"/>
+  <text x="247" y="92" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#92400e">5</text>
+  <rect x="210" y="99" width="2" height="15" fill="#059669" rx="3"/>
+  <text x="220" y="111" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#065f46">0</text>
+  <line x1="24" y1="126" x2="756" y2="126" stroke="#f3f4f6" stroke-width="1"/>
+  <text x="24" y="150" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="600" fill="#111827">humantime@2.1.0</text>
+  <rect x="210" y="136" width="329" height="15" fill="#d97706" rx="3"/>
+  <text x="547" y="148" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#92400e">56</text>
+  <rect x="210" y="155" width="2" height="15" fill="#059669" rx="3"/>
+  <text x="220" y="167" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#065f46">0</text>
+  <line x1="24" y1="182" x2="756" y2="182" stroke="#f3f4f6" stroke-width="1"/>
+  <text x="24" y="206" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="600" fill="#111827">dotenvy@0.15.7</text>
+  <rect x="210" y="192" width="170" height="15" fill="#d97706" rx="3"/>
+  <text x="388" y="204" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#92400e">29</text>
+  <rect x="210" y="211" width="2" height="15" fill="#059669" rx="3"/>
+  <text x="220" y="223" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#065f46">0</text>
+  <line x1="24" y1="238" x2="756" y2="238" stroke="#f3f4f6" stroke-width="1"/>
+  <text x="24" y="262" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="600" fill="#111827">pulldown-cmark@0.11.0</text>
+  <rect x="210" y="248" width="423" height="15" fill="#d97706" rx="3"/>
+  <text x="641" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#92400e">72</text>
+  <rect x="210" y="267" width="35" height="15" fill="#059669" rx="3"/>
+  <text x="253" y="279" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#065f46">6</text>
+  <line x1="24" y1="294" x2="756" y2="294" stroke="#f3f4f6" stroke-width="1"/>
+  <text x="24" y="318" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="600" fill="#111827">proc-macro2@1.0.107</text>
+  <rect x="210" y="304" width="88" height="15" fill="#d97706" rx="3"/>
+  <text x="306" y="316" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#92400e">15</text>
+  <rect x="210" y="323" width="6" height="15" fill="#059669" rx="3"/>
+  <text x="224" y="335" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#065f46">1</text>
+  <line x1="24" y1="350" x2="756" y2="350" stroke="#f3f4f6" stroke-width="1"/>
+  <text x="24" y="374" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="600" fill="#111827">ring@0.17.14</text>
+  <rect x="210" y="360" width="347" height="15" fill="#d97706" rx="3"/>
+  <text x="565" y="372" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#92400e">59</text>
+  <rect x="210" y="379" width="24" height="15" fill="#059669" rx="3"/>
+  <text x="242" y="391" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#065f46">4</text>
+  <text x="24" y="444" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6b7280">Source: data/cargo_audit_summary.json (checked 2026-12-07; 4 of 10 crates omitted here because deps.dev returned "no candidates found").</text>
+</svg>

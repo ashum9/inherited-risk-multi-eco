@@ -1,0 +1,164 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:1d888976-9d1a-436c-821c-a07ff25ecbaf",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-07T19:49:19+05:30",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "14ad1b2fea411279",
+      "type": "file",
+      "name": "Cargo.lock",
+      "version": "sha256:f854c279e12880f713dac5459417ef71d3786bce7b7e3d0403a4b2971304e7a5"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "97d8958a17a3dee1",
+      "type": "library",
+      "name": "bear-synthetic-probe",
+      "version": "0.1.0",
+      "cpe": "cpe:2.3:a:bear-synthetic-probe_project:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic-probe_project:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic-probe:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic-probe:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic_probe:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic_probe:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:cargo/humantime@2.1.0?package-id=0e0f6dbf21e5b2f8",
+      "type": "library",
+      "name": "humantime",
+      "version": "2.1.0",
+      "cpe": "cpe:2.3:a:humantime_project:humantime:2.1.0:*:*:*:*:rust:*:*",
+      "purl": "pkg:cargo/humantime@2.1.0",
+      "externalReferences": [
+        {
+          "url": "registry+https://github.com/rust-lang/crates.io-index",
+          "type": "distribution"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:humantime:humantime:2.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "c6bea2c24af05bc1",
+      "type": "file",
+      "name": "/Cargo.lock",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "2fa525b11eea5ca3034c3c00d13a1d28e55cd715"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f854c279e12880f713dac5459417ef71d3786bce7b7e3d0403a4b2971304e7a5"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "97d8958a17a3dee1",
+      "dependsOn": [
+        "pkg:cargo/humantime@2.1.0?package-id=0e0f6dbf21e5b2f8"
+      ]
+    }
+  ]
+}

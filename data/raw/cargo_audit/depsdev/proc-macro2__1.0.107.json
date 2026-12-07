@@ -1,0 +1,273 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/proc-macro2/versions/1.0.107:dependencies",
+  "retrieved_at": "2026-12-07T15:09:55Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "proc-macro2",
+          "version": "1.0.107"
+        },
+        "bundled": false,
+        "relation": "SELF",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "cfg-if",
+          "version": "1.0.5"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "crossbeam-deque",
+          "version": "0.8.8"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "crossbeam-epoch",
+          "version": "0.9.21"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "crossbeam-utils",
+          "version": "0.8.23"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "either",
+          "version": "1.19.0"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "filetime",
+          "version": "0.2.29"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "flate2",
+          "version": "1.1.11"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "libc",
+          "version": "0.2.191"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "quote",
+          "version": "1.0.47"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "rayon",
+          "version": "1.12.0"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "rayon-core",
+          "version": "1.13.0"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "rustversion",
+          "version": "1.0.23"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "tar",
+          "version": "0.4.40"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "unicode-ident",
+          "version": "1.0.27"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "xattr",
+          "version": "1.1.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      }
+    ],
+    "edges": [
+      {
+        "fromNode": 0,
+        "toNode": 7,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 9,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 10,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 12,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 13,
+        "requirement": "^0.4"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 14,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 2,
+        "toNode": 3,
+        "requirement": "^0.9.17"
+      },
+      {
+        "fromNode": 2,
+        "toNode": 4,
+        "requirement": "^0.8.18"
+      },
+      {
+        "fromNode": 3,
+        "toNode": 4,
+        "requirement": "^0.8.18"
+      },
+      {
+        "fromNode": 6,
+        "toNode": 1,
+        "requirement": "^1.0.0"
+      },
+      {
+        "fromNode": 6,
+        "toNode": 8,
+        "requirement": "^0.2.27"
+      },
+      {
+        "fromNode": 9,
+        "toNode": 0,
+        "requirement": "^1.0.80"
+      },
+      {
+        "fromNode": 10,
+        "toNode": 5,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 10,
+        "toNode": 11,
+        "requirement": "^1.13.0"
+      },
+      {
+        "fromNode": 11,
+        "toNode": 2,
+        "requirement": "^0.8.1"
+      },
+      {
+        "fromNode": 11,
+        "toNode": 4,
+        "requirement": "^0.8.0"
+      },
+      {
+        "fromNode": 13,
+        "toNode": 6,
+        "requirement": "^0.2.8"
+      },
+      {
+        "fromNode": 13,
+        "toNode": 8,
+        "requirement": "^0.2"
+      },
+      {
+        "fromNode": 13,
+        "toNode": 15,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 15,
+        "toNode": 8,
+        "requirement": "^0.2.147"
+      }
+    ],
+    "error": ""
+  }
+}

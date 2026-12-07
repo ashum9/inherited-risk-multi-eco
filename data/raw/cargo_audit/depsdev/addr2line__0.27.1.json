@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/addr2line/versions/0.27.1:dependencies",
+  "retrieved_at": "2026-12-07T15:09:10Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "object/^0.40.0: no candidates found"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/addr2line/0.27.1/dependencies",
+  "retrieved_at": "2026-12-07T15:09:10Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 32360323,
+        "version_id": 2908233,
+        "crate_id": "backtrace",
+        "req": "^0.3.13",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 32360324,
+        "version_id": 2908233,
+        "crate_id": "criterion",
+        "req": "^0.8.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 32360325,
+        "version_id": 2908233,
+        "crate_id": "findshlibs",
+        "req": "^0.10",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 32360317,
+        "version_id": 2908233,
+        "crate_id": "gimli",
+        "req": "^0.34.0",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "read"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32360326,
+        "version_id": 2908233,
+        "crate_id": "libtest-mimic",
+        "req": "^0.8.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 32360313,
+        "version_id": 2908233,
+        "crate_id": "clap",
+        "req": "^4.3.21",
+        "optional": true,
+        "default_features": true,
+        "features": [
+          "wrap_help"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32360315,
+        "version_id": 2908233,
+        "crate_id": "cpp_demangle",
+        "req": "^0.5",
+        "optional": true,
+        "default_features": false,
+        "features": [
+          "alloc"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32360316,
+        "version_id": 2908233,
+        "crate_id": "fallible-iterator",
+        "req": "^0.3.0",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32360318,
+        "version_id": 2908233,
+        "crate_id": "memmap2",
+        "req": "^0.9.4",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32360319,
+        "version_id": 2908233,
+        "crate_id": "object",
+        "req": "^0.40.0",
+        "optional": true,
+        "default_features": false,
+        "features": [
+          "read",
+          "compression"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32360320,
+        "version_id": 2908233,
+        "crate_id": "rustc-demangle",
+        "req": "^0.1",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32360312,
+        "version_id": 2908233,
+        "crate_id": "rustc-std-workspace-alloc",
+        "req": "^1.0.0",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32360314,
+        "version_id": 2908233,
+        "crate_id": "rustc-std-workspace-core",
+        "req": "^1.0.0",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32360321,
+        "version_id": 2908233,
+        "crate_id": "smallvec",
+        "req": "^1",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32360322,
+        "version_id": 2908233,
+        "crate_id": "typed-arena",
+        "req": "^2",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

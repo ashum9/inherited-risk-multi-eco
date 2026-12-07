@@ -1,0 +1,98 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/openssl-macros/versions/0.1.1:dependencies",
+  "retrieved_at": "2026-12-07T15:09:50Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "openssl-macros",
+          "version": "0.1.1"
+        },
+        "bundled": false,
+        "relation": "SELF",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "proc-macro2",
+          "version": "1.0.107"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "quote",
+          "version": "1.0.47"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "syn",
+          "version": "2.0.119"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "unicode-ident",
+          "version": "1.0.27"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      }
+    ],
+    "edges": [
+      {
+        "fromNode": 0,
+        "toNode": 1,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 2,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 3,
+        "requirement": "^2"
+      },
+      {
+        "fromNode": 1,
+        "toNode": 4,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 2,
+        "toNode": 1,
+        "requirement": "^1.0.80"
+      },
+      {
+        "fromNode": 3,
+        "toNode": 1,
+        "requirement": "^1.0.91"
+      },
+      {
+        "fromNode": 3,
+        "toNode": 4,
+        "requirement": "^1"
+      }
+    ],
+    "error": ""
+  }
+}

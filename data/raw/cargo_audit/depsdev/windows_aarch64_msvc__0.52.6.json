@@ -1,0 +1,22 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/windows_aarch64_msvc/versions/0.52.6:dependencies",
+  "retrieved_at": "2026-12-07T15:10:25Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "windows_aarch64_msvc",
+          "version": "0.52.6"
+        },
+        "bundled": false,
+        "relation": "SELF",
+        "errors": []
+      }
+    ],
+    "edges": [],
+    "error": ""
+  }
+}

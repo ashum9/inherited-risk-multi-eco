@@ -1,0 +1,19 @@
+{
+  "roots_total": 24,
+  "unique_package_versions": 312,
+  "runtime_dependency_edges": 610,
+  "certify_scorecard_records": 249,
+  "certify_vuln_records": 58,
+  "cargo_audit_sample_size": 50,
+  "cargo_audit_depsdev_errors": 24,
+  "cargo_audit_depsdev_ok": 26,
+  "cargo_audit_ok_with_dev_deps": 14,
+  "cargo_audit_leaking_crates": 14,
+  "cargo_audit_median_extra_nodes": 15.5,
+  "cargo_audit_total_extra_nodes": 380,
+  "cargo_signed_releases_minus_one": 86,
+  "cargo_packaging_minus_one": 85,
+  "cargo_roots_meeting_cutoff_7": 0,
+  "popular_mean_scorecard": 6.58,
+  "long_tail_mean_scorecard": 4.38
+}

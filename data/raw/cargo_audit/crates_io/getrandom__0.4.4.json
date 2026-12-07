@@ -1,0 +1,178 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/getrandom/0.4.4/dependencies",
+  "retrieved_at": "2026-12-07T15:09:30Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 47099567,
+        "version_id": 4094853,
+        "crate_id": "cfg-if",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099569,
+        "version_id": 4094853,
+        "crate_id": "libc",
+        "req": "^0.2.176",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), not(any(all(target_os = \"linux\", target_env = \"\"), getrandom_backend = \"custom\", getrandom_backend = \"linux_raw\", getrandom_backend = \"rdrand\", getrandom_backend = \"rndr\"))))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099580,
+        "version_id": 4094853,
+        "crate_id": "libc",
+        "req": "^0.2.176",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(target_os = \"vxworks\")",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099576,
+        "version_id": 4094853,
+        "crate_id": "libc",
+        "req": "^0.2.176",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(any(target_os = \"openbsd\", target_os = \"vita\", target_os = \"emscripten\"))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099577,
+        "version_id": 4094853,
+        "crate_id": "libc",
+        "req": "^0.2.176",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(target_os = \"netbsd\")",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099578,
+        "version_id": 4094853,
+        "crate_id": "libc",
+        "req": "^0.2.190",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(target_os = \"redox\")",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099579,
+        "version_id": 4094853,
+        "crate_id": "libc",
+        "req": "^0.2.176",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(target_os = \"solaris\")",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099573,
+        "version_id": 4094853,
+        "crate_id": "libc",
+        "req": "^0.2.176",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(any(target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"hurd\", target_os = \"illumos\", target_os = \"cygwin\", target_os = \"nuttx\", all(target_os = \"horizon\", target_arch = \"arm\")))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099574,
+        "version_id": 4094853,
+        "crate_id": "libc",
+        "req": "^0.2.176",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(any(target_os = \"haiku\", target_os = \"nto\", target_os = \"aix\", target_os = \"qnx\"))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099575,
+        "version_id": 4094853,
+        "crate_id": "libc",
+        "req": "^0.2.176",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\", target_os = \"visionos\", target_os = \"watchos\", target_os = \"tvos\"))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099572,
+        "version_id": 4094853,
+        "crate_id": "r-efi",
+        "req": "^7",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(all(target_os = \"uefi\", getrandom_backend = \"efi_rng\"))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099571,
+        "version_id": 4094853,
+        "crate_id": "js-sys",
+        "req": "^0.3.77",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(all(target_family = \"wasm\", any(target_os = \"unknown\", target_os = \"none\"), target_feature = \"atomics\"))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099568,
+        "version_id": 4094853,
+        "crate_id": "rand_core",
+        "req": "^0.10.0",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 47099570,
+        "version_id": 4094853,
+        "crate_id": "wasm-bindgen",
+        "req": "^0.2.98",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(all(target_family = \"wasm\", any(target_os = \"unknown\", target_os = \"none\")))",
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

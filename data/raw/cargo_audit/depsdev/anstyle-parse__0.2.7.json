@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/anstyle-parse/versions/0.2.7:dependencies",
+  "retrieved_at": "2026-12-07T15:09:13Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "clap/^4: no candidates found"
+  }
+}

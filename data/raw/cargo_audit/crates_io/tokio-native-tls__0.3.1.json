@@ -1,0 +1,186 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/tokio-native-tls/0.3.1/dependencies",
+  "retrieved_at": "2026-12-07T15:10:12Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 5760233,
+        "version_id": 721448,
+        "crate_id": "cfg-if",
+        "req": "^0.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 5760234,
+        "version_id": 721448,
+        "crate_id": "env_logger",
+        "req": "^0.6",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 5760235,
+        "version_id": 721448,
+        "crate_id": "futures",
+        "req": "^0.3.0",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "async-await"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 5760236,
+        "version_id": 721448,
+        "crate_id": "lazy_static",
+        "req": "^1.4.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 5760231,
+        "version_id": 721448,
+        "crate_id": "native-tls",
+        "req": "^0.2",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 5760240,
+        "version_id": 721448,
+        "crate_id": "openssl",
+        "req": "^0.10",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(all(not(target_os = \"macos\"), not(windows), not(target_os = \"ios\")))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 5760242,
+        "version_id": 721448,
+        "crate_id": "schannel",
+        "req": "^0.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(windows)",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 5760241,
+        "version_id": 721448,
+        "crate_id": "security-framework",
+        "req": "^0.2",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 5760237,
+        "version_id": 721448,
+        "crate_id": "tempfile",
+        "req": "^3.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 5760238,
+        "version_id": 721448,
+        "crate_id": "tokio",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "macros",
+          "rt",
+          "rt-multi-thread",
+          "io-util",
+          "net"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 5760232,
+        "version_id": 721448,
+        "crate_id": "tokio",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 5760239,
+        "version_id": 721448,
+        "crate_id": "tokio-util",
+        "req": "^0.6.0",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "full"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 5760243,
+        "version_id": 721448,
+        "crate_id": "winapi",
+        "req": "^0.3",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "lmcons",
+          "basetsd",
+          "minwinbase",
+          "minwindef",
+          "ntdef",
+          "sysinfoapi",
+          "timezoneapi",
+          "wincrypt",
+          "winerror"
+        ],
+        "target": "cfg(windows)",
+        "kind": "dev",
+        "downloads": 0
+      }
+    ]
+  }
+}

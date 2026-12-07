@@ -1,0 +1,1008 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/zmij/versions/1.0.23:dependencies",
+  "retrieved_at": "2026-12-07T15:10:33Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "zmij",
+          "version": "1.0.23"
+        },
+        "bundled": false,
+        "relation": "SELF",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "alloca",
+          "version": "0.4.0"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "anes",
+          "version": "0.1.6"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "anstyle",
+          "version": "1.0.14"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "autocfg",
+          "version": "1.5.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "cast",
+          "version": "0.3.0"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "cc",
+          "version": "1.11.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "cfg-if",
+          "version": "1.0.5"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "ciborium",
+          "version": "0.2.2"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "ciborium-io",
+          "version": "0.2.2"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "ciborium-ll",
+          "version": "0.2.2"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "clap",
+          "version": "4.6.7"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "clap_builder",
+          "version": "4.6.7"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "clap_lex",
+          "version": "1.1.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "criterion",
+          "version": "0.8.2"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "criterion-plot",
+          "version": "0.8.2"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "crunchy",
+          "version": "0.2.4"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "either",
+          "version": "1.19.0"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "find-msvc-tools",
+          "version": "0.1.15"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "half",
+          "version": "2.7.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "hermit-abi",
+          "version": "0.5.3"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "itertools",
+          "version": "0.13.0"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "itoa",
+          "version": "1.0.19"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "libc",
+          "version": "0.2.191"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "memchr",
+          "version": "2.8.3"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "no-panic",
+          "version": "0.1.37"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "num-bigint",
+          "version": "0.5.1"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "num_cpus",
+          "version": "1.17.0"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "num-integer",
+          "version": "0.1.47"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "num-traits",
+          "version": "0.2.19"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "oorandom",
+          "version": "11.1.5"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "opt-level",
+          "version": "1.0.1"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "page_size",
+          "version": "0.6.0"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "proc-macro2",
+          "version": "1.0.107"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "quote",
+          "version": "1.0.47"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "rand",
+          "version": "0.10.3"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "rand_core",
+          "version": "0.10.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "regex",
+          "version": "1.8.4"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "regex-syntax",
+          "version": "0.7.5"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "ryu",
+          "version": "1.0.23"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "same-file",
+          "version": "1.0.6"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "serde",
+          "version": "1.0.210"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "serde_derive",
+          "version": "1.0.210"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "serde_json",
+          "version": "1.0.143"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "shlex",
+          "version": "2.0.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "syn",
+          "version": "2.0.56"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "syn",
+          "version": "3.0.10"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "tinytemplate",
+          "version": "1.2.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "unicode-ident",
+          "version": "1.0.27"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "walkdir",
+          "version": "2.5.0"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "winapi",
+          "version": "0.3.9"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "winapi-i686-pc-windows-gnu",
+          "version": "0.4.0"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "winapi-util",
+          "version": "0.1.11"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "winapi-x86_64-pc-windows-gnu",
+          "version": "0.4.0"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "windows-link",
+          "version": "0.2.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "windows-sys",
+          "version": "0.61.2"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "zerocopy",
+          "version": "0.8.63"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "zerocopy-derive",
+          "version": "0.8.63"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      }
+    ],
+    "edges": [
+      {
+        "fromNode": 0,
+        "toNode": 14,
+        "requirement": "^0.8"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 25,
+        "requirement": "^0.1.36"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 26,
+        "requirement": "^0.5"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 27,
+        "requirement": "^1.8"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 28,
+        "requirement": "^0.1"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 31,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 35,
+        "requirement": "^0.10"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 39,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 1,
+        "toNode": 6,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 6,
+        "toNode": 18,
+        "requirement": "^0.1.15"
+      },
+      {
+        "fromNode": 6,
+        "toNode": 44,
+        "requirement": "^2.0.1"
+      },
+      {
+        "fromNode": 8,
+        "toNode": 9,
+        "requirement": "^0.2.2"
+      },
+      {
+        "fromNode": 8,
+        "toNode": 10,
+        "requirement": "^0.2.2"
+      },
+      {
+        "fromNode": 8,
+        "toNode": 41,
+        "requirement": "^1.0.100"
+      },
+      {
+        "fromNode": 10,
+        "toNode": 9,
+        "requirement": "^0.2.2"
+      },
+      {
+        "fromNode": 10,
+        "toNode": 19,
+        "requirement": "^2.2"
+      },
+      {
+        "fromNode": 11,
+        "toNode": 12,
+        "requirement": "=4.6.7"
+      },
+      {
+        "fromNode": 12,
+        "toNode": 3,
+        "requirement": "^1.0.14"
+      },
+      {
+        "fromNode": 12,
+        "toNode": 13,
+        "requirement": "^1.0.0"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 1,
+        "requirement": "^0.4"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 2,
+        "requirement": "^0.1.4"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 5,
+        "requirement": "^0.3"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 8,
+        "requirement": "^0.2.0"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 11,
+        "requirement": "^4.5"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 15,
+        "requirement": "^0.8.2"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 21,
+        "requirement": "^0.13"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 29,
+        "requirement": "^0.2"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 30,
+        "requirement": "^11.1"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 32,
+        "requirement": "^0.6"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 37,
+        "requirement": "^1.5.1"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 41,
+        "requirement": "^1.0.100"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 43,
+        "requirement": "^1.0.100"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 47,
+        "requirement": "^1.1"
+      },
+      {
+        "fromNode": 14,
+        "toNode": 49,
+        "requirement": "^2.3"
+      },
+      {
+        "fromNode": 15,
+        "toNode": 5,
+        "requirement": "^0.3"
+      },
+      {
+        "fromNode": 15,
+        "toNode": 21,
+        "requirement": "^0.13"
+      },
+      {
+        "fromNode": 19,
+        "toNode": 7,
+        "requirement": "^1.0.0"
+      },
+      {
+        "fromNode": 19,
+        "toNode": 16,
+        "requirement": "^0.2.2"
+      },
+      {
+        "fromNode": 19,
+        "toNode": 56,
+        "requirement": "^0.8.26"
+      },
+      {
+        "fromNode": 21,
+        "toNode": 17,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 25,
+        "toNode": 33,
+        "requirement": "^1.0.74"
+      },
+      {
+        "fromNode": 25,
+        "toNode": 34,
+        "requirement": "^1.0.35"
+      },
+      {
+        "fromNode": 25,
+        "toNode": 46,
+        "requirement": "^3"
+      },
+      {
+        "fromNode": 26,
+        "toNode": 28,
+        "requirement": "^0.1.46"
+      },
+      {
+        "fromNode": 26,
+        "toNode": 29,
+        "requirement": "^0.2.18"
+      },
+      {
+        "fromNode": 27,
+        "toNode": 20,
+        "requirement": "^0.5.0"
+      },
+      {
+        "fromNode": 27,
+        "toNode": 23,
+        "requirement": "^0.2.26"
+      },
+      {
+        "fromNode": 28,
+        "toNode": 29,
+        "requirement": "^0.2.11"
+      },
+      {
+        "fromNode": 29,
+        "toNode": 4,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 32,
+        "toNode": 23,
+        "requirement": "^0.2"
+      },
+      {
+        "fromNode": 32,
+        "toNode": 50,
+        "requirement": "^0.3.9"
+      },
+      {
+        "fromNode": 33,
+        "toNode": 48,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 34,
+        "toNode": 33,
+        "requirement": "^1.0.80"
+      },
+      {
+        "fromNode": 35,
+        "toNode": 36,
+        "requirement": "^0.10.0"
+      },
+      {
+        "fromNode": 37,
+        "toNode": 38,
+        "requirement": "^0.7.2"
+      },
+      {
+        "fromNode": 40,
+        "toNode": 52,
+        "requirement": "^0.1.1"
+      },
+      {
+        "fromNode": 41,
+        "toNode": 42,
+        "requirement": "=1.0.210"
+      },
+      {
+        "fromNode": 41,
+        "toNode": 42,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 42,
+        "toNode": 33,
+        "requirement": "^1.0.74"
+      },
+      {
+        "fromNode": 42,
+        "toNode": 34,
+        "requirement": "^1.0.35"
+      },
+      {
+        "fromNode": 42,
+        "toNode": 45,
+        "requirement": "^2.0.46"
+      },
+      {
+        "fromNode": 43,
+        "toNode": 22,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 43,
+        "toNode": 24,
+        "requirement": "^2"
+      },
+      {
+        "fromNode": 43,
+        "toNode": 39,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 43,
+        "toNode": 41,
+        "requirement": "^1.0.194"
+      },
+      {
+        "fromNode": 45,
+        "toNode": 33,
+        "requirement": "^1.0.75"
+      },
+      {
+        "fromNode": 45,
+        "toNode": 34,
+        "requirement": "^1.0.35"
+      },
+      {
+        "fromNode": 45,
+        "toNode": 48,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 46,
+        "toNode": 33,
+        "requirement": "^1.0.91"
+      },
+      {
+        "fromNode": 46,
+        "toNode": 48,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 47,
+        "toNode": 41,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 47,
+        "toNode": 43,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 49,
+        "toNode": 40,
+        "requirement": "^1.0.1"
+      },
+      {
+        "fromNode": 49,
+        "toNode": 52,
+        "requirement": "^0.1.1"
+      },
+      {
+        "fromNode": 50,
+        "toNode": 51,
+        "requirement": "^0.4"
+      },
+      {
+        "fromNode": 50,
+        "toNode": 53,
+        "requirement": "^0.4"
+      },
+      {
+        "fromNode": 52,
+        "toNode": 55,
+        "requirement": ">=0.48.0, <=0.61"
+      },
+      {
+        "fromNode": 55,
+        "toNode": 54,
+        "requirement": "^0.2.1"
+      },
+      {
+        "fromNode": 56,
+        "toNode": 57,
+        "requirement": "=0.8.63"
+      },
+      {
+        "fromNode": 56,
+        "toNode": 57,
+        "requirement": "=0.8.63"
+      },
+      {
+        "fromNode": 57,
+        "toNode": 33,
+        "requirement": "^1.0.1"
+      },
+      {
+        "fromNode": 57,
+        "toNode": 34,
+        "requirement": "^1.0.40"
+      },
+      {
+        "fromNode": 57,
+        "toNode": 45,
+        "requirement": "^2.0.46"
+      }
+    ],
+    "error": ""
+  }
+}

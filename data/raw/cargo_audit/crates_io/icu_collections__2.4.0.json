@@ -1,0 +1,197 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/icu_collections/2.4.0/dependencies",
+  "retrieved_at": "2026-12-07T15:09:36Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 40666981,
+        "version_id": 3571748,
+        "crate_id": "criterion",
+        "req": "^0.5.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(not(target_arch = \"wasm32\"))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 40666969,
+        "version_id": 3571748,
+        "crate_id": "displaydoc",
+        "req": "^0.2.3",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 40666976,
+        "version_id": 3571748,
+        "crate_id": "iai",
+        "req": "^0.1.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 40666977,
+        "version_id": 3571748,
+        "crate_id": "postcard",
+        "req": "^1.0.3",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "alloc"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 40666970,
+        "version_id": 3571748,
+        "crate_id": "potential_utf",
+        "req": "^0.1.3",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "zerovec"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 40666978,
+        "version_id": 3571748,
+        "crate_id": "serde",
+        "req": "^1.0.220",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "derive"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 40666979,
+        "version_id": 3571748,
+        "crate_id": "serde_json",
+        "req": "^1.0.45",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 40666980,
+        "version_id": 3571748,
+        "crate_id": "toml",
+        "req": "^0.8.0",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "parse"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 40666972,
+        "version_id": 3571748,
+        "crate_id": "utf8_iter",
+        "req": "^1.0.4",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 40666973,
+        "version_id": 3571748,
+        "crate_id": "yoke",
+        "req": "^0.8.4",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "derive"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 40666974,
+        "version_id": 3571748,
+        "crate_id": "zerofrom",
+        "req": "^0.1.6",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "derive"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 40666975,
+        "version_id": 3571748,
+        "crate_id": "zerovec",
+        "req": "^0.11.9",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "derive",
+          "yoke"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 40666968,
+        "version_id": 3571748,
+        "crate_id": "databake",
+        "req": "^0.2.0",
+        "optional": true,
+        "default_features": false,
+        "features": [
+          "derive"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 40666971,
+        "version_id": 3571748,
+        "crate_id": "serde",
+        "req": "^1.0.220",
+        "optional": true,
+        "default_features": false,
+        "features": [
+          "derive"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

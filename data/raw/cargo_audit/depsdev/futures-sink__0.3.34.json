@@ -1,0 +1,22 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/futures-sink/versions/0.3.34:dependencies",
+  "retrieved_at": "2026-12-07T15:09:28Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "futures-sink",
+          "version": "0.3.34"
+        },
+        "bundled": false,
+        "relation": "SELF",
+        "errors": []
+      }
+    ],
+    "edges": [],
+    "error": ""
+  }
+}

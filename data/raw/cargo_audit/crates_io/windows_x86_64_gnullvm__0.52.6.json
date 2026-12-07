@@ -1,0 +1,9 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/windows_x86_64_gnullvm/0.52.6/dependencies",
+  "retrieved_at": "2026-12-07T15:10:27Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": []
+  }
+}

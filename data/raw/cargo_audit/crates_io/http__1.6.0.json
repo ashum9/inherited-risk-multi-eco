@@ -1,0 +1,94 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/http/1.6.0/dependencies",
+  "retrieved_at": "2026-12-07T15:09:32Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 46234419,
+        "version_id": 4021917,
+        "crate_id": "bytes",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 46234421,
+        "version_id": 4021917,
+        "crate_id": "doc-comment",
+        "req": "^0.3",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 46234420,
+        "version_id": 4021917,
+        "crate_id": "itoa",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 46234422,
+        "version_id": 4021917,
+        "crate_id": "quickcheck",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 46234423,
+        "version_id": 4021917,
+        "crate_id": "rand",
+        "req": "^0.10",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 46234424,
+        "version_id": 4021917,
+        "crate_id": "serde",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 46234425,
+        "version_id": 4021917,
+        "crate_id": "serde_json",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      }
+    ]
+  }
+}

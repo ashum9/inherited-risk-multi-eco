@@ -1,0 +1,9 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/pin-project/versions/1.2.0:dependencies",
+  "retrieved_at": "2026-12-07T15:09:53Z",
+  "http_status": 404,
+  "body": {
+    "raw": "dependencies not found"
+  }
+}

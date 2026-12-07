@@ -1,0 +1,22 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/core_detect/1.0.0/dependencies",
+  "retrieved_at": "2026-12-07T15:09:21Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 2412527,
+        "version_id": 376508,
+        "crate_id": "cupid",
+        "req": "^0.6",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      }
+    ]
+  }
+}

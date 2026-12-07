@@ -1,0 +1,34 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/idna_adapter/1.2.2/dependencies",
+  "retrieved_at": "2026-12-07T15:09:41Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 25208425,
+        "version_id": 2316214,
+        "crate_id": "icu_normalizer",
+        "req": "^2.2",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 25208426,
+        "version_id": 2316214,
+        "crate_id": "icu_properties",
+        "req": "^2.2",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

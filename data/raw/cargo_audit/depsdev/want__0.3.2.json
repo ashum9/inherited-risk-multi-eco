@@ -1,0 +1,173 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/want/versions/0.3.2:dependencies",
+  "retrieved_at": "2026-12-07T15:10:19Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "want",
+          "version": "0.3.2"
+        },
+        "bundled": false,
+        "relation": "SELF",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "fnv",
+          "version": "1.0.7"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "futures-channel-preview",
+          "version": "0.3.0-alpha.19"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "futures-core-preview",
+          "version": "0.3.0-alpha.19"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "futures-util-preview",
+          "version": "0.3.0-alpha.19"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "pin-utils",
+          "version": "0.1.1"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "slab",
+          "version": "0.4.12"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "tokio-executor",
+          "version": "0.2.0-alpha.6"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "tokio-sync",
+          "version": "0.2.0-alpha.6"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "try-lock",
+          "version": "0.2.5"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      }
+    ],
+    "edges": [
+      {
+        "fromNode": 0,
+        "toNode": 7,
+        "requirement": "^0.2.0-alpha.2"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 8,
+        "requirement": "^0.2.0-alpha.2"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 9,
+        "requirement": "^0.2.4"
+      },
+      {
+        "fromNode": 2,
+        "toNode": 3,
+        "requirement": "= 0.3.0-alpha.19"
+      },
+      {
+        "fromNode": 4,
+        "toNode": 2,
+        "requirement": "= 0.3.0-alpha.19"
+      },
+      {
+        "fromNode": 4,
+        "toNode": 3,
+        "requirement": "= 0.3.0-alpha.19"
+      },
+      {
+        "fromNode": 4,
+        "toNode": 5,
+        "requirement": "^0.1.0-alpha.4"
+      },
+      {
+        "fromNode": 4,
+        "toNode": 6,
+        "requirement": "^0.4"
+      },
+      {
+        "fromNode": 7,
+        "toNode": 4,
+        "requirement": "= 0.3.0-alpha.19"
+      },
+      {
+        "fromNode": 8,
+        "toNode": 1,
+        "requirement": "^1.0.6"
+      },
+      {
+        "fromNode": 8,
+        "toNode": 3,
+        "requirement": "= 0.3.0-alpha.19"
+      },
+      {
+        "fromNode": 8,
+        "toNode": 4,
+        "requirement": "= 0.3.0-alpha.19"
+      }
+    ],
+    "error": ""
+  }
+}

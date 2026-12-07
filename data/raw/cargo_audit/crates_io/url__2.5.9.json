@@ -1,0 +1,137 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/url/2.5.9/dependencies",
+  "retrieved_at": "2026-12-07T15:10:17Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 44678109,
+        "version_id": 3893494,
+        "crate_id": "bencher",
+        "req": "^0.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 44678104,
+        "version_id": 3893494,
+        "crate_id": "form_urlencoded",
+        "req": "^1.2.3",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "alloc"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 44678105,
+        "version_id": 3893494,
+        "crate_id": "idna",
+        "req": "^1.1.0",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "alloc",
+          "compiled_data"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 44678106,
+        "version_id": 3893494,
+        "crate_id": "percent-encoding",
+        "req": "^2.3.2",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "alloc"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 44678110,
+        "version_id": 3893494,
+        "crate_id": "serde",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 44678111,
+        "version_id": 3893494,
+        "crate_id": "serde_derive",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 44678112,
+        "version_id": 3893494,
+        "crate_id": "serde_json",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 44678113,
+        "version_id": 3893494,
+        "crate_id": "wasm-bindgen-test",
+        "req": "^0.3",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 44678107,
+        "version_id": 3893494,
+        "crate_id": "serde",
+        "req": "^1.0",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 44678108,
+        "version_id": 3893494,
+        "crate_id": "serde_derive",
+        "req": "^1.0",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

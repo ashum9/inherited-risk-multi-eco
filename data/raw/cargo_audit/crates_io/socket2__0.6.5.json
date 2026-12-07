@@ -1,0 +1,40 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/socket2/0.6.5/dependencies",
+  "retrieved_at": "2026-12-07T15:10:06Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 30779461,
+        "version_id": 2779619,
+        "crate_id": "libc",
+        "req": "^0.2.172",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(any(unix, target_os = \"wasi\"))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 30779462,
+        "version_id": 2779619,
+        "crate_id": "windows-sys",
+        "req": ">=0.60, <0.62",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "Win32_Foundation",
+          "Win32_Networking_WinSock",
+          "Win32_System_IO",
+          "Win32_System_Threading",
+          "Win32_System_WindowsProgramming"
+        ],
+        "target": "cfg(windows)",
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:d37a0528-4124-48e2-bfd6-ff64d38607bc",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-07T19:49:21+05:30",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "0db14d56440b446a",
+      "type": "file",
+      "name": "Cargo.lock",
+      "version": "sha256:00535e1e2c0fe14c4e1394ac1cf7223ada88d76167ef139e72637817edd79611"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "d15038485e111a33",
+      "type": "library",
+      "name": "bear-synthetic-probe",
+      "version": "0.1.0",
+      "cpe": "cpe:2.3:a:bear-synthetic-probe_project:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic-probe_project:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic-probe:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic-probe:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic_probe:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic_probe:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:cargo/dotenvy@0.15.7?package-id=94199af0a598239b",
+      "type": "library",
+      "name": "dotenvy",
+      "version": "0.15.7",
+      "cpe": "cpe:2.3:a:dotenvy_project:dotenvy:0.15.7:*:*:*:*:rust:*:*",
+      "purl": "pkg:cargo/dotenvy@0.15.7",
+      "externalReferences": [
+        {
+          "url": "registry+https://github.com/rust-lang/crates.io-index",
+          "type": "distribution"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dotenvy:dotenvy:0.15.7:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "c6bea2c24af05bc1",
+      "type": "file",
+      "name": "/Cargo.lock",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "16fd5617f6b0ac00a3d45c4722adb7e6bc5ab3cf"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "00535e1e2c0fe14c4e1394ac1cf7223ada88d76167ef139e72637817edd79611"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "d15038485e111a33",
+      "dependsOn": [
+        "pkg:cargo/dotenvy@0.15.7?package-id=94199af0a598239b"
+      ]
+    }
+  ]
+}

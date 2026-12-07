@@ -1,0 +1,61 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/tower-service/0.3.3/dependencies",
+  "retrieved_at": "2026-12-07T15:10:14Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 11495767,
+        "version_id": 1233993,
+        "crate_id": "futures",
+        "req": "^0.3.22",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 11495768,
+        "version_id": 1233993,
+        "crate_id": "http",
+        "req": "^0.2",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 11495769,
+        "version_id": 1233993,
+        "crate_id": "tokio",
+        "req": "^1.6.2",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "macros",
+          "time"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 11495770,
+        "version_id": 1233993,
+        "crate_id": "tower-layer",
+        "req": "^0.3",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      }
+    ]
+  }
+}

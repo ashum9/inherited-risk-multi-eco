@@ -1,0 +1,26 @@
+# Related Work
+
+The BEAR LFX project description notes that earlier studies examined how OpenSSF Scorecard relates to vulnerabilities in npm and PyPI, while this project examines whole dependency trees across more ecosystems. Below is a concise map of the closest published work, what each study checked, and how our prototype differs.
+
+> **Verification note:** Claims for Elder et al. (2025) were checked directly against the full published paper PDF (`SCORED '25`). Claims for Zahan et al. (`arXiv:2208.03412`, `arXiv:2210.14884`) and `arXiv:2504.14026` were checked against their arXiv abstracts and Elder et al.'s Section 9 summary; we plan to review all full papers in detail during Weeks 1–4.
+
+---
+
+## Summary Table
+
+| Work | Ecosystem(s) & Scope | Key Verified Finding | Gap Our Design Addresses |
+| :--- | :--- | :--- | :--- |
+| **Zahan et al.** (IEEE S&P Mag 2023, [`arXiv:2208.03412`](https://arxiv.org/abs/2208.03412)) | npm & PyPI; root-level Scorecard adoption and efficacy | Evaluated Scorecard applicability and compared security practices across npm and PyPI; also noted high invalid (`-1`) rates on `Packaging` and `Signed-Releases` (per Elder et al. §9). | Extends to **Rust/Cargo** and whole transitive dependency trees rather than root packages alone. |
+| **Zahan et al.** (ICSE-SEIP 2023, [`arXiv:2210.14884`](https://arxiv.org/abs/2210.14884)) | npm & PyPI; supervised ML models predicting vulnerability counts from Scorecard | `Maintained`, `Code-Review`, `Branch-Protection`, and `Security-Policy` were the most important predictors, but models had low $R^2$ (`9%–12%`), and reported vulnerabilities *increased* with aggregate Scorecard score — showing external confounders matter. | Explicitly stratifies by **tree size (`total_deps`)** and popularity strata so larger, well-scored projects are not naively conflated with small utilities. |
+| **Elder et al.** (ACM SCORED '25, [DOI `10.1145/3733827.3765528`](https://doi.org/10.1145/3733827.3765528)) | Go (`27,951` packages from `deps.dev` / Open Source Insights, `30,545` GitHub repos) + practitioner interviews (`n=7`) and survey (`n=8`) | Aggregated Scorecard across Go dependency trees; found `Packaging` (`97.8%`) and `Signed-Releases` (`89.4%`) missing/invalid (`-1`), so dropped 6 checks and `2,766` packages with invalid scores. Found positive correlation between detection-linked checks (`Fuzzing`, `Security-Policy`, `Code-Review`, `Maintained`) and vuln counts; practitioners wanted root scores emphasized and raised concerns about `Maintained` on small packages. | **Crucial assumption test:** Elder et al. (§5.1, §10) relied on `deps.dev` assuming *"the dependency trees in the Open Source Insights database only include production dependencies"*. Our M=50 Cargo audit shows that assumption **breaks on Cargo** (`14/14` ok crates with dev deps leak them). We also retain missing/`-1` data as a counted result rather than dropping rows. |
+| **Latendresse et al.** (ASE '22 / 2023, DOI `10.1145/3551349.3556896`; cited via Elder et al. §9) | npm production vs. non-production dependencies | Reported that `52,403` of `53,405` analyzed npm dependencies were non-production, and `308` of `313` high/critical `npm-audit` alerts came from non-production dependencies. | Motivates our **side-by-side runtime-only vs. all-edges** reporting across Cargo, PyPI, and npm, demonstrating the same distortion when `deps.dev` leaks Cargo dev-dependencies. |
+| **Zerouali et al.** (EMSE 2022; cited via Elder et al. §1) | npm & RubyGems vulnerability exposure | Found `15.7%` of npm packages exposed to vulnerabilities via direct dependencies vs. `36.5%` via transitive dependencies. | Motivates publishing a **cumulative depth curve** (`Depth 1` vs `Depth 2` vs `Full`) rather than stopping at direct dependencies. |
+| **npm Security Practices Adoption** ([`arXiv:2504.14026`](https://arxiv.org/abs/2504.14026), abstract) | `145K` npm packages; regression/causal analysis of 11 Scorecard metrics vs. `Vul_Count`, MTTR, MTTU | Aggregated adoption associated with `5.2` fewer vulnerabilities, `216.8` days faster MTTR, and `52.3` days faster MTTU; repository maturity, size, contributor count, and dependency count moderate outcomes. | Measures **project-level** outcomes in npm only; our project focuses on **inherited** dependency-tree risk across multiple ecosystems. |
+
+---
+
+## What Is Distinct About This Prototype
+
+1. **Empirical test of the `deps.dev` production-only assumption on Cargo:** We did not find prior Scorecard studies quantifying Cargo `[dev-dependencies]` leakage or `"no candidates found"` graph loss in `deps.dev`. Our `M = 50` Cargo audit measures both rates with Wilson 95% confidence intervals and compares runtime-only vs. `deps.dev` all-edges risk side-by-side.
+2. **Lockfile + Syft SBOM resolution ahead of `google/deps.dev#427`:** Because `deps.dev` stops generating transitive graphs for newly published npm, Cargo, Maven, and PyPI versions on **Dec 14, 2026**, our pipeline validates `Cargo.lock` + `cargo metadata` + `Syft` CycloneDX SBOM completeness directly.
+3. **Missing and `-1` Scorecard data kept visible:** Rather than silently dropping unscored nodes or high-`-1` checks, every metric reports `(low, scored, observed)` triplets, per-check coverage shares, and owner clustering of unknowns.

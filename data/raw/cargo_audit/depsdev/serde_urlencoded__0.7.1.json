@@ -1,0 +1,198 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/serde_urlencoded/versions/0.7.1:dependencies",
+  "retrieved_at": "2026-12-07T15:10:04Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "serde_urlencoded",
+          "version": "0.7.1"
+        },
+        "bundled": false,
+        "relation": "SELF",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "form_urlencoded",
+          "version": "1.2.2"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "itoa",
+          "version": "1.0.19"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "percent-encoding",
+          "version": "2.3.2"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "proc-macro2",
+          "version": "1.0.107"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "quote",
+          "version": "1.0.47"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "ryu",
+          "version": "1.0.23"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "serde",
+          "version": "1.0.210"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "serde_derive",
+          "version": "1.0.210"
+        },
+        "bundled": false,
+        "relation": "DIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "syn",
+          "version": "2.0.56"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      },
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "unicode-ident",
+          "version": "1.0.27"
+        },
+        "bundled": false,
+        "relation": "INDIRECT",
+        "errors": []
+      }
+    ],
+    "edges": [
+      {
+        "fromNode": 0,
+        "toNode": 1,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 2,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 6,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 7,
+        "requirement": "^1.0.69"
+      },
+      {
+        "fromNode": 0,
+        "toNode": 8,
+        "requirement": "^1"
+      },
+      {
+        "fromNode": 1,
+        "toNode": 3,
+        "requirement": "^2.3.0"
+      },
+      {
+        "fromNode": 4,
+        "toNode": 10,
+        "requirement": "^1.0"
+      },
+      {
+        "fromNode": 5,
+        "toNode": 4,
+        "requirement": "^1.0.80"
+      },
+      {
+        "fromNode": 7,
+        "toNode": 8,
+        "requirement": "=1.0.210"
+      },
+      {
+        "fromNode": 8,
+        "toNode": 4,
+        "requirement": "^1.0.74"
+      },
+      {
+        "fromNode": 8,
+        "toNode": 5,
+        "requirement": "^1.0.35"
+      },
+      {
+        "fromNode": 8,
+        "toNode": 9,
+        "requirement": "^2.0.46"
+      },
+      {
+        "fromNode": 9,
+        "toNode": 4,
+        "requirement": "^1.0.75"
+      },
+      {
+        "fromNode": 9,
+        "toNode": 5,
+        "requirement": "^1.0.35"
+      },
+      {
+        "fromNode": 9,
+        "toNode": 10,
+        "requirement": "^1"
+      }
+    ],
+    "error": ""
+  }
+}

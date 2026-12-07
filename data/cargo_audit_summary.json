@@ -1,0 +1,545 @@
+{
+  "audit_date": "2026-12-07",
+  "sample_definition": "8 Cargo pilot roots from data/sample.json + 42 evenly spaced unique Cargo crates from the alphabetically sorted closure of those roots in data/dataset.json (M=50).",
+  "sample_size": 50,
+  "depsdev_error_count": 24,
+  "depsdev_error_rate": 0.48,
+  "depsdev_error_wilson_95ci": [
+    0.348,
+    0.6149
+  ],
+  "depsdev_ok_count": 26,
+  "ok_crates_declaring_dev_only_deps": 14,
+  "leaking_crates_count": 14,
+  "leakage_rate_among_all_sampled": 0.28,
+  "leakage_rate_among_all_sampled_wilson_95ci": [
+    0.1747,
+    0.4167
+  ],
+  "leakage_rate_among_depsdev_ok": 0.5385,
+  "leakage_rate_among_depsdev_ok_wilson_95ci": [
+    0.3546,
+    0.7124
+  ],
+  "leakage_rate_among_ok_with_dev_deps": 1.0,
+  "leakage_rate_among_ok_with_dev_deps_wilson_95ci": [
+    0.7847,
+    1.0
+  ],
+  "median_extra_nodes_among_leaking": 15.5,
+  "max_extra_nodes_among_leaking": 66,
+  "total_extra_nodes_across_leaking": 380,
+  "ten_crate_ground_truth": [
+    {
+      "crate": "tokio@1.41.0",
+      "depsdev_status": "error",
+      "depsdev_error": "bytes/^1.0.0: no candidates found",
+      "depsdev_transitive": null,
+      "depsdev_after_dropping_root_dev": null,
+      "cargo_tree_edges_normal_host": 1,
+      "cargo_metadata_normal": 12,
+      "cargo_metadata_normal_plus_build": 12,
+      "cargo_lock_deps": 12,
+      "syft_library_deps_excl_root": 12,
+      "crates_io_dev_only_count": 12,
+      "leaked_direct_dev_names": ""
+    },
+    {
+      "crate": "reqwest@0.12.5",
+      "depsdev_status": "error",
+      "depsdev_error": "bytes/^1.0: no candidates found",
+      "depsdev_transitive": null,
+      "depsdev_after_dropping_root_dev": null,
+      "cargo_tree_edges_normal_host": 99,
+      "cargo_metadata_normal": 153,
+      "cargo_metadata_normal_plus_build": 159,
+      "cargo_lock_deps": 159,
+      "syft_library_deps_excl_root": 159,
+      "crates_io_dev_only_count": 6,
+      "leaked_direct_dev_names": ""
+    },
+    {
+      "crate": "axum@0.7.5",
+      "depsdev_status": "error",
+      "depsdev_error": "bytes/^1.0: no candidates found",
+      "depsdev_transitive": null,
+      "depsdev_after_dropping_root_dev": null,
+      "cargo_tree_edges_normal_host": 50,
+      "cargo_metadata_normal": 54,
+      "cargo_metadata_normal_plus_build": 54,
+      "cargo_lock_deps": 54,
+      "syft_library_deps_excl_root": 54,
+      "crates_io_dev_only_count": 8,
+      "leaked_direct_dev_names": ""
+    },
+    {
+      "crate": "clap@4.5.0",
+      "depsdev_status": "error",
+      "depsdev_error": "snapbox/^0.4.16: no candidates found",
+      "depsdev_transitive": null,
+      "depsdev_after_dropping_root_dev": null,
+      "cargo_tree_edges_normal_host": 10,
+      "cargo_metadata_normal": 14,
+      "cargo_metadata_normal_plus_build": 14,
+      "cargo_lock_deps": 14,
+      "syft_library_deps_excl_root": 14,
+      "crates_io_dev_only_count": 6,
+      "leaked_direct_dev_names": ""
+    },
+    {
+      "crate": "serde@1.0.200",
+      "depsdev_status": "ok",
+      "depsdev_error": "",
+      "depsdev_transitive": 5,
+      "depsdev_after_dropping_root_dev": 5,
+      "cargo_tree_edges_normal_host": 0,
+      "cargo_metadata_normal": 5,
+      "cargo_metadata_normal_plus_build": 5,
+      "cargo_lock_deps": 5,
+      "syft_library_deps_excl_root": 5,
+      "crates_io_dev_only_count": 0,
+      "leaked_direct_dev_names": ""
+    },
+    {
+      "crate": "humantime@2.1.0",
+      "depsdev_status": "ok",
+      "depsdev_error": "",
+      "depsdev_transitive": 56,
+      "depsdev_after_dropping_root_dev": 0,
+      "cargo_tree_edges_normal_host": 0,
+      "cargo_metadata_normal": 0,
+      "cargo_metadata_normal_plus_build": 0,
+      "cargo_lock_deps": 0,
+      "syft_library_deps_excl_root": 0,
+      "crates_io_dev_only_count": 3,
+      "leaked_direct_dev_names": "chrono;rand;time"
+    },
+    {
+      "crate": "dotenvy@0.15.7",
+      "depsdev_status": "ok",
+      "depsdev_error": "",
+      "depsdev_transitive": 29,
+      "depsdev_after_dropping_root_dev": 19,
+      "cargo_tree_edges_normal_host": 0,
+      "cargo_metadata_normal": 0,
+      "cargo_metadata_normal_plus_build": 0,
+      "cargo_lock_deps": 0,
+      "syft_library_deps_excl_root": 0,
+      "crates_io_dev_only_count": 2,
+      "leaked_direct_dev_names": "once_cell;tempfile"
+    },
+    {
+      "crate": "pulldown-cmark@0.11.0",
+      "depsdev_status": "ok",
+      "depsdev_error": "",
+      "depsdev_transitive": 72,
+      "depsdev_after_dropping_root_dev": 11,
+      "cargo_tree_edges_normal_host": 6,
+      "cargo_metadata_normal": 6,
+      "cargo_metadata_normal_plus_build": 6,
+      "cargo_lock_deps": 6,
+      "syft_library_deps_excl_root": 6,
+      "crates_io_dev_only_count": 5,
+      "leaked_direct_dev_names": "bincode;criterion;lazy_static;regex;serde_json"
+    },
+    {
+      "crate": "proc-macro2@1.0.107",
+      "depsdev_status": "ok",
+      "depsdev_error": "",
+      "depsdev_transitive": 15,
+      "depsdev_after_dropping_root_dev": 1,
+      "cargo_tree_edges_normal_host": 1,
+      "cargo_metadata_normal": 1,
+      "cargo_metadata_normal_plus_build": 1,
+      "cargo_lock_deps": 1,
+      "syft_library_deps_excl_root": 1,
+      "crates_io_dev_only_count": 5,
+      "leaked_direct_dev_names": "flate2;quote;rayon;rustversion;tar"
+    },
+    {
+      "crate": "ring@0.17.14",
+      "depsdev_status": "ok",
+      "depsdev_error": "",
+      "depsdev_transitive": 59,
+      "depsdev_after_dropping_root_dev": 18,
+      "cargo_tree_edges_normal_host": 4,
+      "cargo_metadata_normal": 15,
+      "cargo_metadata_normal_plus_build": 18,
+      "cargo_lock_deps": 18,
+      "syft_library_deps_excl_root": 18,
+      "crates_io_dev_only_count": 1,
+      "leaked_direct_dev_names": "wasm-bindgen-test"
+    }
+  ],
+  "eight_root_ground_truth": [
+    {
+      "crate": "tokio@1.41.0",
+      "depsdev_status": "error",
+      "depsdev_error": "bytes/^1.0.0: no candidates found",
+      "depsdev_transitive": null,
+      "depsdev_after_dropping_root_dev": null,
+      "cargo_tree_edges_normal_host": 1,
+      "cargo_metadata_normal": 12,
+      "cargo_metadata_normal_plus_build": 12,
+      "cargo_lock_deps": 12,
+      "syft_library_deps_excl_root": 12,
+      "crates_io_dev_only_count": 12,
+      "leaked_direct_dev_names": ""
+    },
+    {
+      "crate": "reqwest@0.12.5",
+      "depsdev_status": "error",
+      "depsdev_error": "bytes/^1.0: no candidates found",
+      "depsdev_transitive": null,
+      "depsdev_after_dropping_root_dev": null,
+      "cargo_tree_edges_normal_host": 99,
+      "cargo_metadata_normal": 153,
+      "cargo_metadata_normal_plus_build": 159,
+      "cargo_lock_deps": 159,
+      "syft_library_deps_excl_root": 159,
+      "crates_io_dev_only_count": 6,
+      "leaked_direct_dev_names": ""
+    },
+    {
+      "crate": "axum@0.7.5",
+      "depsdev_status": "error",
+      "depsdev_error": "bytes/^1.0: no candidates found",
+      "depsdev_transitive": null,
+      "depsdev_after_dropping_root_dev": null,
+      "cargo_tree_edges_normal_host": 50,
+      "cargo_metadata_normal": 54,
+      "cargo_metadata_normal_plus_build": 54,
+      "cargo_lock_deps": 54,
+      "syft_library_deps_excl_root": 54,
+      "crates_io_dev_only_count": 8,
+      "leaked_direct_dev_names": ""
+    },
+    {
+      "crate": "clap@4.5.0",
+      "depsdev_status": "error",
+      "depsdev_error": "snapbox/^0.4.16: no candidates found",
+      "depsdev_transitive": null,
+      "depsdev_after_dropping_root_dev": null,
+      "cargo_tree_edges_normal_host": 10,
+      "cargo_metadata_normal": 14,
+      "cargo_metadata_normal_plus_build": 14,
+      "cargo_lock_deps": 14,
+      "syft_library_deps_excl_root": 14,
+      "crates_io_dev_only_count": 6,
+      "leaked_direct_dev_names": ""
+    },
+    {
+      "crate": "serde@1.0.200",
+      "depsdev_status": "ok",
+      "depsdev_error": "",
+      "depsdev_transitive": 5,
+      "depsdev_after_dropping_root_dev": 5,
+      "cargo_tree_edges_normal_host": 0,
+      "cargo_metadata_normal": 5,
+      "cargo_metadata_normal_plus_build": 5,
+      "cargo_lock_deps": 5,
+      "syft_library_deps_excl_root": 5,
+      "crates_io_dev_only_count": 0,
+      "leaked_direct_dev_names": ""
+    },
+    {
+      "crate": "humantime@2.1.0",
+      "depsdev_status": "ok",
+      "depsdev_error": "",
+      "depsdev_transitive": 56,
+      "depsdev_after_dropping_root_dev": 0,
+      "cargo_tree_edges_normal_host": 0,
+      "cargo_metadata_normal": 0,
+      "cargo_metadata_normal_plus_build": 0,
+      "cargo_lock_deps": 0,
+      "syft_library_deps_excl_root": 0,
+      "crates_io_dev_only_count": 3,
+      "leaked_direct_dev_names": "chrono;rand;time"
+    },
+    {
+      "crate": "dotenvy@0.15.7",
+      "depsdev_status": "ok",
+      "depsdev_error": "",
+      "depsdev_transitive": 29,
+      "depsdev_after_dropping_root_dev": 19,
+      "cargo_tree_edges_normal_host": 0,
+      "cargo_metadata_normal": 0,
+      "cargo_metadata_normal_plus_build": 0,
+      "cargo_lock_deps": 0,
+      "syft_library_deps_excl_root": 0,
+      "crates_io_dev_only_count": 2,
+      "leaked_direct_dev_names": "once_cell;tempfile"
+    },
+    {
+      "crate": "pulldown-cmark@0.11.0",
+      "depsdev_status": "ok",
+      "depsdev_error": "",
+      "depsdev_transitive": 72,
+      "depsdev_after_dropping_root_dev": 11,
+      "cargo_tree_edges_normal_host": 6,
+      "cargo_metadata_normal": 6,
+      "cargo_metadata_normal_plus_build": 6,
+      "cargo_lock_deps": 6,
+      "syft_library_deps_excl_root": 6,
+      "crates_io_dev_only_count": 5,
+      "leaked_direct_dev_names": "bincode;criterion;lazy_static;regex;serde_json"
+    }
+  ],
+  "roots_runtime_vs_depsdev_delta": [
+    {
+      "crate": "serde@1.0.200",
+      "runtime_dep_count": 5,
+      "depsdev_dep_count": 5,
+      "runtime_low5_scored_obs": [
+        1,
+        5,
+        5
+      ],
+      "depsdev_low5_scored_obs": [
+        1,
+        5,
+        5
+      ],
+      "runtime_osv_affected_packages": 0,
+      "runtime_osv_dedup_advisories": 0,
+      "depsdev_osv_affected_packages": 0,
+      "depsdev_osv_dedup_advisories": 0,
+      "advisories_detail": []
+    },
+    {
+      "crate": "humantime@2.1.0",
+      "runtime_dep_count": 0,
+      "depsdev_dep_count": 56,
+      "runtime_low5_scored_obs": [
+        0,
+        0,
+        0
+      ],
+      "depsdev_low5_scored_obs": [
+        21,
+        46,
+        56
+      ],
+      "runtime_osv_affected_packages": 0,
+      "runtime_osv_dedup_advisories": 0,
+      "depsdev_osv_affected_packages": 3,
+      "depsdev_osv_dedup_advisories": 3,
+      "advisories_detail": [
+        {
+          "package": "chrono@0.4.45",
+          "primary_id": "RUSTSEC-2026-0543",
+          "all_ids": [
+            "RUSTSEC-2026-0543"
+          ],
+          "reached_via": "dev-only"
+        },
+        {
+          "package": "rand_os@0.1.3",
+          "primary_id": "RUSTSEC-2025-0124",
+          "all_ids": [
+            "RUSTSEC-2025-0124"
+          ],
+          "reached_via": "dev-only"
+        },
+        {
+          "package": "time@0.1.45",
+          "primary_id": "CVE-2020-26235",
+          "all_ids": [
+            "CVE-2020-26235",
+            "GHSA-wcg3-cvx6-7396",
+            "RUSTSEC-2020-0071"
+          ],
+          "reached_via": "dev-only"
+        }
+      ]
+    },
+    {
+      "crate": "dotenvy@0.15.7",
+      "runtime_dep_count": 0,
+      "depsdev_dep_count": 29,
+      "runtime_low5_scored_obs": [
+        0,
+        0,
+        0
+      ],
+      "depsdev_low5_scored_obs": [
+        12,
+        23,
+        29
+      ],
+      "runtime_osv_affected_packages": 0,
+      "runtime_osv_dedup_advisories": 0,
+      "depsdev_osv_affected_packages": 1,
+      "depsdev_osv_dedup_advisories": 2,
+      "advisories_detail": [
+        {
+          "package": "atty@0.2.14",
+          "primary_id": "RUSTSEC-2021-0145",
+          "all_ids": [
+            "GHSA-g98v-hv3f-hcfr",
+            "RUSTSEC-2021-0145"
+          ],
+          "reached_via": "optional-non-default"
+        },
+        {
+          "package": "atty@0.2.14",
+          "primary_id": "RUSTSEC-2024-0375",
+          "all_ids": [
+            "RUSTSEC-2024-0375"
+          ],
+          "reached_via": "optional-non-default"
+        }
+      ]
+    },
+    {
+      "crate": "pulldown-cmark@0.11.0",
+      "runtime_dep_count": 6,
+      "depsdev_dep_count": 72,
+      "runtime_low5_scored_obs": [
+        3,
+        5,
+        6
+      ],
+      "depsdev_low5_scored_obs": [
+        18,
+        48,
+        72
+      ],
+      "runtime_osv_affected_packages": 0,
+      "runtime_osv_dedup_advisories": 0,
+      "depsdev_osv_affected_packages": 2,
+      "depsdev_osv_dedup_advisories": 3,
+      "advisories_detail": [
+        {
+          "package": "bincode@1.3.3",
+          "primary_id": "RUSTSEC-2025-0141",
+          "all_ids": [
+            "RUSTSEC-2025-0141"
+          ],
+          "reached_via": "dev-only"
+        },
+        {
+          "package": "serde_json@1.0.143",
+          "primary_id": "RUSTSEC-2026-0649",
+          "all_ids": [
+            "RUSTSEC-2026-0649"
+          ],
+          "reached_via": "dev-only"
+        },
+        {
+          "package": "serde_json@1.0.143",
+          "primary_id": "RUSTSEC-2026-0650",
+          "all_ids": [
+            "RUSTSEC-2026-0650"
+          ],
+          "reached_via": "dev-only"
+        }
+      ]
+    }
+  ],
+  "sbom_completeness": [
+    {
+      "crate": "tokio@1.41.0",
+      "cargo_metadata_normal_with_root": 13,
+      "cargo_metadata_normal_plus_build_with_root": 13,
+      "syft_library_components": 13,
+      "syft_file_components": 1,
+      "syft_cyclonedx_dep_entries": 6,
+      "recall_vs_runtime_normal": 1.0,
+      "missed_runtime_crates": [],
+      "extra_crates_in_syft_lockfile": [],
+      "extra_reason": "none"
+    },
+    {
+      "crate": "reqwest@0.12.5",
+      "cargo_metadata_normal_with_root": 154,
+      "cargo_metadata_normal_plus_build_with_root": 160,
+      "syft_library_components": 160,
+      "syft_file_components": 1,
+      "syft_cyclonedx_dep_entries": 89,
+      "recall_vs_runtime_normal": 1.0,
+      "missed_runtime_crates": [],
+      "extra_crates_in_syft_lockfile": [
+        "cc@1.13.0",
+        "find-msvc-tools@0.1.17",
+        "pkg-config@0.3.34",
+        "rustversion@1.0.23",
+        "shlex@2.0.1",
+        "vcpkg@0.2.15"
+      ],
+      "extra_reason": "build-dependencies in Cargo.lock (not labeled by kind in lockfile)"
+    },
+    {
+      "crate": "axum@0.7.5",
+      "cargo_metadata_normal_with_root": 55,
+      "cargo_metadata_normal_plus_build_with_root": 55,
+      "syft_library_components": 55,
+      "syft_file_components": 1,
+      "syft_cyclonedx_dep_entries": 30,
+      "recall_vs_runtime_normal": 1.0,
+      "missed_runtime_crates": [],
+      "extra_crates_in_syft_lockfile": [],
+      "extra_reason": "none"
+    },
+    {
+      "crate": "clap@4.5.0",
+      "cargo_metadata_normal_with_root": 15,
+      "cargo_metadata_normal_plus_build_with_root": 15,
+      "syft_library_components": 15,
+      "syft_file_components": 1,
+      "syft_cyclonedx_dep_entries": 8,
+      "recall_vs_runtime_normal": 1.0,
+      "missed_runtime_crates": [],
+      "extra_crates_in_syft_lockfile": [],
+      "extra_reason": "none"
+    },
+    {
+      "crate": "serde@1.0.200",
+      "cargo_metadata_normal_with_root": 6,
+      "cargo_metadata_normal_plus_build_with_root": 6,
+      "syft_library_components": 6,
+      "syft_file_components": 1,
+      "syft_cyclonedx_dep_entries": 6,
+      "recall_vs_runtime_normal": 1.0,
+      "missed_runtime_crates": [],
+      "extra_crates_in_syft_lockfile": [],
+      "extra_reason": "none"
+    },
+    {
+      "crate": "humantime@2.1.0",
+      "cargo_metadata_normal_with_root": 1,
+      "cargo_metadata_normal_plus_build_with_root": 1,
+      "syft_library_components": 1,
+      "syft_file_components": 1,
+      "syft_cyclonedx_dep_entries": 1,
+      "recall_vs_runtime_normal": 1.0,
+      "missed_runtime_crates": [],
+      "extra_crates_in_syft_lockfile": [],
+      "extra_reason": "none"
+    },
+    {
+      "crate": "dotenvy@0.15.7",
+      "cargo_metadata_normal_with_root": 1,
+      "cargo_metadata_normal_plus_build_with_root": 1,
+      "syft_library_components": 1,
+      "syft_file_components": 1,
+      "syft_cyclonedx_dep_entries": 1,
+      "recall_vs_runtime_normal": 1.0,
+      "missed_runtime_crates": [],
+      "extra_crates_in_syft_lockfile": [],
+      "extra_reason": "none"
+    },
+    {
+      "crate": "pulldown-cmark@0.11.0",
+      "cargo_metadata_normal_with_root": 7,
+      "cargo_metadata_normal_plus_build_with_root": 7,
+      "syft_library_components": 7,
+      "syft_file_components": 1,
+      "syft_cyclonedx_dep_entries": 3,
+      "recall_vs_runtime_normal": 1.0,
+      "missed_runtime_crates": [],
+      "extra_crates_in_syft_lockfile": [],
+      "extra_reason": "none"
+    }
+  ]
+}

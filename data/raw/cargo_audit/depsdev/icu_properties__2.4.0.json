@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/icu_properties/versions/2.4.0:dependencies",
+  "retrieved_at": "2026-12-07T15:09:39Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "zerovec/^0.11.9: no candidates found"
+  }
+}

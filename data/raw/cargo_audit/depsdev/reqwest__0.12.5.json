@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/reqwest/versions/0.12.5:dependencies",
+  "retrieved_at": "2026-12-07T15:08:55Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "bytes/^1.0: no candidates found"
+  }
+}

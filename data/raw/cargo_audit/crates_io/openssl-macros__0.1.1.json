@@ -1,0 +1,48 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/openssl-macros/0.1.1/dependencies",
+  "retrieved_at": "2026-12-07T15:09:50Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 6225889,
+        "version_id": 765563,
+        "crate_id": "proc-macro2",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 6225890,
+        "version_id": 765563,
+        "crate_id": "quote",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 6225891,
+        "version_id": 765563,
+        "crate_id": "syn",
+        "req": "^2",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "full"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

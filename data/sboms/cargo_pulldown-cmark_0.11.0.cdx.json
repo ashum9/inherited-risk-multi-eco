@@ -1,0 +1,508 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:2cdc8906-9aa5-4aa8-b2d4-e3b060d66222",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-07T19:49:24+05:30",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "a84843cf057471a0",
+      "type": "file",
+      "name": "Cargo.lock",
+      "version": "sha256:89650bba84d537a77d7c57a751b4e6854afd3f49f4262d7dbdac4a837fcab662"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "2269a996db13d222",
+      "type": "library",
+      "name": "bear-synthetic-probe",
+      "version": "0.1.0",
+      "cpe": "cpe:2.3:a:bear-synthetic-probe_project:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic-probe_project:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic-probe:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic-probe:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic_probe:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic_probe:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-synthetic:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_synthetic:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear:bear-synthetic-probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear:bear_synthetic_probe:0.1.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:cargo/bitflags@2.13.2?package-id=16b234a16bfcfa0a",
+      "type": "library",
+      "name": "bitflags",
+      "version": "2.13.2",
+      "cpe": "cpe:2.3:a:bitflags_project:bitflags:2.13.2:*:*:*:*:rust:*:*",
+      "purl": "pkg:cargo/bitflags@2.13.2",
+      "externalReferences": [
+        {
+          "url": "registry+https://github.com/rust-lang/crates.io-index",
+          "type": "distribution"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bitflags:bitflags:2.13.2:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:cargo/getopts@0.2.24?package-id=a261c12dfe9620f8",
+      "type": "library",
+      "name": "getopts",
+      "version": "0.2.24",
+      "cpe": "cpe:2.3:a:getopts_project:getopts:0.2.24:*:*:*:*:rust:*:*",
+      "purl": "pkg:cargo/getopts@0.2.24",
+      "externalReferences": [
+        {
+          "url": "registry+https://github.com/rust-lang/crates.io-index",
+          "type": "distribution"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:getopts:getopts:0.2.24:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:cargo/memchr@2.8.4?package-id=c392f9e43cd59ec1",
+      "type": "library",
+      "name": "memchr",
+      "version": "2.8.4",
+      "cpe": "cpe:2.3:a:memchr_project:memchr:2.8.4:*:*:*:*:rust:*:*",
+      "purl": "pkg:cargo/memchr@2.8.4",
+      "externalReferences": [
+        {
+          "url": "registry+https://github.com/rust-lang/crates.io-index",
+          "type": "distribution"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:memchr:memchr:2.8.4:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:cargo/pulldown-cmark@0.11.0?package-id=4d89968629276e07",
+      "type": "library",
+      "name": "pulldown-cmark",
+      "version": "0.11.0",
+      "cpe": "cpe:2.3:a:pulldown-cmark_project:pulldown-cmark:0.11.0:*:*:*:*:rust:*:*",
+      "purl": "pkg:cargo/pulldown-cmark@0.11.0",
+      "externalReferences": [
+        {
+          "url": "registry+https://github.com/rust-lang/crates.io-index",
+          "type": "distribution"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown-cmark_project:pulldown_cmark:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown-cmark:pulldown-cmark:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown-cmark:pulldown_cmark:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown_cmark:pulldown-cmark:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown_cmark:pulldown_cmark:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown:pulldown-cmark:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown:pulldown_cmark:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:cargo/pulldown-cmark-escape@0.11.0?package-id=5e0655543469be8e",
+      "type": "library",
+      "name": "pulldown-cmark-escape",
+      "version": "0.11.0",
+      "cpe": "cpe:2.3:a:pulldown-cmark-escape_project:pulldown-cmark-escape:0.11.0:*:*:*:*:rust:*:*",
+      "purl": "pkg:cargo/pulldown-cmark-escape@0.11.0",
+      "externalReferences": [
+        {
+          "url": "registry+https://github.com/rust-lang/crates.io-index",
+          "type": "distribution"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown-cmark-escape_project:pulldown_cmark_escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown-cmark-escape:pulldown-cmark-escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown-cmark-escape:pulldown_cmark_escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown_cmark_escape:pulldown-cmark-escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown_cmark_escape:pulldown_cmark_escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown-cmark:pulldown-cmark-escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown-cmark:pulldown_cmark_escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown_cmark:pulldown-cmark-escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown_cmark:pulldown_cmark_escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown:pulldown-cmark-escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:pulldown:pulldown_cmark_escape:0.11.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:cargo/unicase@2.10.0?package-id=d6f37305f0e3319b",
+      "type": "library",
+      "name": "unicase",
+      "version": "2.10.0",
+      "cpe": "cpe:2.3:a:unicase_project:unicase:2.10.0:*:*:*:*:rust:*:*",
+      "purl": "pkg:cargo/unicase@2.10.0",
+      "externalReferences": [
+        {
+          "url": "registry+https://github.com/rust-lang/crates.io-index",
+          "type": "distribution"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:unicase:unicase:2.10.0:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:cargo/unicode-width@0.2.3?package-id=123c061619d43809",
+      "type": "library",
+      "name": "unicode-width",
+      "version": "0.2.3",
+      "cpe": "cpe:2.3:a:unicode-width_project:unicode-width:0.2.3:*:*:*:*:rust:*:*",
+      "purl": "pkg:cargo/unicode-width@0.2.3",
+      "externalReferences": [
+        {
+          "url": "registry+https://github.com/rust-lang/crates.io-index",
+          "type": "distribution"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "rust-cargo-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "rust"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "rust-crate"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "rust-cargo-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:unicode-width_project:unicode_width:0.2.3:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:unicode-width:unicode-width:0.2.3:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:unicode-width:unicode_width:0.2.3:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:unicode_width:unicode-width:0.2.3:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:unicode_width:unicode_width:0.2.3:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:unicode:unicode-width:0.2.3:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:unicode:unicode_width:0.2.3:*:*:*:*:rust:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "c6bea2c24af05bc1",
+      "type": "file",
+      "name": "/Cargo.lock",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "442c2c02249627735e22a9d008e0590f2a1d7825"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "89650bba84d537a77d7c57a751b4e6854afd3f49f4262d7dbdac4a837fcab662"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "2269a996db13d222",
+      "dependsOn": [
+        "pkg:cargo/pulldown-cmark@0.11.0?package-id=4d89968629276e07"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/getopts@0.2.24?package-id=a261c12dfe9620f8",
+      "dependsOn": [
+        "pkg:cargo/unicode-width@0.2.3?package-id=123c061619d43809"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/pulldown-cmark@0.11.0?package-id=4d89968629276e07",
+      "dependsOn": [
+        "pkg:cargo/bitflags@2.13.2?package-id=16b234a16bfcfa0a",
+        "pkg:cargo/getopts@0.2.24?package-id=a261c12dfe9620f8",
+        "pkg:cargo/memchr@2.8.4?package-id=c392f9e43cd59ec1",
+        "pkg:cargo/pulldown-cmark-escape@0.11.0?package-id=5e0655543469be8e",
+        "pkg:cargo/unicase@2.10.0?package-id=d6f37305f0e3319b"
+      ]
+    }
+  ]
+}

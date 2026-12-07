@@ -1,0 +1,123 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/ring/0.17.14/dependencies",
+  "retrieved_at": "2026-12-07T15:09:56Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 14318669,
+        "version_id": 1478996,
+        "crate_id": "cc",
+        "req": "^1.2.8",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "build",
+        "downloads": 0
+      },
+      {
+        "id": 14318666,
+        "version_id": 1478996,
+        "crate_id": "cfg-if",
+        "req": "^1.0.0",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 14318667,
+        "version_id": 1478996,
+        "crate_id": "getrandom",
+        "req": "^0.2.10",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 14318674,
+        "version_id": 1478996,
+        "crate_id": "libc",
+        "req": "^0.2.148",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(any(unix, windows, target_os = \"wasi\"))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 14318671,
+        "version_id": 1478996,
+        "crate_id": "libc",
+        "req": "^0.2.155",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(all(all(target_arch = \"aarch64\", target_endian = \"little\"), target_vendor = \"apple\", any(target_os = \"ios\", target_os = \"macos\", target_os = \"tvos\", target_os = \"visionos\", target_os = \"watchos\")))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 14318672,
+        "version_id": 1478996,
+        "crate_id": "libc",
+        "req": "^0.2.148",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(all(any(all(target_arch = \"aarch64\", target_endian = \"little\"), all(target_arch = \"arm\", target_endian = \"little\")), any(target_os = \"android\", target_os = \"linux\")))",
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 14318668,
+        "version_id": 1478996,
+        "crate_id": "untrusted",
+        "req": "^0.9",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 14318673,
+        "version_id": 1478996,
+        "crate_id": "wasm-bindgen-test",
+        "req": "^0.3.37",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "std"
+        ],
+        "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 14318670,
+        "version_id": 1478996,
+        "crate_id": "windows-sys",
+        "req": "^0.52",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "Win32_Foundation",
+          "Win32_System_Threading"
+        ],
+        "target": "cfg(all(all(target_arch = \"aarch64\", target_endian = \"little\"), target_os = \"windows\"))",
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

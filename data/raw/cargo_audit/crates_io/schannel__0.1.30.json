@@ -1,0 +1,45 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/schannel/0.1.30/dependencies",
+  "retrieved_at": "2026-12-07T15:10:00Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 39961725,
+        "version_id": 3516035,
+        "crate_id": "windows-sys",
+        "req": "^0.61",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "Win32_Foundation",
+          "Win32_Security_Cryptography",
+          "Win32_Security_Authentication_Identity",
+          "Win32_Security_Credentials",
+          "Win32_System_LibraryLoader",
+          "Win32_System_Memory",
+          "Win32_System_SystemInformation"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 39961726,
+        "version_id": 3516035,
+        "crate_id": "windows-sys",
+        "req": "^0.61",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "Win32_System_SystemInformation",
+          "Win32_System_Time"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/serde_urlencoded/0.7.1/dependencies",
+  "retrieved_at": "2026-12-07T15:10:04Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 3403315,
+        "version_id": 484373,
+        "crate_id": "form_urlencoded",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 3403316,
+        "version_id": 484373,
+        "crate_id": "itoa",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 3403317,
+        "version_id": 484373,
+        "crate_id": "ryu",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 3403318,
+        "version_id": 484373,
+        "crate_id": "serde",
+        "req": "^1.0.69",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 3403319,
+        "version_id": 484373,
+        "crate_id": "serde_derive",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      }
+    ]
+  }
+}

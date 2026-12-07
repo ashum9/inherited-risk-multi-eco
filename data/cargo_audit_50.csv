@@ -1,0 +1,51 @@
+crate,name,version,source_group,crates_io_normal_required,crates_io_normal_optional,crates_io_build_required,crates_io_build_optional,crates_io_dev_declared,crates_io_dev_only,depsdev_status,depsdev_error,depsdev_transitive_count,depsdev_direct_count,leaks_dev_deps,leaked_direct_dev_count,leaked_direct_dev_names,depsdev_after_dropping_root_dev_count,extra_nodes_from_dev_leak
+tokio@1.41.0,tokio,1.41.0,pilot_root,2,9,0,0,15,12,error,bytes/^1.0.0: no candidates found,,,False,0,,,
+reqwest@0.12.5,reqwest,0.12.5,pilot_root,27,27,0,0,13,6,error,bytes/^1.0: no candidates found,,,False,0,,,
+axum@0.7.5,axum,0.7.5,pilot_root,18,13,1,0,17,8,error,bytes/^1.0: no candidates found,,,False,0,,,
+clap@4.5.0,clap,4.5.0,pilot_root,1,1,0,0,6,6,error,snapbox/^0.4.16: no candidates found,,,False,0,,,
+serde@1.0.200,serde,1.0.200,pilot_root,1,1,0,0,1,0,ok,,5,1,False,0,,5,0
+humantime@2.1.0,humantime,2.1.0,pilot_root,0,0,0,0,3,3,ok,,56,3,True,3,chrono;rand;time,0,56
+dotenvy@0.15.7,dotenvy,0.15.7,pilot_root,0,1,0,0,2,2,ok,,29,3,True,2,once_cell;tempfile,19,10
+pulldown-cmark@0.11.0,pulldown-cmark,0.11.0,pilot_root,3,3,0,0,5,5,ok,,72,11,True,5,bincode;criterion;lazy_static;regex;serde_json,11,61
+addr2line@0.27.1,addr2line,0.27.1,closure_sample,1,10,0,0,4,4,error,object/^0.40.0: no candidates found,,,False,0,,,
+anstyle-parse@0.2.7,anstyle-parse,0.2.7,closure_sample,0,2,0,0,5,5,error,clap/^4: no candidates found,,,False,0,,,
+atomic-waker@1.1.2,atomic-waker,1.1.2,closure_sample,0,1,0,0,3,3,ok,,67,4,True,3,criterion;futures;rayon,1,66
+bitflags@2.13.2,bitflags,2.13.2,closure_sample,0,3,0,0,8,6,error,syn/^2.0.81: no candidates found,,,False,0,,,
+clap_lex@0.7.7,clap_lex,0.7.7,closure_sample,0,0,0,0,1,1,ok,,5,1,True,1,automod,0,5
+core_detect@1.0.0,core_detect,1.0.0,closure_sample,0,0,0,0,1,1,ok,,5,1,True,1,cupid,0,5
+errno@0.3.15,errno,0.3.15,closure_sample,2,0,0,0,0,0,error,http_404,,,False,0,,,
+foreign-types-shared@0.1.1,foreign-types-shared,0.1.1,closure_sample,0,0,0,0,0,0,ok,,0,0,False,0,,0,0
+futures-sink@0.3.34,futures-sink,0.3.34,closure_sample,0,0,0,0,0,0,ok,,0,0,False,0,,0,0
+getrandom@0.4.4,getrandom,0.4.4,closure_sample,3,3,0,0,0,0,error,http_404,,,False,0,,,
+http@1.6.0,http,1.6.0,closure_sample,2,0,0,0,5,5,error,http_404,,,False,0,,,
+hyper@1.13.0,hyper,1.13.0,closure_sample,4,13,0,0,14,8,error,http_404,,,False,0,,,
+icu_collections@2.4.0,icu_collections,2.4.0,closure_sample,6,2,0,0,6,5,error,yoke/^0.8.4: no candidates found,,,False,0,,,
+icu_properties@2.4.0,icu_properties,2.4.0,closure_sample,6,6,0,0,0,0,error,zerovec/^0.11.9: no candidates found,,,False,0,,,
+idna_adapter@1.2.2,idna_adapter,1.2.2,closure_sample,2,0,0,0,0,0,error,yoke/^0.8.2: no candidates found,,,False,0,,,
+itoa@1.0.19,itoa,1.0.19,closure_sample,0,1,0,0,1,1,ok,,49,2,True,1,criterion,5,44
+litemap@0.8.3,litemap,0.8.3,closure_sample,0,3,0,0,7,6,error,yoke/^0.8.3: no candidates found,,,False,0,,,
+mime@0.3.18,mime,0.3.18,closure_sample,0,0,0,0,0,0,ok,,0,0,False,0,,0,0
+object@0.40.0,object,0.40.0,closure_sample,1,8,0,0,0,0,error,hashbrown/^0.17.0: no candidates found,,,False,0,,,
+openssl-macros@0.1.1,openssl-macros,0.1.1,closure_sample,3,0,0,0,0,0,ok,,4,3,False,0,,4,0
+pin-project@1.2.0,pin-project,1.2.0,closure_sample,1,0,0,0,2,2,error,http_404,,,False,0,,,
+proc-macro2@1.0.107,proc-macro2,1.0.107,closure_sample,1,0,0,0,5,5,ok,,15,6,True,5,flate2;quote;rayon;rustversion;tar,1,14
+ring@0.17.14,ring,0.17.14,closure_sample,5,0,1,0,2,1,ok,,59,7,True,1,wasm-bindgen-test,18,41
+rustls-pemfile@2.2.0,rustls-pemfile,2.2.0,closure_sample,1,0,0,0,1,1,ok,,2,2,True,1,bencher,1,1
+schannel@0.1.30,schannel,0.1.30,closure_sample,1,0,0,0,1,0,ok,,2,1,False,0,,2,0
+serde_core@1.0.229,serde_core,1.0.229,closure_sample,1,0,0,0,2,1,error,syn/^3: no candidates found,,,False,0,,,
+serde_urlencoded@0.7.1,serde_urlencoded,0.7.1,closure_sample,4,0,0,0,1,1,ok,,10,5,True,1,serde_derive,10,0
+socket2@0.6.5,socket2,0.6.5,closure_sample,2,0,0,0,0,0,ok,,3,2,False,0,,3,0
+syn@3.0.10,syn,3.0.10,closure_sample,2,1,0,0,12,12,error,reqwest/^0.13: no candidates found,,,False,0,,,
+system-configuration-sys@0.5.0,system-configuration-sys,0.5.0,closure_sample,2,0,0,0,0,0,ok,,2,2,False,0,,2,0
+tokio-native-tls@0.3.1,tokio-native-tls,0.3.1,closure_sample,2,0,0,0,11,10,error,security_framework/^0.2: no candidates found,,,False,0,,,
+tower-service@0.3.3,tower-service,0.3.3,closure_sample,0,0,0,0,4,4,error,bytes/^0.5: no candidates found,,,False,0,,,
+unicase@2.10.0,unicase,2.10.0,closure_sample,0,0,0,0,0,0,ok,,0,0,False,0,,0,0
+url@2.5.9,url,2.5.9,closure_sample,3,2,0,0,5,3,error,http_404,,,False,0,,,
+want@0.3.2,want,0.3.2,closure_sample,1,0,0,0,2,2,ok,,9,3,True,2,tokio-executor;tokio-sync,1,8
+wasm-bindgen-macro@0.2.130,wasm-bindgen-macro,0.2.130,closure_sample,2,0,0,0,1,1,ok,,24,3,True,1,trybuild,7,17
+windows-link@0.2.1,windows-link,0.2.1,closure_sample,0,0,0,0,0,0,ok,,0,0,False,0,,0,0
+windows_aarch64_msvc@0.52.6,windows_aarch64_msvc,0.52.6,closure_sample,0,0,0,0,0,0,ok,,0,0,False,0,,0,0
+windows_x86_64_gnullvm@0.52.6,windows_x86_64_gnullvm,0.52.6,closure_sample,0,0,0,0,0,0,ok,,0,0,False,0,,0,0
+yoke@0.8.4,yoke,0.8.4,closure_sample,1,2,0,0,3,3,error,syn/^3: no candidates found,,,False,0,,,
+zeroize@1.9.2,zeroize,1.9.2,closure_sample,0,2,0,0,1,1,error,http_404,,,False,0,,,
+zmij@1.0.23,zmij,1.0.23,closure_sample,0,1,0,0,7,7,ok,,57,8,True,7,criterion;num-bigint;num-integer;num_cpus;opt-level;rand;ryu,5,52

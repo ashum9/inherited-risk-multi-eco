@@ -1,0 +1,150 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/bitflags/2.13.2/dependencies",
+  "retrieved_at": "2026-12-07T15:09:17Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 35976173,
+        "version_id": 3200598,
+        "crate_id": "arbitrary",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "derive"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 35976174,
+        "version_id": 3200598,
+        "crate_id": "bytemuck",
+        "req": "^1.12.2",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "derive"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 35976175,
+        "version_id": 3200598,
+        "crate_id": "rustversion",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 35976177,
+        "version_id": 3200598,
+        "crate_id": "serde",
+        "req": "^1.0.103",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "derive"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 35976176,
+        "version_id": 3200598,
+        "crate_id": "serde_json",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 35976178,
+        "version_id": 3200598,
+        "crate_id": "serde_test",
+        "req": "^1.0.19",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 35976179,
+        "version_id": 3200598,
+        "crate_id": "trybuild",
+        "req": "^1.0.18",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 35976180,
+        "version_id": 3200598,
+        "crate_id": "zerocopy",
+        "req": "^0.8",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "derive"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 35976170,
+        "version_id": 3200598,
+        "crate_id": "arbitrary",
+        "req": "^1.0",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 35976171,
+        "version_id": 3200598,
+        "crate_id": "bytemuck",
+        "req": "^1.12",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 35976172,
+        "version_id": 3200598,
+        "crate_id": "serde_core",
+        "req": "^1.0.228",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

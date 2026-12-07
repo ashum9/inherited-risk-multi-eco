@@ -1,0 +1,34 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/system-configuration-sys/0.5.0/dependencies",
+  "retrieved_at": "2026-12-07T15:10:10Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 3330248,
+        "version_id": 476988,
+        "crate_id": "core-foundation-sys",
+        "req": "^0.8",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 3330249,
+        "version_id": 476988,
+        "crate_id": "libc",
+        "req": "^0.2.49",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

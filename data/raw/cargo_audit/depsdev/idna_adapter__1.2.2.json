@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/idna_adapter/versions/1.2.2:dependencies",
+  "retrieved_at": "2026-12-07T15:09:41Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "yoke/^0.8.2: no candidates found"
+  }
+}

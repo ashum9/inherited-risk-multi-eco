@@ -1,0 +1,46 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/want/0.3.2/dependencies",
+  "retrieved_at": "2026-12-07T15:10:19Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 38615634,
+        "version_id": 3412714,
+        "crate_id": "tokio-executor",
+        "req": "^0.2.0-alpha.2",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 38615635,
+        "version_id": 3412714,
+        "crate_id": "tokio-sync",
+        "req": "^0.2.0-alpha.2",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 38615633,
+        "version_id": 3412714,
+        "crate_id": "try-lock",
+        "req": "^0.2.4",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/mime/versions/0.3.18:dependencies",
+  "retrieved_at": "2026-12-07T15:09:46Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "mime",
+          "version": "0.3.18"
+        },
+        "bundled": false,
+        "relation": "SELF",
+        "errors": []
+      }
+    ],
+    "edges": [],
+    "error": ""
+  }
+}

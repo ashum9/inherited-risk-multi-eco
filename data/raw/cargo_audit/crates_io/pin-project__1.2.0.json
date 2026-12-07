@@ -1,0 +1,46 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/pin-project/1.2.0/dependencies",
+  "retrieved_at": "2026-12-07T15:09:52Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 44493622,
+        "version_id": 3878572,
+        "crate_id": "pin-project-internal",
+        "req": "=1.2.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 44493623,
+        "version_id": 3878572,
+        "crate_id": "rustversion",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 44493624,
+        "version_id": 3878572,
+        "crate_id": "static_assertions",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      }
+    ]
+  }
+}

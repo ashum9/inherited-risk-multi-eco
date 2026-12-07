@@ -1,0 +1,60 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/atomic-waker/1.1.2/dependencies",
+  "retrieved_at": "2026-12-07T15:09:14Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 7729027,
+        "version_id": 906754,
+        "crate_id": "criterion",
+        "req": "^0.4.0",
+        "optional": false,
+        "default_features": false,
+        "features": [
+          "cargo_bench_support"
+        ],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 7729028,
+        "version_id": 906754,
+        "crate_id": "futures",
+        "req": "^0.3.5",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 7729029,
+        "version_id": 906754,
+        "crate_id": "rayon",
+        "req": "^1.7.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 7729026,
+        "version_id": 906754,
+        "crate_id": "portable-atomic",
+        "req": "^1",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

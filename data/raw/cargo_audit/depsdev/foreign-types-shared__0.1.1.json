@@ -1,0 +1,22 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/foreign-types-shared/versions/0.1.1:dependencies",
+  "retrieved_at": "2026-12-07T15:09:26Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [
+      {
+        "versionKey": {
+          "system": "CARGO",
+          "name": "foreign-types-shared",
+          "version": "0.1.1"
+        },
+        "bundled": false,
+        "relation": "SELF",
+        "errors": []
+      }
+    ],
+    "edges": [],
+    "error": ""
+  }
+}

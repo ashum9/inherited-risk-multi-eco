@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/object/versions/0.40.0:dependencies",
+  "retrieved_at": "2026-12-07T15:09:49Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "hashbrown/^0.17.0: no candidates found"
+  }
+}

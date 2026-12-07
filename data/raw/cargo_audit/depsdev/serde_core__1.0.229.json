@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/serde_core/versions/1.0.229:dependencies",
+  "retrieved_at": "2026-12-07T15:10:02Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "syn/^3: no candidates found"
+  }
+}

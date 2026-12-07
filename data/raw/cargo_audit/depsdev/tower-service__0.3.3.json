@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/tower-service/versions/0.3.3:dependencies",
+  "retrieved_at": "2026-12-07T15:10:14Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "bytes/^0.5: no candidates found"
+  }
+}

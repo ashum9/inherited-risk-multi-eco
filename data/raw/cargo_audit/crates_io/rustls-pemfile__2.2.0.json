@@ -1,0 +1,34 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/rustls-pemfile/2.2.0/dependencies",
+  "retrieved_at": "2026-12-07T15:09:58Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 12096047,
+        "version_id": 1286016,
+        "crate_id": "bencher",
+        "req": "^0.1.5",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 12096046,
+        "version_id": 1286016,
+        "crate_id": "rustls-pki-types",
+        "req": "^1.9",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

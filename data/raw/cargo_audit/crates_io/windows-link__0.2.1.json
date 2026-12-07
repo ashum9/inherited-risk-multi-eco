@@ -1,0 +1,9 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/windows-link/0.2.1/dependencies",
+  "retrieved_at": "2026-12-07T15:10:23Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": []
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/yoke/0.8.4/dependencies",
+  "retrieved_at": "2026-12-07T15:10:28Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 40666337,
+        "version_id": 3571669,
+        "crate_id": "bincode",
+        "req": "^1.3.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 40666338,
+        "version_id": 3571669,
+        "crate_id": "postcard",
+        "req": "^1.0.3",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 40666339,
+        "version_id": 3571669,
+        "crate_id": "serde",
+        "req": "^1.0.220",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 40666334,
+        "version_id": 3571669,
+        "crate_id": "stable_deref_trait",
+        "req": "^1.2.0",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 40666335,
+        "version_id": 3571669,
+        "crate_id": "yoke-derive",
+        "req": "^0.8.4",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 40666336,
+        "version_id": 3571669,
+        "crate_id": "zerofrom",
+        "req": "^0.1.6",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/zeroize/versions/1.9.2:dependencies",
+  "retrieved_at": "2026-12-07T15:10:30Z",
+  "http_status": 404,
+  "body": {
+    "raw": "dependencies not found"
+  }
+}

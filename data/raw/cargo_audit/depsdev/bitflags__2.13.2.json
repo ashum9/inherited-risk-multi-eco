@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/bitflags/versions/2.13.2:dependencies",
+  "retrieved_at": "2026-12-07T15:09:17Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "syn/^2.0.81: no candidates found"
+  }
+}

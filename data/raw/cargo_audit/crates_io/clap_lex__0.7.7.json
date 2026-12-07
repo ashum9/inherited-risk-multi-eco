@@ -1,0 +1,22 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/clap_lex/0.7.7/dependencies",
+  "retrieved_at": "2026-12-07T15:09:19Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 20206232,
+        "version_id": 1939052,
+        "crate_id": "automod",
+        "req": "^1.0.14",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      }
+    ]
+  }
+}

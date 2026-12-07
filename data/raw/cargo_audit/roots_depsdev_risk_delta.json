@@ -1,0 +1,152 @@
+[
+  {
+    "crate": "serde@1.0.200",
+    "runtime_dep_count": 5,
+    "depsdev_dep_count": 5,
+    "runtime_low5_scored_obs": [
+      1,
+      5,
+      5
+    ],
+    "depsdev_low5_scored_obs": [
+      1,
+      5,
+      5
+    ],
+    "runtime_osv_affected_packages": 0,
+    "runtime_osv_dedup_advisories": 0,
+    "depsdev_osv_affected_packages": 0,
+    "depsdev_osv_dedup_advisories": 0,
+    "advisories_detail": []
+  },
+  {
+    "crate": "humantime@2.1.0",
+    "runtime_dep_count": 0,
+    "depsdev_dep_count": 56,
+    "runtime_low5_scored_obs": [
+      0,
+      0,
+      0
+    ],
+    "depsdev_low5_scored_obs": [
+      21,
+      46,
+      56
+    ],
+    "runtime_osv_affected_packages": 0,
+    "runtime_osv_dedup_advisories": 0,
+    "depsdev_osv_affected_packages": 3,
+    "depsdev_osv_dedup_advisories": 3,
+    "advisories_detail": [
+      {
+        "package": "chrono@0.4.45",
+        "primary_id": "RUSTSEC-2026-0543",
+        "all_ids": [
+          "RUSTSEC-2026-0543"
+        ],
+        "reached_via": "dev-only"
+      },
+      {
+        "package": "rand_os@0.1.3",
+        "primary_id": "RUSTSEC-2025-0124",
+        "all_ids": [
+          "RUSTSEC-2025-0124"
+        ],
+        "reached_via": "dev-only"
+      },
+      {
+        "package": "time@0.1.45",
+        "primary_id": "CVE-2020-26235",
+        "all_ids": [
+          "CVE-2020-26235",
+          "GHSA-wcg3-cvx6-7396",
+          "RUSTSEC-2020-0071"
+        ],
+        "reached_via": "dev-only"
+      }
+    ]
+  },
+  {
+    "crate": "dotenvy@0.15.7",
+    "runtime_dep_count": 0,
+    "depsdev_dep_count": 29,
+    "runtime_low5_scored_obs": [
+      0,
+      0,
+      0
+    ],
+    "depsdev_low5_scored_obs": [
+      12,
+      23,
+      29
+    ],
+    "runtime_osv_affected_packages": 0,
+    "runtime_osv_dedup_advisories": 0,
+    "depsdev_osv_affected_packages": 1,
+    "depsdev_osv_dedup_advisories": 2,
+    "advisories_detail": [
+      {
+        "package": "atty@0.2.14",
+        "primary_id": "RUSTSEC-2021-0145",
+        "all_ids": [
+          "GHSA-g98v-hv3f-hcfr",
+          "RUSTSEC-2021-0145"
+        ],
+        "reached_via": "optional-non-default"
+      },
+      {
+        "package": "atty@0.2.14",
+        "primary_id": "RUSTSEC-2024-0375",
+        "all_ids": [
+          "RUSTSEC-2024-0375"
+        ],
+        "reached_via": "optional-non-default"
+      }
+    ]
+  },
+  {
+    "crate": "pulldown-cmark@0.11.0",
+    "runtime_dep_count": 6,
+    "depsdev_dep_count": 72,
+    "runtime_low5_scored_obs": [
+      3,
+      5,
+      6
+    ],
+    "depsdev_low5_scored_obs": [
+      18,
+      48,
+      72
+    ],
+    "runtime_osv_affected_packages": 0,
+    "runtime_osv_dedup_advisories": 0,
+    "depsdev_osv_affected_packages": 2,
+    "depsdev_osv_dedup_advisories": 3,
+    "advisories_detail": [
+      {
+        "package": "bincode@1.3.3",
+        "primary_id": "RUSTSEC-2025-0141",
+        "all_ids": [
+          "RUSTSEC-2025-0141"
+        ],
+        "reached_via": "dev-only"
+      },
+      {
+        "package": "serde_json@1.0.143",
+        "primary_id": "RUSTSEC-2026-0649",
+        "all_ids": [
+          "RUSTSEC-2026-0649"
+        ],
+        "reached_via": "dev-only"
+      },
+      {
+        "package": "serde_json@1.0.143",
+        "primary_id": "RUSTSEC-2026-0650",
+        "all_ids": [
+          "RUSTSEC-2026-0650"
+        ],
+        "reached_via": "dev-only"
+      }
+    ]
+  }
+]

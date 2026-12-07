@@ -1,0 +1,34 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/itoa/1.0.19/dependencies",
+  "retrieved_at": "2026-12-07T15:09:43Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 42955977,
+        "version_id": 3755435,
+        "crate_id": "criterion",
+        "req": "^0.8",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(not(miri))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42955976,
+        "version_id": 3755435,
+        "crate_id": "no-panic",
+        "req": "^0.1",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

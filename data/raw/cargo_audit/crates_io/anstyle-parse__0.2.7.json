@@ -1,0 +1,94 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/anstyle-parse/0.2.7/dependencies",
+  "retrieved_at": "2026-12-07T15:09:13Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 15654037,
+        "version_id": 1590532,
+        "crate_id": "codegenrs",
+        "req": "^3.0.1",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 15654038,
+        "version_id": 1590532,
+        "crate_id": "divan",
+        "req": "^0.1.14",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 15654039,
+        "version_id": 1590532,
+        "crate_id": "proptest",
+        "req": "^1.4.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 15654040,
+        "version_id": 1590532,
+        "crate_id": "snapbox",
+        "req": "^0.6.5",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 15654041,
+        "version_id": 1590532,
+        "crate_id": "vte_generate_state_changes",
+        "req": "^0.1.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 15654035,
+        "version_id": 1590532,
+        "crate_id": "arrayvec",
+        "req": "^0.7.2",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 15654036,
+        "version_id": 1590532,
+        "crate_id": "utf8parse",
+        "req": "^0.2.1",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

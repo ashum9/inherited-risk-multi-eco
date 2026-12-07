@@ -1,0 +1,82 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/proc-macro2/1.0.107/dependencies",
+  "retrieved_at": "2026-12-07T15:09:55Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 31203696,
+        "version_id": 2817480,
+        "crate_id": "flate2",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 31203697,
+        "version_id": 2817480,
+        "crate_id": "quote",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 31203698,
+        "version_id": 2817480,
+        "crate_id": "rayon",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 31203699,
+        "version_id": 2817480,
+        "crate_id": "rustversion",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 31203700,
+        "version_id": 2817480,
+        "crate_id": "tar",
+        "req": "^0.4",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 31203695,
+        "version_id": 2817480,
+        "crate_id": "unicode-ident",
+        "req": "^1.0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "tokio@1.41.0": {
+    "ok": true,
+    "cargo_tree_edges_normal_host_count": 1,
+    "normal_dep_count": 12,
+    "normal_plus_build_dep_count": 12,
+    "cargo_lock_dep_count": 12,
+    "syft_library_dep_count": 12,
+    "build_only_deps": []
+  },
+  "reqwest@0.12.5": {
+    "ok": true,
+    "cargo_tree_edges_normal_host_count": 99,
+    "normal_dep_count": 153,
+    "normal_plus_build_dep_count": 159,
+    "cargo_lock_dep_count": 159,
+    "syft_library_dep_count": 159,
+    "build_only_deps": [
+      "cc@1.13.0",
+      "find-msvc-tools@0.1.17",
+      "pkg-config@0.3.34",
+      "rustversion@1.0.23",
+      "shlex@2.0.1",
+      "vcpkg@0.2.15"
+    ]
+  },
+  "axum@0.7.5": {
+    "ok": true,
+    "cargo_tree_edges_normal_host_count": 50,
+    "normal_dep_count": 54,
+    "normal_plus_build_dep_count": 54,
+    "cargo_lock_dep_count": 54,
+    "syft_library_dep_count": 54,
+    "build_only_deps": []
+  },
+  "clap@4.5.0": {
+    "ok": true,
+    "cargo_tree_edges_normal_host_count": 10,
+    "normal_dep_count": 14,
+    "normal_plus_build_dep_count": 14,
+    "cargo_lock_dep_count": 14,
+    "syft_library_dep_count": 14,
+    "build_only_deps": []
+  },
+  "serde@1.0.200": {
+    "ok": true,
+    "cargo_tree_edges_normal_host_count": 0,
+    "normal_dep_count": 5,
+    "normal_plus_build_dep_count": 5,
+    "cargo_lock_dep_count": 5,
+    "syft_library_dep_count": 5,
+    "build_only_deps": []
+  },
+  "humantime@2.1.0": {
+    "ok": true,
+    "cargo_tree_edges_normal_host_count": 0,
+    "normal_dep_count": 0,
+    "normal_plus_build_dep_count": 0,
+    "cargo_lock_dep_count": 0,
+    "syft_library_dep_count": 0,
+    "build_only_deps": []
+  },
+  "dotenvy@0.15.7": {
+    "ok": true,
+    "cargo_tree_edges_normal_host_count": 0,
+    "normal_dep_count": 0,
+    "normal_plus_build_dep_count": 0,
+    "cargo_lock_dep_count": 0,
+    "syft_library_dep_count": 0,
+    "build_only_deps": []
+  },
+  "pulldown-cmark@0.11.0": {
+    "ok": true,
+    "cargo_tree_edges_normal_host_count": 6,
+    "normal_dep_count": 6,
+    "normal_plus_build_dep_count": 6,
+    "cargo_lock_dep_count": 6,
+    "syft_library_dep_count": 6,
+    "build_only_deps": []
+  },
+  "proc-macro2@1.0.107": {
+    "ok": true,
+    "cargo_tree_edges_normal_host_count": 1,
+    "normal_dep_count": 1,
+    "normal_plus_build_dep_count": 1,
+    "cargo_lock_dep_count": 1,
+    "syft_library_dep_count": 1,
+    "build_only_deps": []
+  },
+  "ring@0.17.14": {
+    "ok": true,
+    "cargo_tree_edges_normal_host_count": 4,
+    "normal_dep_count": 15,
+    "normal_plus_build_dep_count": 18,
+    "cargo_lock_dep_count": 18,
+    "syft_library_dep_count": 18,
+    "build_only_deps": [
+      "cc@1.13.0",
+      "find-msvc-tools@0.1.17",
+      "shlex@2.0.1"
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/zmij/1.0.23/dependencies",
+  "retrieved_at": "2026-12-07T15:10:32Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 30747316,
+        "version_id": 2776724,
+        "crate_id": "criterion",
+        "req": "^0.8",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": "cfg(not(miri))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 30747310,
+        "version_id": 2776724,
+        "crate_id": "num-bigint",
+        "req": "^0.5",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 30747311,
+        "version_id": 2776724,
+        "crate_id": "num-integer",
+        "req": "^0.1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 30747312,
+        "version_id": 2776724,
+        "crate_id": "num_cpus",
+        "req": "^1.8",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 30747313,
+        "version_id": 2776724,
+        "crate_id": "opt-level",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 30747314,
+        "version_id": 2776724,
+        "crate_id": "rand",
+        "req": "^0.10",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 30747315,
+        "version_id": 2776724,
+        "crate_id": "ryu",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 30747309,
+        "version_id": 2776724,
+        "crate_id": "no-panic",
+        "req": "^0.1.36",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/icu_collections/versions/2.4.0:dependencies",
+  "retrieved_at": "2026-12-07T15:09:37Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "yoke/^0.8.4: no candidates found"
+  }
+}

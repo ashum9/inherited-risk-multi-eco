@@ -1,0 +1,11 @@
+{
+  "source": "deps.dev",
+  "url": "https://api.deps.dev/v3/systems/cargo/packages/clap/versions/4.5.0:dependencies",
+  "retrieved_at": "2026-12-07T15:09:00Z",
+  "http_status": 200,
+  "body": {
+    "nodes": [],
+    "edges": [],
+    "error": "snapbox/^0.4.16: no candidates found"
+  }
+}

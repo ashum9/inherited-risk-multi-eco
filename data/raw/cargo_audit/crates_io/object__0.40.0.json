@@ -1,0 +1,120 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/object/0.40.0/dependencies",
+  "retrieved_at": "2026-12-07T15:09:48Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 32358773,
+        "version_id": 2908107,
+        "crate_id": "memchr",
+        "req": "^2.4.1",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32358769,
+        "version_id": 2908107,
+        "crate_id": "crc32fast",
+        "req": "^1.2",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32358770,
+        "version_id": 2908107,
+        "crate_id": "flate2",
+        "req": "^1",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32358771,
+        "version_id": 2908107,
+        "crate_id": "hashbrown",
+        "req": "^0.17.0",
+        "optional": true,
+        "default_features": false,
+        "features": [
+          "default-hasher"
+        ],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32358772,
+        "version_id": 2908107,
+        "crate_id": "indexmap",
+        "req": "^2.14",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32358767,
+        "version_id": 2908107,
+        "crate_id": "rustc-std-workspace-alloc",
+        "req": "^1.0.0",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32358768,
+        "version_id": 2908107,
+        "crate_id": "rustc-std-workspace-core",
+        "req": "^1.0.0",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32358774,
+        "version_id": 2908107,
+        "crate_id": "ruzstd",
+        "req": "^0.9.0",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 32358775,
+        "version_id": 2908107,
+        "crate_id": "wasmparser",
+        "req": "^0.255.0",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}

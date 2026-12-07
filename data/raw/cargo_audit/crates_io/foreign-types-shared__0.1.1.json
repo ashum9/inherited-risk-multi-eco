@@ -1,0 +1,9 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/foreign-types-shared/0.1.1/dependencies",
+  "retrieved_at": "2026-12-07T15:09:26Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": []
+  }
+}

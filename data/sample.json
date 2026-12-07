@@ -1,0 +1,33 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "Stratified multi-ecosystem pilot sample (Cargo, PyPI, npm) testing toolchain behavior, Scorecard -1 handling, deps.dev vs lockfile/SBOM fallback, and popularity stratification.",
+  "criticality_snapshot": "ossf/criticality_score data/20250725_all.csv.gz (frozen snapshot dated 2025-07-25; GCP hosting retired 2026-08-29)",
+  "projects": [
+    {"ecosystem": "CARGO", "name": "tokio", "version": "1.41.0", "stratum": "popular_critical", "repo_hint": "github.com/tokio-rs/tokio"},
+    {"ecosystem": "CARGO", "name": "reqwest", "version": "0.12.5", "stratum": "popular_critical", "repo_hint": "github.com/seanmonstar/reqwest"},
+    {"ecosystem": "CARGO", "name": "axum", "version": "0.7.5", "stratum": "popular_critical", "repo_hint": "github.com/tokio-rs/axum"},
+    {"ecosystem": "CARGO", "name": "clap", "version": "4.5.0", "stratum": "popular_critical", "repo_hint": "github.com/clap-rs/clap"},
+    {"ecosystem": "CARGO", "name": "serde", "version": "1.0.200", "stratum": "long_tail", "repo_hint": "github.com/serde-rs/serde"},
+    {"ecosystem": "CARGO", "name": "humantime", "version": "2.1.0", "stratum": "long_tail", "repo_hint": "github.com/tailhook/humantime"},
+    {"ecosystem": "CARGO", "name": "dotenvy", "version": "0.15.7", "stratum": "long_tail", "repo_hint": "github.com/allan2/dotenvy"},
+    {"ecosystem": "CARGO", "name": "pulldown-cmark", "version": "0.11.0", "stratum": "long_tail", "repo_hint": "github.com/pulldown-cmark/pulldown-cmark"},
+
+    {"ecosystem": "PYPI", "name": "requests", "version": "2.32.3", "stratum": "popular_critical", "repo_hint": "github.com/psf/requests"},
+    {"ecosystem": "PYPI", "name": "flask", "version": "3.1.0", "stratum": "popular_critical", "repo_hint": "github.com/pallets/flask"},
+    {"ecosystem": "PYPI", "name": "fastapi", "version": "0.115.0", "stratum": "popular_critical", "repo_hint": "github.com/fastapi/fastapi"},
+    {"ecosystem": "PYPI", "name": "httpx", "version": "0.27.2", "stratum": "popular_critical", "repo_hint": "github.com/encode/httpx"},
+    {"ecosystem": "PYPI", "name": "python-dotenv", "version": "1.0.1", "stratum": "long_tail", "repo_hint": "github.com/theskumar/python-dotenv"},
+    {"ecosystem": "PYPI", "name": "toml", "version": "0.10.2", "stratum": "long_tail", "repo_hint": "github.com/uiri/toml"},
+    {"ecosystem": "PYPI", "name": "schedule", "version": "1.2.2", "stratum": "long_tail", "repo_hint": "github.com/dbader/schedule"},
+    {"ecosystem": "PYPI", "name": "validators", "version": "0.34.0", "stratum": "long_tail", "repo_hint": "github.com/python-validators/validators"},
+
+    {"ecosystem": "NPM", "name": "express", "version": "4.21.1", "stratum": "popular_critical", "repo_hint": "github.com/expressjs/express"},
+    {"ecosystem": "NPM", "name": "axios", "version": "1.7.7", "stratum": "popular_critical", "repo_hint": "github.com/axios/axios"},
+    {"ecosystem": "NPM", "name": "commander", "version": "12.1.0", "stratum": "popular_critical", "repo_hint": "github.com/tj/commander.js"},
+    {"ecosystem": "NPM", "name": "chalk", "version": "5.3.0", "stratum": "popular_critical", "repo_hint": "github.com/chalk/chalk"},
+    {"ecosystem": "NPM", "name": "dotenv", "version": "16.4.5", "stratum": "long_tail", "repo_hint": "github.com/motdotla/dotenv"},
+    {"ecosystem": "NPM", "name": "kleur", "version": "4.1.5", "stratum": "long_tail", "repo_hint": "github.com/lukeed/kleur"},
+    {"ecosystem": "NPM", "name": "ms", "version": "2.1.3", "stratum": "long_tail", "repo_hint": "github.com/vercel/ms"},
+    {"ecosystem": "NPM", "name": "slugify", "version": "1.6.6", "stratum": "long_tail", "repo_hint": "github.com/simov/slugify"}
+  ]
+}

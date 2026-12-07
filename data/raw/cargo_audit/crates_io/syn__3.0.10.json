@@ -1,0 +1,192 @@
+{
+  "source": "crates.io",
+  "url": "https://crates.io/api/v1/crates/syn/3.0.10/dependencies",
+  "retrieved_at": "2026-12-07T15:10:08Z",
+  "http_status": 200,
+  "body": {
+    "dependencies": [
+      {
+        "id": 42973663,
+        "version_id": 3756967,
+        "crate_id": "anyhow",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973664,
+        "version_id": 3756967,
+        "crate_id": "automod",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973670,
+        "version_id": 3756967,
+        "crate_id": "flate2",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(not(miri))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973665,
+        "version_id": 3756967,
+        "crate_id": "insta",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973660,
+        "version_id": 3756967,
+        "crate_id": "proc-macro2",
+        "req": "^1.0.91",
+        "optional": false,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 42973671,
+        "version_id": 3756967,
+        "crate_id": "rayon",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(not(miri))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973666,
+        "version_id": 3756967,
+        "crate_id": "ref-cast",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973672,
+        "version_id": 3756967,
+        "crate_id": "reqwest",
+        "req": "^0.13",
+        "optional": false,
+        "default_features": true,
+        "features": [
+          "blocking"
+        ],
+        "target": "cfg(not(miri))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973667,
+        "version_id": 3756967,
+        "crate_id": "rustversion",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973668,
+        "version_id": 3756967,
+        "crate_id": "syn-test-suite",
+        "req": "^0",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973673,
+        "version_id": 3756967,
+        "crate_id": "tar",
+        "req": "^0.4.16",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(not(miri))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973669,
+        "version_id": 3756967,
+        "crate_id": "termcolor",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973662,
+        "version_id": 3756967,
+        "crate_id": "unicode-ident",
+        "req": "^1",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      },
+      {
+        "id": 42973674,
+        "version_id": 3756967,
+        "crate_id": "walkdir",
+        "req": "^2.3.2",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": "cfg(not(miri))",
+        "kind": "dev",
+        "downloads": 0
+      },
+      {
+        "id": 42973661,
+        "version_id": 3756967,
+        "crate_id": "quote",
+        "req": "^1.0.35",
+        "optional": true,
+        "default_features": false,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 0
+      }
+    ]
+  }
+}
