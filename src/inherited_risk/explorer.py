@@ -163,6 +163,9 @@ def generate_explorer_html(
       --radius-lg: 20px;
       --radius: 14px;
       --radius-sm: 10px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
       --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
       font: 100%/1.5 var(--sans);
@@ -349,15 +352,32 @@ def generate_explorer_html(
       text-decoration: none;
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 110ms ease-out, background-color 140ms ease, border-color 140ms ease;
+      transition:
+        transform 160ms var(--ease-out),
+        background-color 140ms var(--ease-out),
+        border-color 140ms var(--ease-out),
+        color 140ms var(--ease-out);
     }}
     .btn:active {{
-      transform: scale(0.965);
+      transform: scale(0.97);
     }}
     .btn-tint {{
       background: var(--tint);
       border-color: transparent;
       color: #ffffff;
+    }}
+    .btn-confirm {{
+      background: var(--green) !important;
+      border-color: transparent !important;
+      color: #ffffff !important;
+    }}
+    .copy-btn-fixed {{
+      min-inline-size: 9.6rem;
+    }}
+    .btn-icon {{
+      inline-size: 0.92rem;
+      block-size: 0.92rem;
+      flex-shrink: 0;
     }}
     @media (hover: hover) and (pointer: fine) {{
       .btn:hover {{
@@ -368,9 +388,20 @@ def generate_explorer_html(
       }}
     }}
 
-    /* Editorial Hero with Optical Typography */
+    /* Editorial Hero with Optical Typography & First-Load Reveal */
+    @keyframes bearEnter {{
+      from {{
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+      }}
+      to {{
+        opacity: 1;
+        transform: none;
+      }}
+    }}
     .hero {{
       padding-block: 1.75rem 1.1rem;
+      animation: bearEnter 300ms var(--ease-out) backwards;
     }}
     .hero-eyebrow {{
       display: inline-flex;
@@ -424,18 +455,29 @@ def generate_explorer_html(
       border: 1px solid var(--border-strong);
       box-shadow: 0 18px 42px -12px rgb(0 0 0 / 0.25);
       transform-origin: top right;
+      visibility: visible;
       opacity: 1;
-      transform: scale(1) translateY(0);
+      transform: scale(1) translate3d(0, 0, 0);
       filter: blur(0px);
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease, filter 180ms ease;
+      transition:
+        transform 180ms var(--ease-out),
+        opacity 160ms var(--ease-out),
+        filter 160ms var(--ease-out),
+        visibility 0s linear 0s;
       z-index: 90;
     }}
     .info-popover[hidden] {{
       display: block;
+      visibility: hidden;
       pointer-events: none;
       opacity: 0;
-      transform: scale(0.94) translateY(-6px);
-      filter: blur(4px);
+      transform: scale(0.95) translate3d(0, -4px, 0);
+      filter: blur(2px);
+      transition:
+        transform 130ms var(--ease-out),
+        opacity 120ms var(--ease-out),
+        filter 120ms var(--ease-out),
+        visibility 0s linear 130ms;
     }}
     .info-popover h3 {{
       margin: 0 0 0.45rem;
@@ -463,6 +505,20 @@ def generate_explorer_html(
       border-radius: var(--radius-lg);
       padding: clamp(1.1rem, 2.5vw, 1.6rem);
       box-shadow: var(--shadow-card);
+      animation: bearEnter 320ms var(--ease-out) backwards;
+    }}
+    main > .surface-card:nth-of-type(1) {{ animation-delay: 45ms; }}
+    main > .surface-card:nth-of-type(2) {{ animation-delay: 90ms; }}
+    main > .surface-card:nth-of-type(3) {{ animation-delay: 125ms; }}
+    main > .surface-card:nth-of-type(4) {{ animation-delay: 155ms; }}
+
+    .root-stage {{
+      transition: filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
+    }}
+    .root-stage.is-swapping {{
+      filter: blur(2px);
+      opacity: 0.72;
+      transition-duration: 0ms;
     }}
 
     .section-head {{
@@ -520,10 +576,10 @@ def generate_explorer_html(
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
-      transition: color 140ms ease, transform 100ms ease-out;
+      transition: color 140ms var(--ease-out), transform 150ms var(--ease-out);
     }}
     .seg-btn:active {{
-      transform: scale(0.96);
+      transform: scale(0.97);
     }}
     .seg-btn[aria-pressed="true"] {{
       color: var(--text);
@@ -590,9 +646,18 @@ def generate_explorer_html(
       padding: 0.18rem 0.45rem;
       border-radius: 6px;
       cursor: pointer;
-      transition: transform 100ms ease-out, background-color 140ms ease, color 140ms ease;
+      transition:
+        transform 150ms var(--ease-out),
+        background-color 140ms var(--ease-out),
+        color 140ms var(--ease-out);
     }}
-    .tick-btn:active {{ transform: scale(0.95); }}
+    .tick-btn:active {{ transform: scale(0.96); }}
+    @media (hover: hover) and (pointer: fine) {{
+      .tick-btn:hover {{
+        background: var(--surface-subtle);
+        color: var(--text);
+      }}
+    }}
     .tick-btn.is-active {{
       background: var(--tint-soft);
       color: var(--tint-ink);
@@ -624,9 +689,19 @@ def generate_explorer_html(
       font-weight: 600;
       cursor: pointer;
       min-block-size: 1.8rem;
-      transition: transform 110ms ease-out, background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      transition:
+        transform 160ms var(--ease-out),
+        background-color 140ms var(--ease-out),
+        color 140ms var(--ease-out),
+        border-color 140ms var(--ease-out);
     }}
-    .quick-pill:active {{ transform: scale(0.96); }}
+    .quick-pill:active {{ transform: scale(0.97); }}
+    @media (hover: hover) and (pointer: fine) {{
+      .quick-pill:not([aria-pressed="true"]):hover {{
+        border-color: var(--border-strong);
+        color: var(--text);
+      }}
+    }}
     .quick-pill[aria-pressed="true"] {{
       background: var(--text);
       color: var(--bg);
@@ -820,12 +895,15 @@ def generate_explorer_html(
 
     .dep-row {{
       cursor: pointer;
-      transition: background-color 120ms ease;
+      transition: background-color 120ms var(--ease-out);
     }}
     @media (hover: hover) and (pointer: fine) {{
       .dep-row:hover td,
       .dep-row:hover th {{
         background: var(--tint-soft);
+      }}
+      .dep-row:hover .row-inspect-btn {{
+        text-decoration-color: var(--tint);
       }}
     }}
 
@@ -846,17 +924,34 @@ def generate_explorer_html(
     .sweep-bar-track {{
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
     }}
-    .sweep-bar {{
+    .sweep-rail {{
+      position: relative;
+      inline-size: 140px;
       block-size: 0.55rem;
       border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      flex-shrink: 0;
+    }}
+    .sweep-bar {{
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
       background: var(--tint);
-      min-inline-size: 4px;
-      transition: inline-size 160ms ease-out;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 220ms var(--ease-out);
+      will-change: transform;
+      z-index: 2;
     }}
     .sweep-bar-ceil {{
       background: var(--amber);
+      z-index: 1;
+    }}
+    .is-scrubbing .sweep-bar {{
+      transition-duration: 0ms;
     }}
 
     @container (width < 620px) {{
@@ -893,7 +988,7 @@ def generate_explorer_html(
       background: var(--scrim);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 220ms ease;
+      transition: opacity 260ms var(--ease-out);
       z-index: 200;
     }}
     .sheet-backdrop.open {{
@@ -945,6 +1040,23 @@ def generate_explorer_html(
       display: grid;
       gap: 1rem;
     }}
+    @keyframes bearSheetItemIn {{
+      from {{
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+      }}
+      to {{
+        opacity: 1;
+        transform: none;
+      }}
+    }}
+    .sheet.is-opening .sheet-body > * {{
+      animation: bearSheetItemIn 280ms var(--ease-out) backwards;
+    }}
+    .sheet.is-opening .sheet-body > *:nth-child(1) {{ animation-delay: 40ms; }}
+    .sheet.is-opening .sheet-body > *:nth-child(2) {{ animation-delay: 85ms; }}
+    .sheet.is-opening .sheet-body > *:nth-child(3) {{ animation-delay: 120ms; }}
+    .sheet.is-opening .sheet-body > *:nth-child(4) {{ animation-delay: 145ms; }}
     .sheet-title {{
       margin: 0;
       font-family: var(--mono);
@@ -971,10 +1083,10 @@ def generate_explorer_html(
       font-size: 0.84rem;
       font-weight: 600;
       box-shadow: 0 12px 30px -8px rgb(0 0 0 / 0.35);
-      transform: translate3d(0, 140%, 0);
+      transform: translate3d(0, calc(100% + 1.5rem), 0);
       opacity: 0;
       pointer-events: none;
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+      transition: transform 380ms var(--ease-drawer), opacity 300ms ease;
     }}
     .toast.visible {{
       transform: translate3d(0, 0, 0);
@@ -990,10 +1102,32 @@ def generate_explorer_html(
 
     @media (prefers-reduced-motion: reduce) {{
       *, *::before, *::after {{
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
         transition-duration: 0.01ms !important;
       }}
-      .info-popover {{ filter: none !important; }}
+      .hero, .surface-card, .sheet.is-opening .sheet-body > * {{
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }}
+      .info-popover, .root-stage, .root-stage.is-swapping {{
+        filter: none !important;
+      }}
+      .info-popover {{
+        transition: opacity 150ms ease, visibility 0s linear 0s !important;
+      }}
+      .info-popover[hidden] {{
+        transform: none !important;
+        transition: opacity 120ms ease, visibility 0s linear 120ms !important;
+      }}
+      .sheet-backdrop {{
+        transition: opacity 150ms ease !important;
+      }}
       .toast {{ transform: none !important; }}
+      .btn:active, .seg-btn:active, .tick-btn:active, .quick-pill:active {{
+        transform: none !important;
+      }}
     }}
 
     footer {{
@@ -1120,12 +1254,23 @@ def generate_explorer_html(
     <section class="surface-card" aria-labelledby="root-card-heading">
       <div class="section-head">
         <h2 id="root-card-heading">2. "What You Inherit" Support Card</h2>
-        <button id="copy-card-btn" type="button" class="btn btn-tint">Copy 1-Min Card</button>
+        <button id="copy-card-btn" type="button" class="btn btn-tint copy-btn-fixed">
+          <svg id="copy-icon" class="btn-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="5" width="8.5" height="9" rx="1.8"></rect>
+            <path d="M3.5 11H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h6.5A1.5 1.5 0 0 1 11 3v.5"></path>
+          </svg>
+          <svg id="check-icon" class="btn-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M3.2 8.4l3.1 3.1 6.5-6.8"></path>
+          </svg>
+          <span id="copy-label">Copy 1-Min Card</span>
+        </button>
       </div>
-      <div id="root-kpis" class="kpi-grid"></div>
-      <div id="root-checks" class="checks-strip" aria-label="Root Scorecard check profile"></div>
-      <div id="root-context"></div>
-      <div id="root-help-area"></div>
+      <div id="root-stage" class="root-stage">
+        <div id="root-kpis" class="kpi-grid"></div>
+        <div id="root-checks" class="checks-strip" aria-label="Root Scorecard check profile"></div>
+        <div id="root-context"></div>
+        <div id="root-help-area"></div>
+      </div>
     </section>
 
     <section class="surface-card" aria-labelledby="sweep-heading">
@@ -1298,8 +1443,12 @@ def generate_explorer_html(
       const guideBtn = document.getElementById("guide-btn");
       const guidePopover = document.getElementById("guide-popover");
       const copyBtn = document.getElementById("copy-card-btn");
+      const copyIcon = document.getElementById("copy-icon");
+      const checkIcon = document.getElementById("check-icon");
+      const copyLabel = document.getElementById("copy-label");
       const toastEl = document.getElementById("toast");
 
+      const rootStage = document.getElementById("root-stage");
       const rootKpis = document.getElementById("root-kpis");
       const rootChecks = document.getElementById("root-checks");
       const rootContext = document.getElementById("root-context");
@@ -1325,6 +1474,15 @@ def generate_explorer_html(
 
       function clearNode(node) {{
         while (node.firstChild) node.removeChild(node.firstChild);
+      }}
+
+      function pulseRootStage() {{
+        if (reducedMotion.matches || !rootStage) return;
+        rootStage.classList.add("is-swapping");
+        void rootStage.offsetWidth;
+        requestAnimationFrame(() => {{
+          rootStage.classList.remove("is-swapping");
+        }});
       }}
 
       function showToast(msg) {{
@@ -1578,8 +1736,37 @@ def generate_explorer_html(
           `Active cohort: ${{activeEco}} — ${{qualified.length}} of ${{pool.length}} roots meet Scorecard >= ${{cutoff.toFixed(1)}}` +
           (qualified.length === 0 ? " (lower cutoff below 6.8 or choose All to include Cargo roots)." : ".");
 
-        clearNode(sweepTbody);
-        for (const [label, isWeak, isUnk] of defs) {{
+        if (!sweepTbody._rows) {{
+          clearNode(sweepTbody);
+          sweepTbody._rows = defs.map(([label]) => {{
+            const tr = el("tr");
+            const th = el("th", null, label);
+            th.setAttribute("scope", "row");
+            tr.appendChild(th);
+            const floorTd = el("td", "mono");
+            const ceilTd = el("td", "mono");
+            tr.appendChild(floorTd);
+            tr.appendChild(ceilTd);
+
+            const vizTd = el("td");
+            const track = el("div", "sweep-bar-track");
+            const rail = el("div", "sweep-rail");
+            const ceilBar = el("div", "sweep-bar sweep-bar-ceil");
+            const floorBar = el("div", "sweep-bar");
+            rail.appendChild(ceilBar);
+            rail.appendChild(floorBar);
+            const gapPill = el("span", "pill pill-warn");
+            gapPill.hidden = true;
+            track.appendChild(rail);
+            track.appendChild(gapPill);
+            vizTd.appendChild(track);
+            tr.appendChild(vizTd);
+            sweepTbody.appendChild(tr);
+            return {{ floorTd, ceilTd, ceilBar, floorBar, gapPill }};
+          }});
+        }}
+
+        defs.forEach(([label, isWeak, isUnk], idx) => {{
           let floorHits = 0;
           let ceilHits = 0;
           for (const r of qualified) {{
@@ -1593,30 +1780,24 @@ def generate_explorer_html(
           const floorPct = nq ? Math.round((floorHits / nq) * 1000) / 10 : 0;
           const ceilPct = nq ? Math.round((ceilHits / nq) * 1000) / 10 : 0;
 
-          const tr = el("tr");
-          const th = el("th", null, label);
-          th.setAttribute("scope", "row");
-          tr.appendChild(th);
-          tr.appendChild(el("td", "mono", `${{floorHits}}/${{nq}} (${{floorPct}}%)`));
-          tr.appendChild(
-            el("td", "mono", includeCeiling ? `${{ceilHits}}/${{nq}} (${{ceilPct}}%)` : "Hidden")
-          );
+          const rowObj = sweepTbody._rows[idx];
+          rowObj.floorTd.textContent = `${{floorHits}}/${{nq}} (${{floorPct}}%)`;
+          rowObj.ceilTd.textContent = includeCeiling ? `${{ceilHits}}/${{nq}} (${{ceilPct}}%)` : "Hidden";
 
-          const vizTd = el("td");
-          const track = el("div", "sweep-bar-track");
-          const fbar = el("div", "sweep-bar");
-          fbar.style.inlineSize = `${{Math.max(4, Math.round(floorPct * 1.4))}}px`;
-          track.appendChild(fbar);
+          const floorFrac = floorPct > 0 ? Math.max(0.03, floorPct / 100) : 0;
+          const ceilFrac = includeCeiling && ceilPct > floorPct
+            ? Math.min(1, Math.max(floorFrac + 0.03, ceilPct / 100))
+            : floorFrac;
+
+          rowObj.floorBar.style.transform = `scaleX(${{floorFrac.toFixed(4)}})`;
+          rowObj.ceilBar.style.transform = `scaleX(${{ceilFrac.toFixed(4)}})`;
           if (includeCeiling && ceilPct > floorPct) {{
-            const cbar = el("div", "sweep-bar sweep-bar-ceil");
-            cbar.style.inlineSize = `${{Math.max(4, Math.round((ceilPct - floorPct) * 1.4))}}px`;
-            track.appendChild(cbar);
-            track.appendChild(el("span", "pill pill-warn", `+${{(ceilPct - floorPct).toFixed(1)}}pp`));
+            rowObj.gapPill.textContent = `+${{(ceilPct - floorPct).toFixed(1)}}pp`;
+            rowObj.gapPill.hidden = false;
+          }} else {{
+            rowObj.gapPill.hidden = true;
           }}
-          vizTd.appendChild(track);
-          tr.appendChild(vizTd);
-          sweepTbody.appendChild(tr);
-        }}
+        }});
       }}
 
       // Slide-over Inspector Sheet with Apple 1:1 Pointer Drag + Momentum Projection
@@ -1697,8 +1878,11 @@ def generate_explorer_html(
         }}
 
         isSheetOpen = true;
+        sheetEl.classList.remove("is-opening");
         sheetBackdrop.removeAttribute("hidden");
         sheetEl.removeAttribute("hidden");
+        void sheetEl.offsetWidth;
+        if (!reducedMotion.matches) sheetEl.classList.add("is-opening");
         sheetSpring.setImmediate(sheetWidth() + 36);
         requestAnimationFrame(() => {{
           sheetBackdrop.classList.add("open");
@@ -1711,6 +1895,7 @@ def generate_explorer_html(
         if (!isSheetOpen) return;
         isSheetOpen = false;
         sheetBackdrop.classList.remove("open");
+        sheetEl.classList.remove("is-opening");
         const offscreenX = sheetWidth() + 36;
         sheetSpring.to(offscreenX, {{
           damping: 0.85,
@@ -1879,11 +2064,13 @@ def generate_explorer_html(
       const syncEcoThumb = attachSpringSegmentedControl(ecoSeg, (val) => {{
         activeEco = val;
         populateRootsDropdown();
+        pulseRootStage();
         refreshAll();
       }});
 
       const syncDepthThumb = attachSpringSegmentedControl(depthSeg, (val) => {{
         activeDepth = val;
+        pulseRootStage();
         refreshAll();
       }});
 
@@ -1899,6 +2086,7 @@ def generate_explorer_html(
           }}
           if (rootSelect.value !== targetId) {{
             rootSelect.value = targetId;
+            pulseRootStage();
             refreshAll();
           }}
         }};
@@ -1955,6 +2143,7 @@ def generate_explorer_html(
         }}
       }});
 
+      let copyResetTimer = null;
       copyBtn.addEventListener("click", async () => {{
         const root = DATA.roots.find((r) => r.project_id === rootSelect.value) || DATA.roots[0];
         const rnode = DATA.nodes[root.root_purl];
@@ -1971,13 +2160,38 @@ def generate_explorer_html(
         ].join("\\n");
         try {{
           await navigator.clipboard.writeText(md);
+          copyBtn.classList.add("btn-confirm");
+          if (copyIcon) copyIcon.setAttribute("hidden", "");
+          if (checkIcon) checkIcon.removeAttribute("hidden");
+          if (copyLabel) copyLabel.textContent = "Copied Card";
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => {{
+            copyBtn.classList.remove("btn-confirm");
+            if (checkIcon) checkIcon.setAttribute("hidden", "");
+            if (copyIcon) copyIcon.removeAttribute("hidden");
+            if (copyLabel) copyLabel.textContent = "Copy 1-Min Card";
+          }}, 1800);
           showToast(`Copied 1-min card for ${{root.name}}@${{root.version}}`);
         }} catch (_err) {{
           showToast("Clipboard unavailable — view cards in docs/sample_cards/");
         }}
       }});
 
-      rootSelect.addEventListener("change", refreshAll);
+      cutoffRange.addEventListener("pointerdown", () => document.body.classList.add("is-scrubbing"));
+      window.addEventListener("pointerup", () => document.body.classList.remove("is-scrubbing"));
+      window.addEventListener("pointercancel", () => document.body.classList.remove("is-scrubbing"));
+      cutoffRange.addEventListener("keydown", (e) => {{
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown") {{
+          document.body.classList.add("is-scrubbing");
+        }}
+      }});
+      cutoffRange.addEventListener("keyup", () => document.body.classList.remove("is-scrubbing"));
+      cutoffRange.addEventListener("blur", () => document.body.classList.remove("is-scrubbing"));
+
+      rootSelect.addEventListener("change", () => {{
+        pulseRootStage();
+        refreshAll();
+      }});
       cutoffRange.addEventListener("input", refreshAll);
       missingSwitch.addEventListener("change", refreshAll);
       searchInput.addEventListener("input", renderDepsTable);
