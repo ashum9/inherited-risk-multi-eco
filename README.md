@@ -7,7 +7,8 @@
 **Research question:** *Do open source projects with strong OpenSSF Scorecard scores still inherit risk from weak or vulnerable dependencies — and how do toolchain choices (`deps.dev`, lockfiles, Syft SBOMs, Scorecard `-1`, and OSV aliases) change the answer across ecosystems?*
 
 This independent prototype tests the pipeline and five open design questions for the OpenSSF **BEAR** (**Belonging, Empowerment, Allyship, and Representation**) Winter–Spring 2027 mentorship project.
-- **1-page visual summary (1 chart + 10-crate ground-truth table):** **[`docs/SUMMARY.md`](./docs/SUMMARY.md)**
+- **Interactive Fair Support Card & Threshold Explorer (zero-backend HTML):** **[`docs/explorer.html`](./docs/explorer.html)** (open locally or via GitHub Pages `/docs`)
+- **1-page visual summary (1 chart + 10-crate ground-truth table + missing-data sweep):** **[`docs/SUMMARY.md`](./docs/SUMMARY.md)**
 - **New to supply-chain security or Scorecard?** Start with **[`docs/GUIDE.md`](./docs/GUIDE.md)**
 
 ---
