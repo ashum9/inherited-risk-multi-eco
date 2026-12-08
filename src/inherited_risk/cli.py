@@ -241,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
         export_csv_and_reports(ds, ana, args.out)
         aud = run_cargo_audit(args.dataset, args.out, offline=True, target_size=50)
         export_maintainer_cards(ds, ana, args.cards_dir)
-        export_one_page_visual_summary(aud, args.cards_dir.parent)
+        export_one_page_visual_summary(aud, args.cards_dir.parent, analysis=ana)
         headlines = _extract_headlines(ds, ana, aud)
         _print_headline_table(ds, ana, aud, headlines)
 

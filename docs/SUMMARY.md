@@ -25,3 +25,16 @@ On our pilot roots where `deps.dev` returned a tree, switching from `deps.dev` t
 - **`cargo tree --edges normal` vs. `cargo metadata`:** `cargo tree` filters to the current host OS/arch by default, whereas `cargo metadata` (without `--filter-platform`) and `Cargo.lock` include cross-platform target branches (e.g., Windows/WASI bindings).
 - **`Cargo.lock` vs. `Syft` CycloneDX SBOM:** Match **100% (`10/10`)** once Syft's `1` `type: "file"` lockfile entry is excluded; both capture `normal + build` (`+6` `build.rs` crates on `reqwest@0.12.5`, `+13` on `ring@0.17.14`).
 - **Fair reporting rule:** Never attribute test-only advisories or inconclusive (`-1`) Scorecard checks to maintainers as security failures. See [`REPORTING_PRINCIPLES.md`](./REPORTING_PRINCIPLES.md).
+
+## Threshold Sweep With Explicit Missing-Data Bounds (`Scorecard >= 5.0`, Runtime Trees)
+
+Unlike analyses that silently count unscored dependencies as safe (optimistic floor only), we show both `[naive_floor, missing_data_ceiling]`. Note: using a higher `>= 7.0` cutoff drops all `8/8` Cargo roots (`tokio` `6.7`, `clap` `6.6`).
+
+| Weak Dependency Definition | Multi-Eco Floor (`n=13`, unknown=safe) | Multi-Eco Ceiling (unknown=unverified) | Cargo-Only Floor -> Ceiling (`n=5` roots `>= 5.0`) |
+| :--- | :---: | :---: | :---: |
+| `Overall score < 6.0` | `9/13` (`69.2%`) | `10/13` (`76.9%`) | `5/5` (`100%`) -> `5/5` (`100%`) |
+| `Code-Review check < 3` | `8/13` (`61.5%`) | `10/13` (`76.9%`) | `5/5` (`100%`) -> `5/5` (`100%`) |
+| `Maintained check < 3` | `7/13` (`53.8%`) | `9/13` (`69.2%`) | `3/5` (`60%`) -> `4/5` (`80%`) |
+| `Overall score < 5.0` | `7/13` (`53.8%`) | `10/13` (`76.9%`) | `4/5` (`80%`) -> `5/5` (`100%`) |
+| `Overall score < 4.0` | `5/13` (`38.5%`) | `9/13` (`69.2%`) | `3/5` (`60%`) -> `4/5` (`80%`) |
+| `Known public OSV vuln` | `2/13` (`15.4%`) | `2/13` (`15.4%`) | `1/5` (`20%`) -> `1/5` (`20%`) |

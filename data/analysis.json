@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "retrieved_at": "2026-12-07T14:19:00Z",
   "max_depth_filter": null,
   "weekly_omitted_scorecard_checks": [
@@ -1105,6 +1105,314 @@
         "best_case_low_dep_share": 0.7746,
         "worst_case_low_dep_share": 1.0
       }
+    }
+  },
+  "q2_weak_definition_sweep": {
+    "all_ecosystems_root_ge_5": {
+      "min_root_score": 5.0,
+      "roots_qualified": 13,
+      "definitions": [
+        {
+          "definition": "Overall score < 6.0",
+          "roots_qualified": 13,
+          "floor_roots_exposed": 9,
+          "floor_share": 0.6923,
+          "floor_wilson_95ci": [
+            0.4237,
+            0.8732
+          ],
+          "ceiling_with_missing_roots": 10,
+          "ceiling_share": 0.7692,
+          "ceiling_wilson_95ci": [
+            0.4974,
+            0.9182
+          ]
+        },
+        {
+          "definition": "Code-Review check < 3",
+          "roots_qualified": 13,
+          "floor_roots_exposed": 8,
+          "floor_share": 0.6154,
+          "floor_wilson_95ci": [
+            0.3552,
+            0.8229
+          ],
+          "ceiling_with_missing_roots": 10,
+          "ceiling_share": 0.7692,
+          "ceiling_wilson_95ci": [
+            0.4974,
+            0.9182
+          ]
+        },
+        {
+          "definition": "Maintained check < 3",
+          "roots_qualified": 13,
+          "floor_roots_exposed": 7,
+          "floor_share": 0.5385,
+          "floor_wilson_95ci": [
+            0.2914,
+            0.7679
+          ],
+          "ceiling_with_missing_roots": 9,
+          "ceiling_share": 0.6923,
+          "ceiling_wilson_95ci": [
+            0.4237,
+            0.8732
+          ]
+        },
+        {
+          "definition": "Overall score < 5.0",
+          "roots_qualified": 13,
+          "floor_roots_exposed": 7,
+          "floor_share": 0.5385,
+          "floor_wilson_95ci": [
+            0.2914,
+            0.7679
+          ],
+          "ceiling_with_missing_roots": 10,
+          "ceiling_share": 0.7692,
+          "ceiling_wilson_95ci": [
+            0.4974,
+            0.9182
+          ]
+        },
+        {
+          "definition": "Overall score < 4.0",
+          "roots_qualified": 13,
+          "floor_roots_exposed": 5,
+          "floor_share": 0.3846,
+          "floor_wilson_95ci": [
+            0.1771,
+            0.6448
+          ],
+          "ceiling_with_missing_roots": 9,
+          "ceiling_share": 0.6923,
+          "ceiling_wilson_95ci": [
+            0.4237,
+            0.8732
+          ]
+        },
+        {
+          "definition": "Known public OSV vuln",
+          "roots_qualified": 13,
+          "floor_roots_exposed": 2,
+          "floor_share": 0.1538,
+          "floor_wilson_95ci": [
+            0.0433,
+            0.4223
+          ],
+          "ceiling_with_missing_roots": 2,
+          "ceiling_share": 0.1538,
+          "ceiling_wilson_95ci": [
+            0.0433,
+            0.4223
+          ]
+        }
+      ]
+    },
+    "cargo_root_ge_5": {
+      "min_root_score": 5.0,
+      "roots_qualified": 5,
+      "definitions": [
+        {
+          "definition": "Overall score < 6.0",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 5,
+          "floor_share": 1.0,
+          "floor_wilson_95ci": [
+            0.5655,
+            1.0
+          ],
+          "ceiling_with_missing_roots": 5,
+          "ceiling_share": 1.0,
+          "ceiling_wilson_95ci": [
+            0.5655,
+            1.0
+          ]
+        },
+        {
+          "definition": "Code-Review check < 3",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 5,
+          "floor_share": 1.0,
+          "floor_wilson_95ci": [
+            0.5655,
+            1.0
+          ],
+          "ceiling_with_missing_roots": 5,
+          "ceiling_share": 1.0,
+          "ceiling_wilson_95ci": [
+            0.5655,
+            1.0
+          ]
+        },
+        {
+          "definition": "Maintained check < 3",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 3,
+          "floor_share": 0.6,
+          "floor_wilson_95ci": [
+            0.2307,
+            0.8824
+          ],
+          "ceiling_with_missing_roots": 4,
+          "ceiling_share": 0.8,
+          "ceiling_wilson_95ci": [
+            0.3755,
+            0.9638
+          ]
+        },
+        {
+          "definition": "Overall score < 5.0",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 4,
+          "floor_share": 0.8,
+          "floor_wilson_95ci": [
+            0.3755,
+            0.9638
+          ],
+          "ceiling_with_missing_roots": 5,
+          "ceiling_share": 1.0,
+          "ceiling_wilson_95ci": [
+            0.5655,
+            1.0
+          ]
+        },
+        {
+          "definition": "Overall score < 4.0",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 3,
+          "floor_share": 0.6,
+          "floor_wilson_95ci": [
+            0.2307,
+            0.8824
+          ],
+          "ceiling_with_missing_roots": 4,
+          "ceiling_share": 0.8,
+          "ceiling_wilson_95ci": [
+            0.3755,
+            0.9638
+          ]
+        },
+        {
+          "definition": "Known public OSV vuln",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 1,
+          "floor_share": 0.2,
+          "floor_wilson_95ci": [
+            0.0362,
+            0.6245
+          ],
+          "ceiling_with_missing_roots": 1,
+          "ceiling_share": 0.2,
+          "ceiling_wilson_95ci": [
+            0.0362,
+            0.6245
+          ]
+        }
+      ]
+    },
+    "all_ecosystems_root_ge_7": {
+      "min_root_score": 7.0,
+      "roots_qualified": 5,
+      "definitions": [
+        {
+          "definition": "Overall score < 6.0",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 3,
+          "floor_share": 0.6,
+          "floor_wilson_95ci": [
+            0.2307,
+            0.8824
+          ],
+          "ceiling_with_missing_roots": 4,
+          "ceiling_share": 0.8,
+          "ceiling_wilson_95ci": [
+            0.3755,
+            0.9638
+          ]
+        },
+        {
+          "definition": "Code-Review check < 3",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 3,
+          "floor_share": 0.6,
+          "floor_wilson_95ci": [
+            0.2307,
+            0.8824
+          ],
+          "ceiling_with_missing_roots": 4,
+          "ceiling_share": 0.8,
+          "ceiling_wilson_95ci": [
+            0.3755,
+            0.9638
+          ]
+        },
+        {
+          "definition": "Maintained check < 3",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 3,
+          "floor_share": 0.6,
+          "floor_wilson_95ci": [
+            0.2307,
+            0.8824
+          ],
+          "ceiling_with_missing_roots": 4,
+          "ceiling_share": 0.8,
+          "ceiling_wilson_95ci": [
+            0.3755,
+            0.9638
+          ]
+        },
+        {
+          "definition": "Overall score < 5.0",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 2,
+          "floor_share": 0.4,
+          "floor_wilson_95ci": [
+            0.1176,
+            0.7693
+          ],
+          "ceiling_with_missing_roots": 4,
+          "ceiling_share": 0.8,
+          "ceiling_wilson_95ci": [
+            0.3755,
+            0.9638
+          ]
+        },
+        {
+          "definition": "Overall score < 4.0",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 2,
+          "floor_share": 0.4,
+          "floor_wilson_95ci": [
+            0.1176,
+            0.7693
+          ],
+          "ceiling_with_missing_roots": 4,
+          "ceiling_share": 0.8,
+          "ceiling_wilson_95ci": [
+            0.3755,
+            0.9638
+          ]
+        },
+        {
+          "definition": "Known public OSV vuln",
+          "roots_qualified": 5,
+          "floor_roots_exposed": 1,
+          "floor_share": 0.2,
+          "floor_wilson_95ci": [
+            0.0362,
+            0.6245
+          ],
+          "ceiling_with_missing_roots": 1,
+          "ceiling_share": 0.2,
+          "ceiling_wilson_95ci": [
+            0.0362,
+            0.6245
+          ]
+        }
+      ]
     }
   },
   "q2_depth_curve": {

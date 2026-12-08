@@ -47,6 +47,95 @@ def _tree_size_band(dep_count: int) -> str:
     return "large_26_plus"
 
 
+def _weak_definition_rows(
+    roots: list[dict[str, Any]],
+    nodes_by_purl: dict[str, dict[str, Any]],
+    min_root_score: float,
+    max_depth: int | None = None,
+) -> dict[str, Any]:
+    """Compare six 'weak dependency' definitions with optimistic floor vs missing-data ceiling."""
+    qualified = []
+    for r in roots:
+        rn = nodes_by_purl[make_purl(r["ecosystem"], r["name"], r["version"])]
+        sc = rn["scorecard_aggregate"]
+        if sc is not None and sc >= min_root_score:
+            qualified.append(r)
+
+    defs: list[tuple[str, Any, Any]] = [
+        (
+            "Overall score < 6.0",
+            lambda dn: dn["scorecard_aggregate"] is not None and dn["scorecard_aggregate"] < 6.0,
+            lambda dn: dn["scorecard_status"] != "scored",
+        ),
+        (
+            "Code-Review check < 3",
+            lambda dn: (
+                dn["scorecard_checks"].get("Code-Review") is not None
+                and 0 <= dn["scorecard_checks"]["Code-Review"] < 3
+            ),
+            lambda dn: dn["scorecard_status"] != "scored" or dn["scorecard_checks"].get("Code-Review", -1) == -1,
+        ),
+        (
+            "Maintained check < 3",
+            lambda dn: (
+                dn["scorecard_checks"].get("Maintained") is not None
+                and 0 <= dn["scorecard_checks"]["Maintained"] < 3
+            ),
+            lambda dn: dn["scorecard_status"] != "scored" or dn["scorecard_checks"].get("Maintained", -1) == -1,
+        ),
+        (
+            "Overall score < 5.0",
+            lambda dn: dn["scorecard_aggregate"] is not None and dn["scorecard_aggregate"] < 5.0,
+            lambda dn: dn["scorecard_status"] != "scored",
+        ),
+        (
+            "Overall score < 4.0",
+            lambda dn: dn["scorecard_aggregate"] is not None and dn["scorecard_aggregate"] < 4.0,
+            lambda dn: dn["scorecard_status"] != "scored",
+        ),
+        (
+            "Known public OSV vuln",
+            lambda dn: dn["osv_vuln_count"] > 0,
+            lambda dn: False,
+        ),
+    ]
+
+    n_q = len(qualified)
+    rows: list[dict[str, Any]] = []
+    for label, is_weak, is_unk in defs:
+        floor_hits = 0
+        ceil_hits = 0
+        for r in qualified:
+            dnodes = [
+                nodes_by_purl[make_purl(n["ecosystem"], n["name"], n["version"])]
+                for n in r["nodes"]
+                if int(n["depth"]) > 0 and (max_depth is None or int(n["depth"]) <= max_depth)
+            ]
+            w = any(is_weak(dn) for dn in dnodes)
+            u = any(is_unk(dn) for dn in dnodes)
+            if w:
+                floor_hits += 1
+            if w or u:
+                ceil_hits += 1
+        rows.append(
+            {
+                "definition": label,
+                "roots_qualified": n_q,
+                "floor_roots_exposed": floor_hits,
+                "floor_share": round(floor_hits / n_q, 4) if n_q else 0.0,
+                "floor_wilson_95ci": list(wilson_ci(floor_hits, n_q) or []),
+                "ceiling_with_missing_roots": ceil_hits,
+                "ceiling_share": round(ceil_hits / n_q, 4) if n_q else 0.0,
+                "ceiling_wilson_95ci": list(wilson_ci(ceil_hits, n_q) or []),
+            }
+        )
+    return {
+        "min_root_score": min_root_score,
+        "roots_qualified": n_q,
+        "definitions": rows,
+    }
+
+
 def analyze_dataset(dataset: dict[str, Any], max_depth: int | None = None) -> dict[str, Any]:
     """Compute Q1-Q3 tables, Wilson CIs, sensitivity bounds, depth curves, and GUAC summary."""
     nodes_by_purl: dict[str, dict[str, Any]] = {n["purl"]: n for n in dataset["nodes"]}
@@ -393,8 +482,19 @@ def analyze_dataset(dataset: dict[str, Any], max_depth: int | None = None) -> di
         "certify_vuln_records": sum(n["osv_vuln_count"] for n in dataset["nodes"]),
     }
 
+    q2_weak_definition_sweep = {
+        "all_ecosystems_root_ge_5": _weak_definition_rows(dataset["roots"], nodes_by_purl, 5.0, max_depth=max_depth),
+        "cargo_root_ge_5": _weak_definition_rows(
+            [r for r in dataset["roots"] if r["ecosystem"] == "CARGO"],
+            nodes_by_purl,
+            5.0,
+            max_depth=max_depth,
+        ),
+        "all_ecosystems_root_ge_7": _weak_definition_rows(dataset["roots"], nodes_by_purl, 7.0, max_depth=max_depth),
+    }
+
     return {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "retrieved_at": dataset["retrieved_at"],
         "max_depth_filter": max_depth,
         "weekly_omitted_scorecard_checks": list(WEEKLY_OMITTED_CHECKS),
@@ -405,6 +505,7 @@ def analyze_dataset(dataset: dict[str, Any], max_depth: int | None = None) -> di
         "toolchain_and_coverage": toolchain_summary,
         "q1_check_failures_by_ecosystem": q1_checks,
         "q2_cutoff_sensitivity": q2_sensitivity,
+        "q2_weak_definition_sweep": q2_weak_definition_sweep,
         "q2_depth_curve": q2_by_depth,
         "q2_cumulative_depth_curve": q2_cumulative_depth_curve,
         "q2_popularity_stratum_comparison": q2_by_stratum,
@@ -551,6 +652,7 @@ def export_maintainer_cards(
 def export_one_page_visual_summary(
     cargo_audit: dict[str, Any],
     docs_dir: Path,
+    analysis: dict[str, Any] | None = None,
 ) -> tuple[Path, Path]:
     """Generate a deterministic SVG comparison chart and 1-page plain-English SUMMARY.md."""
     charts_dir = docs_dir / "charts"
@@ -643,8 +745,37 @@ def export_one_page_visual_summary(
             "- **`cargo tree --edges normal` vs. `cargo metadata`:** `cargo tree` filters to the current host OS/arch by default, whereas `cargo metadata` (without `--filter-platform`) and `Cargo.lock` include cross-platform target branches (e.g., Windows/WASI bindings).",
             "- **`Cargo.lock` vs. `Syft` CycloneDX SBOM:** Match **100% (`10/10`)** once Syft's `1` `type: \"file\"` lockfile entry is excluded; both capture `normal + build` (`+6` `build.rs` crates on `reqwest@0.12.5`, `+13` on `ring@0.17.14`).",
             "- **Fair reporting rule:** Never attribute test-only advisories or inconclusive (`-1`) Scorecard checks to maintainers as security failures. See [`REPORTING_PRINCIPLES.md`](./REPORTING_PRINCIPLES.md).",
-            "",
         ]
     )
+
+    sweep = (analysis or {}).get("q2_weak_definition_sweep") or {}
+    all5 = (sweep.get("all_ecosystems_root_ge_5") or {}).get("definitions") or []
+    cargo5 = {d["definition"]: d for d in ((sweep.get("cargo_root_ge_5") or {}).get("definitions") or [])}
+    if all5:
+        md_lines.extend(
+            [
+                "",
+                "## Threshold Sweep With Explicit Missing-Data Bounds (`Scorecard >= 5.0`, Runtime Trees)",
+                "",
+                "Unlike analyses that silently count unscored dependencies as safe (optimistic floor only), we show both `[naive_floor, missing_data_ceiling]`. Note: using a higher `>= 7.0` cutoff drops all `8/8` Cargo roots (`tokio` `6.7`, `clap` `6.6`).",
+                "",
+                "| Weak Dependency Definition | Multi-Eco Floor (`n=13`, unknown=safe) | Multi-Eco Ceiling (unknown=unverified) | Cargo-Only Floor -> Ceiling (`n=5` roots `>= 5.0`) |",
+                "| :--- | :---: | :---: | :---: |",
+            ]
+        )
+        for row in all5:
+            crow = cargo5.get(row["definition"], {})
+            f_str = f"`{row['floor_roots_exposed']}/{row['roots_qualified']}` (`{row['floor_share']*100:.1f}%`)"
+            c_str = f"`{row['ceiling_with_missing_roots']}/{row['roots_qualified']}` (`{row['ceiling_share']*100:.1f}%`)"
+            if crow:
+                cr_str = (
+                    f"`{crow['floor_roots_exposed']}/{crow['roots_qualified']}` (`{crow['floor_share']*100:.0f}%`) -> "
+                    f"`{crow['ceiling_with_missing_roots']}/{crow['roots_qualified']}` (`{crow['ceiling_share']*100:.0f}%`)"
+                )
+            else:
+                cr_str = "—"
+            md_lines.append(f"| `{row['definition']}` | {f_str} | {c_str} | {cr_str} |")
+
+    md_lines.append("")
     summary_md_path.write_text("\n".join(md_lines), encoding="utf-8")
     return svg_path, summary_md_path
