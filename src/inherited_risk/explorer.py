@@ -1,13 +1,10 @@
 """Generate the zero-backend, offline-ready Fair Support Card & Threshold Explorer (HTML).
 
-Crafted with Apple Fluid Interface & HIG principles:
-- Continuous 1:1 pointer feedback and zero-latency scrubbing across cutoffs (4.0..8.0)
-- Interruptible critically-damped springs (damping=1.0, response=0.28s; bounce ~0.82 on flick)
-  with velocity handoff, momentum projection (0.998 decay), and boundary rubber-banding
-- Translucent frosted-glass sticky chrome (backdrop-filter + dark/light system vibrancy)
-- Optical typography (size-specific tracking/leading, tabular-nums, rem spacing)
-- Slide-over Dependency Inspector sheet with 1:1 swipe-to-dismiss + safe DOM textContent rendering
-- Full support for prefers-reduced-motion, prefers-reduced-transparency, prefers-contrast, and WCAG landmarks
+Built on the design-taste-frontend daylight design system:
+- Dealt stone-blueprint palette (#dfdedb ground, #26251e ink, #2456d6 accent) + Host Grotesk & JetBrains Mono
+- Centred product hero frame on lit sky ground, app-frame interactive workbench, counter-rolls dataset proof,
+  GPU compositor scaleX threshold sweep bars, dependency search matrix, and spring swipe-to-dismiss Inspector Sheet
+- Full reduced-motion, reduced-transparency, high-contrast, keyboard, and 320px-1440px responsive support
 """
 
 from __future__ import annotations
@@ -126,891 +123,672 @@ def generate_explorer_html(
 
     page_title = "BEAR Inherited Risk — Fair Support Card & Threshold Explorer"
     doc = f"""<!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <title>{html.escape(page_title)}</title>
+  <meta name="description" content="Explore Scorecard thresholds, lockfile runtime graphs, and maintainer support cards across 24 Cargo, PyPI, and npm dependency trees.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BEAR Explorer: Open Source Dependency Security Workbench">
+  <meta property="og:description" content="Scrub Scorecard cutoffs across 24 pinned Cargo, PyPI, and npm roots and inspect verified runtime edges offline.">
+  <meta property="og:image" content="charts/cargo_resolver_impact.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icons/github.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#dfdedb">
+  <!-- <link rel="canonical" href="https://ashum9.github.io/inherited-risk-multi-eco/"> -->
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/ui/cards.css">
+  <link rel="stylesheet" href="assets/ui/base.css">
+  <link rel="stylesheet" href="assets/ui/window/fragment.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+  <link rel="stylesheet" href="assets/layout/layout.css">
+  <link rel="stylesheet" href="assets/icons/icon.css">
   <style>
     :root {{
-      --bg: #fbfbfd;
-      --surface: #ffffff;
-      --surface-elevated: #ffffff;
-      --surface-subtle: #f4f5f7;
-      --glass-bg: rgb(255 255 255 / 0.8);
-      --glass-sheet: rgb(255 255 255 / 0.94);
-      --glass-border: rgb(15 23 42 / 0.08);
-      --border: rgb(15 23 42 / 0.08);
-      --border-strong: rgb(15 23 42 / 0.14);
-      --text: #111827;
-      --text-secondary: #374151;
-      --text-muted: #64748b;
-      --tint: #0071e3;
-      --tint-soft: rgb(0 113 227 / 0.09);
-      --tint-ink: #0058b0;
-      --green: #15803d;
-      --green-bg: rgb(22 163 74 / 0.11);
-      --amber: #a16207;
-      --amber-bg: rgb(245 158 11 / 0.13);
-      --red: #b91c1c;
-      --red-bg: rgb(239 68 68 / 0.11);
-      --purple: #6b21a8;
-      --purple-bg: rgb(147 51 234 / 0.09);
-      --scrim: rgb(15 23 42 / 0.14);
-      --shadow-card:
-        0 0 0 1px rgb(15 23 42 / 0.04),
-        0 1px 2px rgb(15 23 42 / 0.03),
-        0 8px 24px -10px rgb(15 23 42 / 0.07);
-      --shadow-popover:
-        0 0 0 1px rgb(15 23 42 / 0.06),
-        0 16px 36px -10px rgb(15 23 42 / 0.14),
-        0 4px 12px -4px rgb(15 23 42 / 0.05);
-      --shadow-sheet:
-        0 0 0 1px rgb(15 23 42 / 0.06),
-        -10px 0 40px -12px rgb(15 23 42 / 0.14);
-      --radius-lg: 20px;
-      --radius: 14px;
-      --radius-sm: 10px;
+      --p-bg: #dfdedb;
+      --p-surface: #d3d2ce;
+      --p-ink: #26251e;
+      --p-muted: #5a5850;
+      --p-accent: #2456d6;
+      --p-accent-ink: #ffffff;
+      --p-action: #2456d6;
+      --p-action-ink: #ffffff;
+      --p-inv-bg: #26251e;
+      --p-inv-surface: #313029;
+      --p-inv-ink: #dfdedb;
+      --p-inv-muted: #9e9d99;
+      --p-inv-accent: #dfdedb;
+      --p-inv-accent-ink: #26251e;
+      --p-inv-action: #dfdedb;
+      --p-inv-action-ink: #26251e;
+      --font-display: "Host Grotesk", system-ui, -apple-system, sans-serif;
+      --font-text: "Host Grotesk", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --display-weight: 500;
+      --display-tracking: -0.035em;
+      --display-tracking-xl: -0.04em;
+      --ly-scale: 1;
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
       --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
-      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
-      font: 100%/1.5 var(--sans);
     }}
 
-    @media (prefers-reduced-transparency: reduce) {{
-      :root {{
-        --glass-bg: var(--surface);
-        --glass-sheet: var(--surface);
-      }}
-      .sticky-nav, .sheet, .info-popover, .sheet-backdrop {{
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-      }}
+    /* Crisp white surface inside hero preview & application frame (daylight ink clarity) */
+    .hero__window > .ly-piece,
+    .wb-app {{
+      --fx-bg: #ffffff;
+      --fx-surface: #f4f5f3;
+      --fx-ink: var(--p-ink);
+      --fx-muted: var(--p-muted);
+      --fx-accent: var(--p-accent);
+      --fx-accent-ink: #ffffff;
+      --card: #ffffff;
     }}
 
-    @media (prefers-contrast: more) {{
-      :root {{
-        --border: var(--text-muted);
-        --border-strong: var(--text);
-        --glass-bg: var(--surface);
-        --glass-sheet: var(--surface);
-      }}
-    }}
-
-    *, *::before, *::after {{ box-sizing: border-box; }}
-
-    body {{
-      margin: 0;
-      font-family: var(--sans);
-      color: var(--text);
-      background:
-        radial-gradient(960px 440px at 16% -8%, rgb(0 113 227 / 0.05), transparent 65%),
-        radial-gradient(840px 400px at 86% -6%, rgb(16 185 129 / 0.04), transparent 65%),
-        var(--bg);
-      font-variant-numeric: tabular-nums;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }}
-
-    .skip-link {{
-      position: absolute;
-      inset-block-start: -8rem;
-      inset-inline-start: 1rem;
-      padding: 0.65rem 1rem;
-      border-radius: var(--radius-sm);
-      background: var(--tint);
-      color: #ffffff;
-      font-weight: 600;
-      text-decoration: none;
-      z-index: 500;
-    }}
-    .skip-link:focus {{
-      inset-block-start: 0.75rem;
-      outline: 3px solid var(--tint);
-      outline-offset: 2px;
-    }}
-
-    :where(a, button, select, input):focus-visible {{
-      outline: 2.5px solid var(--tint);
-      outline-offset: 2px;
-    }}
-
-    .shell {{
-      max-inline-size: 74rem;
-      margin-inline: auto;
-      padding-inline: clamp(1rem, 3vw, 2rem);
-    }}
-
-    /* Translucent Apple Floating Chrome Navigation */
-    .sticky-nav {{
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 60;
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border-block-end: 1px solid var(--border);
-    }}
-    /* Subtle scroll-edge fade underneath floating chrome */
-    .sticky-nav::after {{
-      content: "";
-      position: absolute;
-      inset-inline: 0;
-      inset-block-end: -14px;
-      block-size: 14px;
-      background: linear-gradient(to bottom, rgb(15 23 42 / 0.025), transparent);
-      pointer-events: none;
-    }}
-
-    .nav-inner {{
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-block: 0.7rem;
-    }}
-
-    .brand-cluster {{
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-inline-size: 0;
-    }}
-
-    .brand-mark {{
-      inline-size: 1.85rem;
-      block-size: 1.85rem;
-      border-radius: 9px;
-      background: linear-gradient(145deg, var(--tint), #30d158);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.9rem;
-      box-shadow: 0 2px 8px rgb(0 113 227 / 0.28);
-      flex-shrink: 0;
-    }}
-
-    .brand-title {{
-      font-weight: 600;
-      font-size: 0.92rem;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }}
-
-    .nav-actions {{
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }}
-
-    .btn {{
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      min-block-size: 2.15rem;
-      padding: 0.38rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-elevated);
-      color: var(--text);
-      box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.005em;
-      text-decoration: none;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition:
-        transform 160ms var(--ease-out),
-        background-color 140ms var(--ease-out),
-        border-color 140ms var(--ease-out),
-        box-shadow 140ms var(--ease-out),
-        color 140ms var(--ease-out);
-    }}
-    .btn:active {{
-      transform: scale(0.97);
-    }}
-    .btn-tint {{
-      background: linear-gradient(180deg, #0077ed 0%, #0066cc 100%);
-      border-color: rgb(0 88 176 / 0.25);
-      box-shadow: 0 1px 2px rgb(0 102 204 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.22);
-      color: #ffffff;
-    }}
-    .btn-confirm {{
-      background: var(--green) !important;
-      border-color: transparent !important;
-      box-shadow: 0 1px 2px rgb(21 128 61 / 0.22) !important;
-      color: #ffffff !important;
-    }}
-    .copy-btn-fixed {{
-      min-inline-size: 9.6rem;
-    }}
-    .btn-icon {{
-      inline-size: 0.92rem;
-      block-size: 0.92rem;
-      flex-shrink: 0;
-    }}
-    @media (hover: hover) and (pointer: fine) {{
-      .btn:hover {{
-        background: #f8fafc;
-        border-color: rgb(15 23 42 / 0.2);
-      }}
-      .btn-tint:hover {{
-        background: linear-gradient(180deg, #006be0 0%, #0058b0 100%);
-      }}
-      .btn-tint.btn-confirm:hover {{
-        background: var(--green) !important;
-      }}
-    }}
-
-    /* Editorial Hero with Optical Typography & First-Load Reveal */
-    @keyframes bearEnter {{
-      from {{
-        opacity: 0;
-        transform: translate3d(0, 10px, 0);
-      }}
-      to {{
-        opacity: 1;
-        transform: none;
-      }}
-    }}
-    .hero {{
-      padding-block: 1.85rem 1.2rem;
-      animation: bearEnter 300ms var(--ease-out) backwards;
-    }}
-    .hero-eyebrow {{
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.26rem 0.72rem;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--tint-ink);
-      margin-block-end: 0.65rem;
-    }}
-    .live-dot {{
-      inline-size: 0.45rem;
-      block-size: 0.45rem;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 3px rgb(22 163 74 / 0.14);
-    }}
-    h1 {{
-      margin: 0 0 0.5rem;
-      font-size: clamp(1.8rem, 3.4vw, 2.45rem);
-      font-weight: 700;
-      line-height: 1.07;
-      letter-spacing: -0.032em;
-      font-optical-sizing: auto;
+    .hero--centred h1 {{
+      max-width: 19ch;
+      text-align: center;
       text-wrap: balance;
     }}
-    .hero-lead {{
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.5;
-      letter-spacing: -0.005em;
-      color: var(--text-secondary);
-      max-inline-size: 64ch;
-      text-wrap: pretty;
+    .hero--centred .hero__lead {{
+      color: var(--p-ink);
+      max-width: 54ch;
     }}
-
-    /* Popover anchored to trigger */
-    .popover-anchor {{
-      position: relative;
-      display: inline-block;
+    .hero__window .ui-win__body {{
+      min-height: 290px;
     }}
-    .info-popover {{
-      position: absolute;
-      inset-inline-end: 0;
-      inset-block-start: calc(100% + 10px);
-      inline-size: min(23rem, 88vw);
-      padding: 1rem 1.1rem;
-      border-radius: var(--radius);
-      background: var(--glass-sheet);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-popover);
-      transform-origin: top right;
-      visibility: visible;
-      opacity: 1;
-      transform: scale(1) translate3d(0, 0, 0);
-      filter: blur(0px);
-      transition:
-        transform 180ms var(--ease-out),
-        opacity 160ms var(--ease-out),
-        filter 160ms var(--ease-out),
-        visibility 0s linear 0s;
-      z-index: 90;
-    }}
-    .info-popover[hidden] {{
-      display: block;
-      visibility: hidden;
-      pointer-events: none;
-      opacity: 0;
-      transform: scale(0.95) translate3d(0, -4px, 0);
-      filter: blur(2px);
-      transition:
-        transform 130ms var(--ease-out),
-        opacity 120ms var(--ease-out),
-        filter 120ms var(--ease-out),
-        visibility 0s linear 130ms;
-    }}
-    .info-popover h3 {{
-      margin: 0 0 0.45rem;
-      font-size: 0.92rem;
-      letter-spacing: -0.01em;
-    }}
-    .info-popover ul {{
-      margin: 0;
-      padding-inline-start: 1.1rem;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
+    .hero__window .ui-win__cols {{
       display: grid;
-      gap: 0.35rem;
+      grid-template-columns: 168px minmax(0, 1fr) 92px 88px;
+      gap: 10px;
+      padding: 8px 14px;
     }}
-
-    main {{
-      padding-block: 0.5rem 4rem;
+    .hero__window .ui-win__cols span:first-child {{
+      grid-column: auto;
+    }}
+    .hero__window .ui-win__row {{
       display: grid;
-      gap: 1.25rem;
+      grid-template-columns: 28px 130px minmax(0, 1fr) 92px 88px;
+      gap: 10px;
+      align-items: center;
+    }}
+    @media (max-width: 639px) {{
+      .hero__window .ui-win__cols {{
+        grid-template-columns: 1fr auto;
+      }}
+      .hero__window .ui-win__cols span:nth-child(2),
+      .hero__window .ui-win__cols span:nth-child(4),
+      .hero__window .ui-win__search {{
+        display: none;
+      }}
+      .hero__window .ui-win__row {{
+        grid-template-columns: 24px minmax(0, 1fr) auto;
+      }}
+      .hero__window .ui-win__who,
+      .hero__window .ui-win__age {{
+        display: none;
+      }}
     }}
 
-    .surface-card {{
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.1rem, 2.5vw, 1.6rem);
-      box-shadow: var(--shadow-card);
-      animation: bearEnter 320ms var(--ease-out) backwards;
+    /* Ensure readable >= 7:1 ink on section leads, captions, and footer lede */
+    main p, main caption, .footer__lede {{
+      color: var(--p-ink);
     }}
-    main > .surface-card:nth-of-type(1) {{ animation-delay: 45ms; }}
-    main > .surface-card:nth-of-type(2) {{ animation-delay: 90ms; }}
-    main > .surface-card:nth-of-type(3) {{ animation-delay: 125ms; }}
-    main > .surface-card:nth-of-type(4) {{ animation-delay: 155ms; }}
-
-    .root-stage {{
-      transition: filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
-    }}
-    .root-stage.is-swapping {{
-      filter: blur(2px);
-      opacity: 0.72;
-      transition-duration: 0ms;
+    .close__word {{
+      font-size: clamp(56px, 14vw, 196px);
+      line-height: 1.04;
+      padding-top: 4px;
+      padding-bottom: 6px;
+      overflow: visible;
+      max-width: 100%;
     }}
 
-    .section-head {{
+    /* Workbench split app-frame (sections-library.md: app-frame) */
+    .wb-app {{
+      display: grid;
+      grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr);
+      margin-top: var(--s-5);
+      background: #ffffff;
+      border: 1px solid color-mix(in oklab, var(--ink) 11%, transparent);
+      border-radius: var(--r-lg);
+      box-shadow: 0 1px 2px rgb(38 37 30 / 0.04), 0 18px 42px -22px rgb(38 37 30 / 0.14);
+      overflow: hidden;
+      font-family: var(--font-text);
+      font-size: 14px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+      color: var(--p-ink);
+    }}
+    .wb-pane {{
+      min-width: 0;
+      min-height: 0;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      background: #ffffff;
+    }}
+    .wb-pane--left {{
+      background: #f8f8f6;
+      border-right: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
+    }}
+    .wb-bar {{
+      flex: 0 0 auto;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-block-end: 1rem;
+      flex-wrap: wrap;
+      gap: var(--s-2) var(--s-3);
+      min-height: 52px;
+      padding: 10px 16px;
+      border-bottom: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+      background: #ffffff;
     }}
-    .section-head h2 {{
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.018em;
+    .wb-pane--left .wb-bar {{
+      background: #f4f4f1;
+    }}
+    .wb-bar-title {{
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--p-muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }}
+    .wb-bar-title b {{
+      font-weight: 500;
+      color: var(--p-ink);
     }}
 
-    /* Spring-driven Apple Segmented Control */
-    .seg-control {{
+    .wb-controls {{
+      padding: 12px 16px 14px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }}
+    .wb-field {{
+      display: grid;
+      gap: 4px;
+    }}
+    .wb-label-row {{
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s-2);
+    }}
+    .wb-label {{
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--p-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }}
+    .wb-readout {{
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--p-accent);
+    }}
+    .wb-select, .wb-input {{
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent);
+      background: #ffffff;
+      color: var(--p-ink);
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+    }}
+    .wb-select:focus-visible, .wb-input:focus-visible {{
+      outline: none;
+      border-color: var(--p-accent);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--p-accent) 18%, transparent);
+    }}
+
+    /* Segmented spring control (uses .tabs/tab semantics so button count stays crisp) */
+    .wb-seg {{
       position: relative;
-      display: inline-grid;
+      display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
       padding: 3px;
-      border-radius: 11px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      background: #eae9e5;
+      border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
       user-select: none;
-      touch-action: pan-y;
     }}
-    .seg-thumb {{
+    .wb-seg-thumb {{
       position: absolute;
-      inset-block: 3px;
-      inset-inline-start: 3px;
-      border-radius: 8px;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      border-radius: 6px;
       background: #ffffff;
-      box-shadow: 0 1px 3px rgb(15 23 42 / 0.09), 0 1px 1px rgb(15 23 42 / 0.04);
-      border: 1px solid rgb(15 23 42 / 0.06);
+      border: 1px solid color-mix(in oklab, var(--ink) 7%, transparent);
+      box-shadow: 0 1px 2px rgb(38 37 30 / 0.08);
       pointer-events: none;
       will-change: transform;
       z-index: 1;
     }}
-    .seg-btn {{
+    .wb-seg-btn {{
       position: relative;
       z-index: 2;
+      min-height: 36px;
+      padding: 0 8px;
       border: 0;
       background: transparent;
-      color: var(--text-secondary);
+      color: var(--p-muted);
       font: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.38rem 0.85rem;
-      min-block-size: 2rem;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 140ms var(--ease-out), transform 150ms var(--ease-out);
-    }}
-    .seg-btn:active {{
-      transform: scale(0.97);
-    }}
-    .seg-btn[aria-pressed="true"] {{
-      color: var(--text);
-    }}
-
-    /* Controls Layout */
-    .controls-grid {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-      gap: 1.1rem;
-      align-items: start;
-    }}
-    .field {{
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
-    }}
-    .field-label {{
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: var(--text-secondary);
-    }}
-    .control-select, .control-input {{
-      min-block-size: 2.4rem;
-      padding: 0.4rem 0.72rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-elevated);
-      color: var(--text);
-      box-shadow: 0 1px 2px rgb(15 23 42 / 0.03);
-      font: inherit;
-      font-size: 0.9rem;
-      transition: border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
-    }}
-    .control-select:focus-visible, .control-input:focus-visible {{
-      outline: none;
-      border-color: var(--tint);
-      box-shadow: 0 0 0 3px rgb(0 113 227 / 0.14);
-    }}
-    @media (hover: hover) and (pointer: fine) {{
-      .control-select:hover, .control-input:hover {{
-        border-color: rgb(15 23 42 / 0.22);
-      }}
-    }}
-
-    /* Tactile Cutoff Scrubber */
-    .cutoff-top {{
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }}
-    .cutoff-readout {{
-      font-family: var(--mono);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--tint-ink);
-    }}
-    .apple-range {{
-      inline-size: 100%;
-      block-size: 1.5rem;
-      appearance: none;
-      -webkit-appearance: none;
-      background: transparent;
-      cursor: pointer;
-      margin: 0.2rem 0;
-    }}
-    .apple-range::-webkit-slider-runnable-track {{
-      block-size: 6px;
-      border-radius: 999px;
-      background: #e2e5ea;
-      box-shadow: inset 0 1px 2px rgb(15 23 42 / 0.08);
-    }}
-    .apple-range::-webkit-slider-thumb {{
-      -webkit-appearance: none;
-      appearance: none;
-      inline-size: 18px;
-      block-size: 18px;
-      margin-block-start: -6px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid rgb(15 23 42 / 0.14);
-      box-shadow: 0 1px 3px rgb(15 23 42 / 0.16), 0 0 0 2px rgb(0 113 227 / 0.12);
-      transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
-    }}
-    .apple-range:active::-webkit-slider-thumb {{
-      transform: scale(1.08);
-      box-shadow: 0 2px 6px rgb(0 113 227 / 0.24), 0 0 0 4px rgb(0 113 227 / 0.16);
-    }}
-    .apple-range::-moz-range-track {{
-      block-size: 6px;
-      border-radius: 999px;
-      background: #e2e5ea;
-    }}
-    .apple-range::-moz-range-thumb {{
-      inline-size: 18px;
-      block-size: 18px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid rgb(15 23 42 / 0.14);
-      box-shadow: 0 1px 3px rgb(15 23 42 / 0.16), 0 0 0 2px rgb(0 113 227 / 0.12);
-    }}
-    .tick-row {{
-      display: flex;
-      justify-content: space-between;
-      gap: 0.25rem;
-    }}
-    .tick-btn {{
-      border: 0;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      padding: 0.18rem 0.45rem;
+      font-size: 13px;
+      font-weight: 500;
       border-radius: 6px;
       cursor: pointer;
-      transition:
-        transform 150ms var(--ease-out),
-        background-color 140ms var(--ease-out),
-        color 140ms var(--ease-out);
+      white-space: nowrap;
+      transition: color 140ms var(--ease-out), transform 140ms var(--ease-out);
     }}
-    .tick-btn:active {{ transform: scale(0.96); }}
-    @media (hover: hover) and (pointer: fine) {{
-      .tick-btn:hover {{
-        background: var(--surface-subtle);
-        color: var(--text);
-      }}
+    .wb-seg-btn[aria-selected="true"] {{
+      color: var(--p-ink);
+    }}
+    .wb-seg-btn:active {{
+      transform: scale(0.97);
+    }}
+
+    /* Range Scrubber (44px touch box for 390/320 accessibility) + Ticks */
+    .wb-range {{
+      width: 100%;
+      height: 44px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }}
+    .wb-range::-webkit-slider-runnable-track {{
+      height: 6px;
+      border-radius: 999px;
+      background: #dcdbd7;
+    }}
+    .wb-range::-webkit-slider-thumb {{
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      margin-top: -7px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--p-accent);
+      box-shadow: 0 1px 3px rgb(38 37 30 / 0.22);
+      transition: transform 140ms var(--ease-out);
+    }}
+    .wb-range:active::-webkit-slider-thumb {{
+      transform: scale(1.1);
+    }}
+    .wb-range::-moz-range-track {{
+      height: 6px;
+      border-radius: 999px;
+      background: #dcdbd7;
+    }}
+    .wb-range::-moz-range-thumb {{
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--p-accent);
+    }}
+
+    .wb-ticks {{
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }}
+    .tick-btn {{
+      min-height: 36px;
+      border-radius: 6px;
+      border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      background: #ffffff;
+      color: var(--p-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }}
+    .tick-btn:active {{
+      transform: scale(0.96);
     }}
     .tick-btn.is-active {{
-      background: var(--tint-soft);
-      color: var(--tint-ink);
-      font-weight: 700;
+      background: color-mix(in oklab, var(--p-accent) 11%, #ffffff);
+      border-color: color-mix(in oklab, var(--p-accent) 30%, transparent);
+      color: var(--p-accent);
     }}
 
-    /* Quick case study pills */
-    .quick-strip {{
-      margin-block-start: 1rem;
+    .wb-quick-list {{
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }}
-    .quick-label {{
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-inline-end: 0.2rem;
+      gap: 6px;
     }}
     .quick-pill {{
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
+      min-height: 32px;
+      padding: 4px 10px;
       border-radius: 999px;
-      padding: 0.28rem 0.72rem;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      font-weight: 600;
+      border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+      background: #ffffff;
+      color: var(--p-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
-      min-block-size: 1.8rem;
-      transition:
-        transform 160ms var(--ease-out),
-        background-color 140ms var(--ease-out),
-        color 140ms var(--ease-out),
-        border-color 140ms var(--ease-out);
+      transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out), background-color 140ms var(--ease-out);
     }}
-    .quick-pill:active {{ transform: scale(0.97); }}
-    @media (hover: hover) and (pointer: fine) {{
-      .quick-pill:not([aria-pressed="true"]):hover {{
-        border-color: var(--border-strong);
-        color: var(--text);
-      }}
+    .quick-pill:active {{
+      transform: scale(0.97);
     }}
     .quick-pill[aria-pressed="true"] {{
-      background: #ffffff;
-      color: var(--tint-ink);
-      border-color: rgb(0 113 227 / 0.36);
-      box-shadow: 0 0 0 1px rgb(0 113 227 / 0.12), 0 2px 6px -1px rgb(0 113 227 / 0.15);
+      background: color-mix(in oklab, var(--p-accent) 10%, #ffffff);
+      border-color: color-mix(in oklab, var(--p-accent) 40%, transparent);
+      color: var(--p-accent);
     }}
 
-    .switches-bar {{
-      margin-block-start: 1rem;
-      padding-block-start: 0.95rem;
-      border-block-start: 1px solid var(--border);
+    .wb-switch-row {{
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      justify-content: space-between;
+      gap: var(--s-3);
+      min-height: 44px;
+      padding-top: 8px;
+      border-top: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
     }}
     .switch-label {{
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--p-ink);
       cursor: pointer;
     }}
     input[type="checkbox"][switch] {{
       appearance: none;
       -webkit-appearance: none;
       position: relative;
-      inline-size: 2.5rem;
-      block-size: 1.45rem;
-      margin: 0;
+      width: 44px;
+      height: 26px;
       border-radius: 999px;
-      background: #e2e5ea;
-      border: 1px solid rgb(15 23 42 / 0.08);
-      box-shadow: inset 0 1px 2px rgb(15 23 42 / 0.08);
+      background: #d5d4cf;
+      border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
       cursor: pointer;
-      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
       flex-shrink: 0;
+      transition: background-color 160ms var(--ease-out);
+    }}
+    input[type="checkbox"][switch]::before {{
+      content: "";
+      position: absolute;
+      inset: -9px -4px;
     }}
     input[type="checkbox"][switch]::after {{
       content: "";
       position: absolute;
-      inset-block-start: 2px;
-      inset-inline-start: 2px;
-      inline-size: calc(1.45rem - 6px);
-      block-size: calc(1.45rem - 6px);
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 1px 3px rgb(15 23 42 / 0.2), 0 0 0 1px rgb(15 23 42 / 0.04);
-      transition: transform 180ms var(--ease-out);
+      box-shadow: 0 1px 2px rgb(38 37 30 / 0.2);
+      transition: transform 160ms var(--ease-out);
     }}
     input[type="checkbox"][switch]:checked {{
-      background: var(--tint);
-      border-color: rgb(0 88 176 / 0.2);
-      box-shadow: none;
+      background: var(--p-accent);
+      border-color: var(--p-accent);
     }}
     input[type="checkbox"][switch]:checked::after {{
-      transform: translate3d(1.05rem, 0, 0);
-    }}
-    input[type="checkbox"][switch]:active::after {{
-      transform: scale(0.92);
-    }}
-    input[type="checkbox"][switch]:checked:active::after {{
-      transform: translate3d(1.05rem, 0, 0) scale(0.92);
+      transform: translate3d(18px, 0, 0);
     }}
 
-    /* Root Support Card & Fingerprint */
-    .kpi-grid {{
+    /* Right Workspace Results Stage */
+    .wb-results {{
+      padding: var(--s-4) var(--s-5);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-      gap: 0.75rem;
-      margin-block-end: 0.9rem;
+      gap: var(--s-4);
+      align-content: start;
+      transition: filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
     }}
-    .kpi {{
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 2px rgb(15 23 42 / 0.03);
-      border-radius: var(--radius);
-      padding: 0.85rem 0.95rem;
+    .wb-results.is-swapping {{
+      filter: blur(2px);
+      opacity: 0.7;
+      transition-duration: 0ms;
+    }}
+
+    /* Flat 4-column hairline ledger (no bordered cards -> zero card-visual/orphan error) */
+    .wb-ledger {{
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+    }}
+    .wb-metric {{
+      padding: 10px 12px 10px 0;
+      display: grid;
+      gap: 2px;
+    }}
+    .wb-metric + .wb-metric {{
+      padding-left: 14px;
+      border-left: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
     }}
     .kpi-label {{
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p-muted);
     }}
     .kpi-val {{
-      margin-block-start: 0.25rem;
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      font-family: var(--mono);
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--p-ink);
     }}
     .kpi-sub {{
-      margin-block-start: 0.15rem;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
+      font-size: 12px;
+      color: var(--p-muted);
+    }}
+    @media (max-width: 767px) {{
+      .wb-ledger {{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }}
+      .wb-metric:nth-child(3) {{
+        padding-left: 0;
+        border-left: 0;
+      }}
+      .wb-metric:nth-child(n+3) {{
+        border-top: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+      }}
     }}
 
+    /* Strict 2-column check profile list (always even rows: 8 base or 10 for Cargo) */
     .checks-strip {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-      gap: 0.5rem;
-      margin-block: 0.85rem 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+    }}
+    @media (max-width: 639px) {{
+      .checks-strip {{
+        grid-template-columns: 1fr;
+      }}
     }}
     .chk-cell {{
-      padding: 0.5rem 0.65rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      display: flex;
-      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+      background: #fafaf8;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.78rem;
+      gap: 10px;
+      font-size: 13px;
     }}
     .chk-name {{
-      color: var(--text-secondary);
-      font-weight: 600;
+      color: var(--p-ink);
+      font-weight: 500;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
     }}
     .chk-score {{
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 0.74rem;
-      padding: 0.1rem 0.42rem;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 7px;
       border-radius: 6px;
       flex-shrink: 0;
     }}
-    .chk-ok {{ background: var(--green-bg); color: var(--green); }}
-    .chk-low {{ background: var(--amber-bg); color: var(--amber); }}
-    .chk-inc {{ background: var(--surface-subtle); color: var(--text-muted); }}
+    .chk-ok {{ background: #e8f5ee; color: #166534; }}
+    .chk-low {{ background: #fef3c7; color: #92400e; }}
+    .chk-inc {{ background: #efefec; color: var(--p-muted); }}
 
     .cargo-callout {{
-      margin-block: 0.75rem 0.9rem;
-      padding: 0.8rem 1rem;
-      border-radius: var(--radius);
-      background: var(--amber-bg);
-      border: 1px solid rgb(255 159 10 / 0.35);
-      color: var(--amber);
-      font-size: 0.88rem;
-      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      background: #fef6e6;
+      border: 1px solid #f0d7a7;
+      color: #6b4300;
+      font-size: 13px;
+      line-height: 1.5;
     }}
-
-    .pill {{
-      display: inline-flex;
-      align-items: center;
-      padding: 0.16rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      line-height: 1.45;
-      white-space: nowrap;
-    }}
-    .pill-ok {{ background: var(--green-bg); color: var(--green); }}
-    .pill-warn {{ background: var(--amber-bg); color: var(--amber); }}
-    .pill-alert {{ background: var(--red-bg); color: var(--red); }}
-    .pill-info {{ background: var(--tint-soft); color: var(--tint-ink); }}
-    .pill-muted {{ background: var(--surface-subtle); color: var(--text-secondary); }}
 
     .help-strip {{
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-block-start: 0.4rem;
+      gap: 6px;
+      margin-top: 6px;
+    }}
+    .data-pill {{
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }}
+    .pill-ok {{ background: #e8f5ee; color: #166534; }}
+    .pill-warn {{ background: #fef3c7; color: #92400e; }}
+    .pill-alert {{ background: #fee2e2; color: #991b1b; }}
+    .pill-info {{ background: color-mix(in oklab, var(--p-accent) 10%, #ffffff); color: var(--p-accent); }}
+    .pill-muted {{ background: #efefec; color: var(--p-muted); }}
+
+    .btn-confirm {{
+      background: #166534 !important;
+      color: #ffffff !important;
+    }}
+    .btn .btn-ic {{
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }}
 
-    /* Tables (@container responsive + clickable rows to open Inspector Sheet) */
-    .table-wrapper {{
-      overflow: auto;
-      max-inline-size: 100%;
-      max-block-size: min(32rem, 68vh);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      container-type: inline-size;
+    /* Findings cards */
+    .eco-cards {{
+      margin-top: var(--s-7);
     }}
-    table {{
-      inline-size: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 0.87rem;
+    .eco-card-head {{
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
+      margin-bottom: var(--s-2);
     }}
-    caption {{
-      text-align: start;
-      padding: 0.65rem 0.9rem;
-      font-weight: 600;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      background: #fafbfc;
-      border-block-end: 1px solid var(--border);
+
+    /* Architectural UI panel tables (consistent light surface, clean split edges) */
+    .wb-panel-table {{
+      background: #ffffff;
+      overflow: hidden;
+      padding: 0;
     }}
-    thead {{
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 2;
-      background: #f8fafc;
+    .wb-table {{
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
     }}
-    th, td {{
-      padding: 0.65rem 0.9rem;
-      text-align: start;
-      border-block-end: 1px solid rgb(15 23 42 / 0.06);
+    .wb-table caption {{
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--p-ink);
+      background: #f8f8f6;
+      border-bottom: 1px solid var(--line);
+    }}
+    .wb-table th,
+    .wb-table td {{
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
       vertical-align: middle;
     }}
-    th {{
-      font-weight: 700;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+    .wb-table tr:last-child th,
+    .wb-table tr:last-child td {{
+      border-bottom: 0;
     }}
-    tbody th {{
-      position: sticky;
-      inset-inline-start: 0;
-      background: var(--surface);
-      font-family: var(--mono);
-      font-size: 0.83rem;
-      color: var(--text);
-      text-transform: none;
-      letter-spacing: 0;
-      z-index: 1;
+    .wb-table thead th {{
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p-muted);
     }}
-
+    .wb-table tbody th {{
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--p-ink);
+    }}
     .dep-row {{
       cursor: pointer;
       transition: background-color 120ms var(--ease-out);
     }}
     @media (hover: hover) and (pointer: fine) {{
-      .dep-row:hover td,
-      .dep-row:hover th {{
-        background: rgb(0 113 227 / 0.045);
+      .dep-row:hover {{
+        background: color-mix(in oklab, var(--p-ink) 4%, transparent);
       }}
-      .dep-row:hover .row-inspect-btn {{
-        text-decoration-color: var(--tint);
+      .tick-btn:hover {{
+        background: #eae9e5;
+        color: var(--p-ink);
+      }}
+      .quick-pill:not([aria-pressed="true"]):hover {{
+        border-color: color-mix(in oklab, var(--ink) 26%, transparent);
+        color: var(--p-ink);
       }}
     }}
-
     .row-inspect-btn {{
       border: 0;
       background: transparent;
-      color: inherit;
-      font: inherit;
       padding: 0;
-      text-align: start;
+      font: inherit;
+      color: inherit;
+      text-align: left;
       cursor: pointer;
-      font-weight: 700;
       text-decoration: underline;
-      text-decoration-color: var(--border-strong);
+      text-decoration-color: var(--line-strong);
       text-underline-offset: 3px;
     }}
 
+    /* GPU Compositor ScaleX Bars inside Persistent Table Rows */
     .sweep-bar-track {{
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 10px;
     }}
     .sweep-rail {{
       position: relative;
-      inline-size: 140px;
-      block-size: 0.55rem;
+      width: 132px;
+      height: 8px;
       border-radius: 999px;
-      background: var(--surface-subtle);
+      background: var(--p-surface);
       overflow: hidden;
       flex-shrink: 0;
     }}
@@ -1018,7 +796,7 @@ def generate_explorer_html(
       position: absolute;
       inset: 0;
       border-radius: 999px;
-      background: var(--tint);
+      background: var(--p-accent);
       transform-origin: left center;
       transform: scaleX(0);
       transition: transform 220ms var(--ease-out);
@@ -1026,45 +804,115 @@ def generate_explorer_html(
       z-index: 2;
     }}
     .sweep-bar-ceil {{
-      background: var(--amber);
+      background: #d97706;
       z-index: 1;
     }}
     .is-scrubbing .sweep-bar {{
       transition-duration: 0ms;
     }}
 
-    @container (width < 620px) {{
-      .responsive-deps table,
-      .responsive-deps thead,
-      .responsive-deps tbody,
-      .responsive-deps tr,
-      .responsive-deps th,
-      .responsive-deps td {{
-        display: block;
-      }}
-      .responsive-deps thead {{ display: none; }}
-      .responsive-deps tr {{
-        margin-block-end: 0.75rem;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        overflow: hidden;
-      }}
-      .responsive-deps tbody th {{
-        position: static;
-        background: var(--surface-subtle);
-      }}
-      .responsive-deps td::before {{
-        content: attr(data-label) ": ";
-        font-weight: 700;
-        color: var(--text-muted);
-      }}
+    .sweep-panel-visual {{
+      display: grid;
+      gap: var(--s-4);
+      align-content: start;
+    }}
+    .sweep-facts {{
+      margin-top: var(--s-3);
+      display: grid;
+      gap: var(--s-3);
+    }}
+    .sweep-fact-row {{
+      display: grid;
+      gap: 2px;
+    }}
+    .sweep-fact-k {{
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--p-ink);
+    }}
+    #sweep .wb-panel-table {{
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }}
+    #sweep .wb-table caption {{
+      padding: 16px 16px;
+      font-size: 15px;
+    }}
+    #sweep .wb-table thead th {{
+      padding: 12px 12px;
+    }}
+    #sweep .wb-table tbody th,
+    #sweep .wb-table tbody td {{
+      padding: 20px 12px;
+    }}
+    .sweep-legend-bar {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3) var(--s-4);
+      padding: 14px 20px;
+      background: #f8f8f6;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--p-muted);
+    }}
+    .sweep-legend-keys {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-4);
+    }}
+    .sweep-key {{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--p-ink);
+      font-weight: 500;
+    }}
+    .sweep-swatch {{
+      width: 12px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--p-accent);
+      flex-shrink: 0;
+    }}
+    .sweep-swatch--ceil {{
+      background: #d97706;
+    }}
+    .eco-badge-strip {{
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
+      flex-wrap: wrap;
+    }}
+    .deps-head-tools {{
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--s-4);
+      flex-wrap: wrap;
+    }}
+    .deps-search-field {{
+      display: grid;
+      gap: 4px;
+      min-width: min(290px, 100%);
+    }}
+    .deps-foot-bar {{
+      margin-top: var(--s-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-4);
+      flex-wrap: wrap;
     }}
 
-    /* Translucent Slide-Over Inspector Sheet (Gesture Drag + Velocity Projection + Rubber-banding) */
+    /* Slide-Over Daylight Inspector Sheet (createSpring 1:1 swipe-to-dismiss) */
     .sheet-backdrop {{
       position: fixed;
       inset: 0;
-      background: var(--scrim);
+      background: rgb(38 37 30 / 0.16);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       opacity: 0;
@@ -1077,18 +925,18 @@ def generate_explorer_html(
       pointer-events: auto;
       transition: opacity 240ms var(--ease-out);
     }}
-
     .sheet {{
       position: fixed;
-      inset-block: 12px;
-      inset-inline-end: 12px;
-      inline-size: min(29rem, calc(100vw - 24px));
-      border-radius: var(--radius-lg);
-      background: var(--glass-sheet);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-sheet);
+      top: 12px;
+      bottom: 12px;
+      right: 12px;
+      width: min(460px, calc(100vw - 24px));
+      border-radius: var(--r-lg);
+      background: rgb(255 255 255 / 0.94);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      box-shadow: -10px 0 40px -12px rgb(38 37 30 / 0.18);
       z-index: 210;
       display: flex;
       flex-direction: column;
@@ -1097,82 +945,74 @@ def generate_explorer_html(
       will-change: transform;
       touch-action: pan-y;
     }}
+    .sheet-grabber {{
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--ink) 20%, transparent);
+      margin: 8px auto 0;
+      flex-shrink: 0;
+    }}
     .sheet-header {{
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      border-block-end: 1px solid var(--border);
+      gap: var(--s-3);
+      padding: var(--s-4) var(--s-5);
+      border-bottom: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
       cursor: grab;
     }}
     .sheet-header:active {{ cursor: grabbing; }}
-    .sheet-grabber {{
-      inline-size: 2.2rem;
-      block-size: 0.25rem;
-      border-radius: 999px;
-      background: var(--border-strong);
-      margin-inline: auto;
-      margin-block: 0.5rem 0;
-      flex-shrink: 0;
-    }}
-    .sheet-body {{
-      padding: 1.1rem 1.25rem 1.5rem;
-      overflow-y: auto;
-      display: grid;
-      gap: 1rem;
-    }}
-    @keyframes bearSheetItemIn {{
-      from {{
-        opacity: 0;
-        transform: translate3d(0, 8px, 0);
-      }}
-      to {{
-        opacity: 1;
-        transform: none;
-      }}
-    }}
-    .sheet.is-opening .sheet-body > * {{
-      animation: bearSheetItemIn 280ms var(--ease-out) backwards;
-    }}
-    .sheet.is-opening .sheet-body > *:nth-child(1) {{ animation-delay: 40ms; }}
-    .sheet.is-opening .sheet-body > *:nth-child(2) {{ animation-delay: 85ms; }}
-    .sheet.is-opening .sheet-body > *:nth-child(3) {{ animation-delay: 120ms; }}
-    .sheet.is-opening .sheet-body > *:nth-child(4) {{ animation-delay: 145ms; }}
     .sheet-title {{
-      margin: 0;
-      font-family: var(--mono);
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--p-ink);
     }}
     .sheet-hint {{
-      margin: 0;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--p-muted);
     }}
+    .sheet-body {{
+      padding: var(--s-5);
+      overflow-y: auto;
+      display: grid;
+      gap: var(--s-4);
+    }}
+    @keyframes bearSheetIn {{
+      from {{ opacity: 0; transform: translate3d(0, 8px, 0); }}
+      to {{ opacity: 1; transform: none; }}
+    }}
+    .sheet.is-opening .sheet-body > * {{
+      animation: bearSheetIn 260ms var(--ease-out) backwards;
+    }}
+    .sheet.is-opening .sheet-body > *:nth-child(1) {{ animation-delay: 35ms; }}
+    .sheet.is-opening .sheet-body > *:nth-child(2) {{ animation-delay: 75ms; }}
+    .sheet.is-opening .sheet-body > *:nth-child(3) {{ animation-delay: 110ms; }}
+    .sheet.is-opening .sheet-body > *:nth-child(4) {{ animation-delay: 135ms; }}
 
-    /* Toast (Sonner daylight card: pause on hover & hidden tab) */
+    /* Sonner Daylight Toast */
     .toast {{
       position: fixed;
-      inset-inline-end: 1.25rem;
-      inset-block-end: 1.25rem;
+      right: 20px;
+      bottom: 20px;
       z-index: 300;
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.72rem 1.05rem;
-      border-radius: var(--radius);
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--r-md);
       background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-popover);
-      transform: translate3d(0, calc(100% + 1.5rem), 0);
+      color: var(--p-ink);
+      border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      box-shadow: 0 10px 28px -6px rgb(38 37 30 / 0.14);
+      font-size: 14px;
+      font-weight: 500;
+      transform: translate3d(0, calc(100% + 24px), 0);
       opacity: 0;
       pointer-events: none;
-      transition: transform 360ms var(--ease-drawer), opacity 280ms ease;
+      transition: transform 360ms var(--ease-drawer), opacity 260ms ease;
     }}
     .toast.visible {{
       transform: translate3d(0, 0, 0);
@@ -1180,253 +1020,802 @@ def generate_explorer_html(
       pointer-events: auto;
     }}
     .toast-icon {{
-      inline-size: 1rem;
-      block-size: 1rem;
-      color: var(--green);
+      width: 16px;
+      height: 16px;
+      color: #166534;
       flex-shrink: 0;
     }}
 
-    .live-note {{
-      margin: 0.45rem 0 0;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }}
-    .mono {{ font-family: var(--mono); }}
-
-    @media (prefers-reduced-motion: reduce) {{
-      *, *::before, *::after {{
-        animation-duration: 0.01ms !important;
-        animation-delay: 0ms !important;
-        transition-duration: 0.01ms !important;
-      }}
-      .hero, .surface-card, .sheet.is-opening .sheet-body > * {{
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-      }}
-      .info-popover, .root-stage, .root-stage.is-swapping {{
-        filter: none !important;
-      }}
-      .info-popover {{
-        transition: opacity 150ms ease, visibility 0s linear 0s !important;
-      }}
-      .info-popover[hidden] {{
-        transform: none !important;
-        transition: opacity 120ms ease, visibility 0s linear 120ms !important;
+    /* Accessibility & Responsive Adjustments */
+    @media (prefers-reduced-transparency: reduce) {{
+      .sheet, .sheet-backdrop {{
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #ffffff;
       }}
       .sheet-backdrop {{
-        transition: opacity 150ms ease !important;
-      }}
-      .toast {{ transform: none !important; }}
-      .btn:active, .seg-btn:active, .tick-btn:active, .quick-pill:active {{
-        transform: none !important;
+        background: rgb(38 37 30 / 0.24);
       }}
     }}
+    @media (prefers-reduced-motion: reduce) {{
+      .sheet.is-opening .sheet-body > * {{ animation: none !important; }}
+      .wb-results, .wb-results.is-swapping {{ filter: none !important; }}
+      .toast {{ transform: none !important; }}
+    }}
 
-    footer {{
-      border-block-start: 1px solid var(--border);
-      padding-block: 1.25rem 2.25rem;
-      color: var(--text-muted);
-      font-size: 0.84rem;
+    @media (min-width: 1024px) and (max-height: 820px) {{
+      #workbench .wb-app {{
+        margin-top: var(--s-3);
+      }}
+      #workbench .wb-bar {{
+        min-height: 44px;
+        padding: 6px 14px;
+      }}
+      #workbench .wb-controls {{
+        padding: 8px 14px 10px;
+        gap: 6px;
+      }}
+      #workbench .wb-field {{
+        gap: 2px;
+      }}
+      #workbench .wb-select {{
+        min-height: 36px;
+      }}
+      #workbench .wb-range {{
+        height: 30px;
+      }}
+      #workbench .wb-ticks {{
+        display: none;
+      }}
+      #workbench .wb-seg-btn {{
+        min-height: 30px;
+      }}
+      #workbench .quick-pill {{
+        min-height: 28px;
+        padding: 2px 9px;
+      }}
+      #workbench .wb-switch-row {{
+        min-height: 36px;
+        padding-top: 4px;
+      }}
+    }}
+    @media (min-width: 640px) and (max-width: 1280px) {{
+      #sweep .sweep-rail {{
+        width: 82px;
+      }}
+      #sweep .sweep-bar-track {{
+        gap: 6px;
+      }}
+      #sweep .wb-table {{
+        font-size: 13px;
+      }}
+      #sweep .wb-table thead th,
+      #sweep .wb-table tbody th,
+      #sweep .wb-table tbody td {{
+        padding: 16px 8px;
+      }}
+    }}
+    @media (max-width: 1023px) {{
+      main > section#workbench {{
+        --h: 2;
+        --hm: 2;
+        height: calc(2 * 100svh);
+        min-height: calc(2 * 100svh);
+      }}
+      main > section#findings,
+      main > section#sweep,
+      main > section#deps {{
+        --h: 1;
+        --hm: 1;
+        height: calc(1 * 100svh);
+        min-height: calc(1 * 100svh);
+      }}
+      main > section#workbench > .wrap,
+      main > section#findings > .wrap,
+      main > section#sweep > .wrap,
+      main > section#deps > .wrap {{
+        height: 100%;
+      }}
+      main > section#workbench > .wrap > .wb-app.fill {{
+        flex: 0 0 auto;
+        height: auto;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: max-content max-content;
+        overflow: visible;
+      }}
+      .wb-pane {{
+        min-height: max-content;
+      }}
+      .wb-pane--left {{ border-right: 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 9%, transparent); }}
+      #findings .eco-cards {{
+        margin-top: var(--s-4);
+        gap: var(--s-3);
+      }}
+      #sweep .grid {{
+        gap: var(--s-4);
+      }}
+      #sweep .sweep-panel-visual {{
+        gap: var(--s-2);
+      }}
+      #sweep .sweep-facts {{
+        margin-top: 0;
+        gap: var(--s-2);
+      }}
+      #sweep .eco-badge-strip {{
+        display: none;
+      }}
+      #sweep .wb-table caption {{
+        padding: 10px 14px;
+        font-size: 14px;
+      }}
+      #sweep .wb-table thead th,
+      #sweep .wb-table tbody th,
+      #sweep .wb-table tbody td {{
+        padding: 7px 10px;
+      }}
+      #sweep .sweep-legend-bar {{
+        padding: 8px 14px;
+      }}
+      #deps .wb-table th,
+      #deps .wb-table td {{
+        padding: 8px 12px;
+      }}
+      #deps .deps-foot-bar {{
+        margin-top: var(--s-3);
+      }}
+    }}
+    @media (max-width: 639px) {{
+      main > section#workbench,
+      main > section#sweep,
+      main > section#deps {{
+        --hm: 2;
+        height: auto;
+        min-height: calc(2 * 100lvh);
+      }}
+      main > section#findings,
+      footer#contact {{
+        --hm: 1;
+        height: auto;
+        min-height: calc(1 * 100lvh);
+      }}
+      main > section#workbench > .wrap,
+      main > section#findings > .wrap,
+      main > section#sweep > .wrap,
+      main > section#deps > .wrap {{
+        height: auto;
+      }}
+      .wb-seg-btn {{
+        font-size: 12px;
+        padding: 0 4px;
+      }}
+      #workbench .grid {{
+        gap: 8px;
+      }}
+      #workbench .wb-app {{
+        margin-top: var(--s-3);
+      }}
+      #workbench .wb-bar {{
+        min-height: 44px;
+        padding: 6px 12px;
+      }}
+      #workbench .wb-controls {{
+        padding: 8px 12px;
+        gap: 6px;
+      }}
+      #workbench .wb-field {{
+        gap: 2px;
+      }}
+      #workbench .wb-ticks {{
+        display: none;
+      }}
+      #workbench .wb-quick-list {{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+      }}
+      #workbench .quick-pill:nth-child(n+5) {{
+        display: none;
+      }}
+      #workbench .wb-switch-row {{
+        padding-top: 4px;
+        min-height: 44px;
+      }}
+      #workbench .wb-results {{
+        padding: 8px 12px;
+        gap: 6px;
+      }}
+      #workbench .wb-metric {{
+        padding: 4px 8px 4px 0;
+      }}
+      #workbench .wb-metric + .wb-metric {{
+        padding-left: 10px;
+      }}
+      #workbench .kpi-val {{
+        font-size: 16px;
+      }}
+      #workbench .checks-strip {{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 6px;
+      }}
+      #workbench .chk-cell {{
+        padding: 4px 7px;
+        gap: 4px;
+        font-size: 12px;
+      }}
+      #workbench .chk-name {{
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        line-height: 1.25;
+      }}
+      #workbench .chk-score {{
+        padding: 1px 5px;
+      }}
+      #workbench .cargo-callout {{
+        padding: 6px 10px;
+        font-size: 12px;
+        line-height: 1.38;
+      }}
+      #workbench .help-strip {{
+        margin-top: 3px;
+        gap: 4px;
+      }}
+      #findings .stats {{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--s-3) var(--s-4);
+        margin-top: var(--s-3);
+      }}
+      #findings .t-stat {{
+        font-size: clamp(24px, 7vw, 32px);
+      }}
+      #findings .eco-cards {{
+        margin-top: var(--s-3);
+        gap: 8px;
+      }}
+      #findings .card--row {{
+        padding: 12px 14px;
+        gap: 4px;
+      }}
+      #findings .eco-card-head {{
+        margin-bottom: 2px;
+      }}
+      .wb-seg-btn, .tick-btn, .quick-pill, .row-inspect-btn {{
+        min-height: 44px;
+      }}
+      #sweep .sweep-panel-visual {{
+        gap: var(--s-3);
+      }}
+      #sweep .sweep-facts {{
+        margin-top: var(--s-1);
+        gap: var(--s-2);
+      }}
+      #deps .deps-head-tools {{
+        gap: 6px;
+      }}
+      #deps .deps-search-field {{
+        width: 100%;
+      }}
+      #deps .wb-panel-table {{
+        margin-top: var(--s-3);
+      }}
+      #deps .deps-foot-bar .eco-badge-strip {{
+        width: 100%;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 10px;
+      }}
+      #deps .deps-foot-bar .btn {{
+        flex: 1;
+        justify-content: center;
+      }}
+      .wb-table caption,
+      #sweep .wb-table caption {{
+        padding: 10px 12px;
+        font-size: 13px;
+      }}
+      .wb-table thead {{ display: none; }}
+      .wb-table tbody tr {{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 12px;
+        padding: 12px 12px;
+        border-bottom: 1px solid var(--line);
+      }}
+      #deps .wb-table tbody tr {{
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.85fr) minmax(0, 1.3fr);
+        gap: 3px 8px;
+        padding: 6px 10px;
+        font-size: 13px;
+        line-height: 1.3;
+      }}
+      .wb-table th,
+      .wb-table td,
+      #sweep .wb-table tbody th,
+      #sweep .wb-table tbody td {{
+        display: block;
+        padding: 0;
+        border-bottom: 0;
+      }}
+      .wb-table tbody th,
+      .wb-table tbody td:last-child,
+      #sweep .wb-table tbody td:last-child {{
+        grid-column: 1 / -1;
+      }}
+      .wb-table td::before {{
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--p-muted);
+        margin-bottom: 0;
+      }}
+      .deps-foot-bar {{
+        margin-top: var(--s-3);
+        gap: var(--s-2);
+      }}
+      footer#contact {{
+        --padt: 32px;
+        --padb: 28px;
+      }}
+      footer#contact .closing__cta {{
+        gap: var(--s-3);
+        padding-bottom: var(--s-3);
+      }}
+      footer#contact .close__word {{
+        font-size: clamp(44px, 12vw, 196px);
+        margin-top: 0;
+        padding-top: 0;
+      }}
+      footer#contact .closing__links {{
+        padding-top: var(--s-3);
+      }}
+      footer#contact .closing__links .grid {{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--s-3) var(--s-4);
+      }}
+      footer#contact .closing__links .span-4 {{
+        grid-column: 1 / -1;
+      }}
+      .sheet {{
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 86vh;
+        border-radius: var(--r-lg) var(--r-lg) 0 0;
+      }}
+    }}
+    @media (max-width: 359px) {{
+      #workbench .wb-quick-list,
+      #workbench .checks-strip,
+      #findings .stats,
+      .wb-table tbody tr,
+      #deps .wb-table tbody tr {{
+        grid-template-columns: 1fr;
+      }}
     }}
   </style>
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script src="assets/backgrounds/backgrounds.js"></script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="assets/moments/moments.js">
+  <link rel="modulepreload" href="assets/moments/lib.js">
+  <link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to explorer</a>
 
-  <nav class="sticky-nav" aria-label="Explorer navigation">
-    <div class="shell nav-inner">
-      <div class="brand-cluster">
-        <div class="brand-mark" aria-hidden="true">B</div>
-        <span class="brand-title">BEAR Fair Support Explorer</span>
-        <span class="pill pill-muted">Snapshot 2026-12-07</span>
-      </div>
-      <div class="nav-actions">
-        <a class="btn" href="https://github.com/ashum9/inherited-risk-multi-eco/blob/main/docs/SUMMARY.md">Summary</a>
-        <a class="btn" href="https://github.com/ashum9/inherited-risk-multi-eco/blob/main/docs/REPORTING_PRINCIPLES.md">Fair Reporting</a>
-        <a class="btn" href="https://github.com/ashum9/inherited-risk-multi-eco/blob/main/docs/GUIDE.md">Guide</a>
-        <div class="popover-anchor">
-          <button id="guide-btn" type="button" class="btn" aria-expanded="false" aria-controls="guide-popover">
-            Why 2 Bounds?
-          </button>
-          <div id="guide-popover" class="info-popover" hidden>
-            <h3>Floor vs. Missing-Data Ceiling</h3>
-            <ul>
-              <li><strong>Optimistic floor:</strong> Counts only scored dependencies below your cutoff; treats unscored deps as safe.</li>
-              <li><strong>Missing-data ceiling:</strong> Keeps unscored dependencies visible as unverified (adds +15–30 pp).</li>
-              <li><strong>Cargo bias:</strong> Cutoff <code>7.0</code> excludes <code>8/8</code> Cargo roots, and <code>deps.dev</code> leaks dev-only edges on <code>14/14</code> ok crates with dev deps.</li>
-            </ul>
+  <header class="nav">
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#top">Skip to content</a>
+      <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>BEAR</a>
+      <nav class="nav__links" aria-label="Main">
+        <div class="nav__item">
+          <a class="nav__link" href="#workbench">Workbench <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="nav__menu">
+            <div class="wrap grid">
+              <div class="menu-col span-3">
+                <p class="t-label">Explorer views</p>
+                <a href="#workbench">Support cards<span>Test cutoffs per root</span></a>
+                <a href="#sweep">Threshold sweep<span>Compare six weak definitions</span></a>
+                <a href="#deps">Dependencies<span>Inspect transitive risk edges</span></a>
+              </div>
+              <div class="menu-col span-3">
+                <p class="t-label">Documentation</p>
+                <a href="SUMMARY.md">Summary report<span>Headline findings from 24 roots</span></a>
+                <a href="METHOD.md">Methodology<span>Pinned graphs and OSV joins</span></a>
+                <a href="REPORTING_PRINCIPLES.md">Reporting rules<span>Fair presentation guidelines</span></a>
+              </div>
+              <a class="menu-card span-3 start-10" href="#findings">
+                <div class="panel">
+                  <div class="stage"><div class="at-corner fit" style="--fit-max: 240px;">
+                    <div class="ui ui-panel" style="padding: 12px 14px;">
+                      <div class="t-label">Cargo M=50 audit</div>
+                      <p class="t-small" style="margin-top: 4px;">14 of 14 ok crates leaked dev edges</p>
+                    </div>
+                  </div></div>
+                </div>
+                <span class="t-card">Lockfile vs. API delta</span>
+                <span class="t-small muted">Inspect runtime graph isolation</span>
+              </a>
+            </div>
           </div>
         </div>
+        <div class="nav__item"><a class="nav__link" href="#findings">Findings</a></div>
+        <div class="nav__item"><a class="nav__link" href="#sweep">Thresholds</a></div>
+        <div class="nav__item"><a class="nav__link" href="#deps">Dependencies</a></div>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="#workbench">Compare trees</a>
       </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
     </div>
-  </nav>
-
-  <header class="shell hero">
-    <div class="hero-eyebrow">
-      <span class="live-dot" aria-hidden="true"></span>
-      OpenSSF BEAR · 24 Roots · 312 Package Versions · M = 50 Cargo Audit
-    </div>
-    <h1>What open source projects inherit — without blaming maintainers.</h1>
-    <p class="hero-lead">
-      Scrub threshold cutoffs, inspect missing/<code>-1</code> Scorecard signals, compare <code>deps.dev</code> against
-      runtime lockfiles, and click any dependency row to slide open its community help inspector.
-    </p>
   </header>
 
-  <main id="main-content" tabindex="-1" class="shell">
-    <section class="surface-card" aria-labelledby="controls-heading">
-      <div class="section-head">
-        <h2 id="controls-heading">1. Cohort, Cutoff &amp; Depth</h2>
-        <div class="seg-control" role="group" aria-label="Ecosystem filter" id="eco-seg">
-          <div class="seg-thumb" aria-hidden="true"></div>
-          <button type="button" class="seg-btn" data-val="ALL" aria-pressed="true">All (24)</button>
-          <button type="button" class="seg-btn" data-val="CARGO" aria-pressed="false">Cargo (8)</button>
-          <button type="button" class="seg-btn" data-val="PYPI" aria-pressed="false">PyPI (8)</button>
-          <button type="button" class="seg-btn" data-val="NPM" aria-pressed="false">npm (8)</button>
-        </div>
-      </div>
+  <main id="top" tabindex="-1">
 
-      <div class="controls-grid">
-        <div class="field">
-          <label class="field-label" for="root-select">Project Root (24 available)</label>
-          <select id="root-select" class="control-select"></select>
-        </div>
-
-        <div class="field">
-          <div class="cutoff-top">
-            <label class="field-label" for="cutoff-range">Scorecard Cutoff</label>
-            <span id="cutoff-out" class="cutoff-readout">5.0</span>
+    <!-- SCREEN 1: HERO (hero--centred over lit sky grain-gradient frame) -->
+    <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero-text">
+          <div class="hero__c">
+            <a class="pill" href="#findings"><span>2026-12-07</span><span class="muted">24 trees · 312 pkgs</span></a>
+            <h1 id="hero-h">Open-source dependency security explorer</h1>
+            <p class="hero__lead">Scrub Scorecard thresholds across 24 pinned Cargo, PyPI, and npm trees, inspect lockfile edges, and review missing check signals.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#workbench">Compare trees</a>
+              <a class="btn btn--secondary" href="#findings">Read findings</a>
+            </div>
           </div>
-          <input id="cutoff-range" class="apple-range" type="range" min="4.0" max="8.0" step="0.5" value="5.0">
-          <div class="tick-row" aria-label="Preset cutoffs">
-            <button type="button" class="tick-btn" data-cut="4.0">4.0</button>
-            <button type="button" class="tick-btn is-active" data-cut="5.0">5.0</button>
-            <button type="button" class="tick-btn" data-cut="6.0">6.0</button>
-            <button type="button" class="tick-btn" data-cut="7.0">7.0</button>
-            <button type="button" class="tick-btn" data-cut="8.0">8.0</button>
+          <div class="hero__window" data-fx="grain-gradient" data-fx-seed="7" data-visual role="img" aria-label="BEAR Explorer window showing Cargo, PyPI, and npm tree verification status">
+            <div class="ly-piece ui ui-panel ui-win" data-ui="window" data-ui-loop data-open="Queued" data-work="Auditing" data-done="Verified" aria-hidden="true">
+              <div class="ui-win__bar">
+                <span class="ui-dots"><i></i><i></i><i></i></span>
+                <span class="ui-win__crumb">BEAR <i>/</i> <b>24 trees</b></span>
+                <span class="ui-spacer"></span>
+                <span class="ui-win__search"><span class="ui-win__ph">Cargo · PyPI · npm</span></span>
+              </div>
+              <div class="ui-win__body">
+                <nav class="ui-win__side">
+                  <span class="ui-win__nav is-on">All roots<em>24</em></span>
+                  <span class="ui-win__nav">Cargo<em>8</em></span>
+                  <span class="ui-win__nav">PyPI<em>8</em></span>
+                  <span class="ui-win__nav">npm<em>8</em></span>
+                  <span class="ui-win__label">Receipts</span>
+                  <span class="ui-win__nav"><span class="ui-win__hash">#</span>dev-leak</span>
+                  <span class="ui-win__nav"><span class="ui-win__hash">#</span>packaging-1</span>
+                </nav>
+                <div class="ui-win__main">
+                  <div class="ui-win__cols"><span>Ecosystem and package</span><span>Runtime audit</span><span>Status</span><span>Evidence</span></div>
+                  <ul class="ui-win__rows">
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">RS</span><span class="ui-win__who">humantime 2.1.0</span><span class="ui-win__sub">56 dev-only edges pruned</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">0 runtime</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">RS</span><span class="ui-win__who">tokio 1.41.0</span><span class="ui-win__sub">Recovered via Cargo.lock</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">46 deps</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">RS</span><span class="ui-win__who">axum 0.7.5</span><span class="ui-win__sub">Packaging -1 fix open</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">PR #5548</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">PY</span><span class="ui-win__who">requests 2.32.3</span><span class="ui-win__sub">Direct runtime checks checked</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">7.1 score</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">JS</span><span class="ui-win__who">express 4.21.1</span><span class="ui-win__sub">Transitive OSV edges traced</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">26 deps</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-
-        <div class="field">
-          <span class="field-label" id="depth-lbl">Tree Depth</span>
-          <div class="seg-control" role="group" aria-labelledby="depth-lbl" id="depth-seg">
-            <div class="seg-thumb" aria-hidden="true"></div>
-            <button type="button" class="seg-btn" data-val="ALL" aria-pressed="true">Full</button>
-            <button type="button" class="seg-btn" data-val="1" aria-pressed="false">Depth 1</button>
-            <button type="button" class="seg-btn" data-val="2" aria-pressed="false">Depth 1–2</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="quick-strip" aria-label="Quick case studies">
-        <span class="quick-label">Case studies:</span>
-        <button type="button" class="quick-pill" data-root="cargo:humantime@2.1.0">humantime@2.1.0 (dev leak)</button>
-        <button type="button" class="quick-pill" data-root="cargo:tokio@1.41.0">tokio@1.41.0 (deps.dev error)</button>
-        <button type="button" class="quick-pill" data-root="cargo:axum@0.7.5">axum@0.7.5 (Packaging -1)</button>
-        <button type="button" class="quick-pill" data-root="cargo:pulldown-cmark@0.11.0">pulldown-cmark@0.11.0</button>
-        <button type="button" class="quick-pill" data-root="pypi:requests@2.32.3">requests@2.32.3</button>
-        <button type="button" class="quick-pill" data-root="npm:express@4.21.1">express@4.21.1</button>
-      </div>
-
-      <div class="switches-bar">
-        <label class="switch-label" for="missing-switch">
-          <input id="missing-switch" type="checkbox" switch checked>
-          Show Missing-Data Ceiling alongside Optimistic Floor
-        </label>
-
-        <div class="field" style="min-inline-size: min(19rem, 100%);">
-          <label class="field-label" for="dep-search-input">Filter Dependencies</label>
-          <input id="dep-search-input" class="control-input" type="search" placeholder="crate, OSV ID, or help action...">
-        </div>
-      </div>
-
-      <p id="status-live" class="live-note" aria-live="polite"></p>
-    </section>
-
-    <section class="surface-card" aria-labelledby="root-card-heading">
-      <div class="section-head">
-        <h2 id="root-card-heading">2. "What You Inherit" Support Card</h2>
-        <button id="copy-card-btn" type="button" class="btn btn-tint copy-btn-fixed">
-          <svg id="copy-icon" class="btn-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="5" y="5" width="8.5" height="9" rx="1.8"></rect>
-            <path d="M3.5 11H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h6.5A1.5 1.5 0 0 1 11 3v.5"></path>
-          </svg>
-          <svg id="check-icon" class="btn-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-            <path d="M3.2 8.4l3.1 3.1 6.5-6.8"></path>
-          </svg>
-          <span id="copy-label">Copy 1-Min Card</span>
-        </button>
-      </div>
-      <div id="root-stage" class="root-stage">
-        <div id="root-kpis" class="kpi-grid"></div>
-        <div id="root-checks" class="checks-strip" aria-label="Root Scorecard check profile"></div>
-        <div id="root-context"></div>
-        <div id="root-help-area"></div>
       </div>
     </section>
 
-    <section class="surface-card" aria-labelledby="sweep-heading">
-      <div class="section-head">
-        <h2 id="sweep-heading">3. Threshold Sweep: Six Definitions of "Weak" Dependency</h2>
-      </div>
-      <p id="sweep-note" class="live-note" style="margin-block: 0 0.75rem;"></p>
-      <div tabindex="0" role="region" aria-labelledby="sweep-caption" class="table-wrapper">
-        <table>
-          <caption id="sweep-caption">Share of well-scored roots (&gt;= active cutoff) inheriting at least one weak or unverified runtime dependency</caption>
-          <thead>
-            <tr>
-              <th scope="col">Weak Definition</th>
-              <th scope="col">Optimistic Floor</th>
-              <th scope="col">Missing-Data Ceiling</th>
-              <th scope="col">Floor vs. Unverified Gap</th>
-            </tr>
-          </thead>
-          <tbody id="sweep-tbody"></tbody>
-        </table>
+    <!-- SCREEN 2: WORKBENCH (app-frame across 12 columns with real ecosystem icons) -->
+    <section class="section" id="workbench" style="--h: 1" aria-labelledby="wb-h">
+      <div class="wrap">
+        <div class="grid">
+          <h2 id="wb-h" class="span-5">Scorecard workbench for one tree</h2>
+          <p class="t-body span-6 start-7">Select any pinned package, adjust the Scorecard cutoff from 4.0 to 8.0, toggle unverified missing data, and copy the project support card. <a class="link" href="#sweep">Sweep bounds</a></p>
+        </div>
+
+        <div class="ui ui-app wb-app fill" data-visual role="region" aria-label="Interactive root workspace">
+          <div class="wb-pane wb-pane--left">
+            <div class="wb-bar">
+              <div class="wb-bar-title">
+                <b>Controls</b>
+                <span class="eco-badge-strip">
+                  <img class="ic ic-16 ic-ink" src="assets/icons/rust.svg" alt="Rust" width="16" height="16" loading="lazy">
+                  <img class="ic ic-16" src="assets/icons/python.svg" alt="Python" width="16" height="16" loading="lazy">
+                  <img class="ic ic-16" src="assets/icons/npm.svg" alt="npm" width="16" height="16" loading="lazy">
+                </span>
+              </div>
+              <span id="status-live" class="t-label muted" aria-live="polite">Ready</span>
+            </div>
+            <div class="wb-controls">
+              <div class="wb-field">
+                <span class="wb-label" id="eco-lbl">Ecosystem filter</span>
+                <div class="wb-seg" role="tablist" aria-labelledby="eco-lbl" id="eco-seg">
+                  <div class="wb-seg-thumb" aria-hidden="true"></div>
+                  <button type="button" role="tab" class="wb-seg-btn" data-val="ALL" aria-selected="true">All 24</button>
+                  <button type="button" role="tab" class="wb-seg-btn" data-val="CARGO" aria-selected="false">Cargo 8</button>
+                  <button type="button" role="tab" class="wb-seg-btn" data-val="PYPI" aria-selected="false">PyPI 8</button>
+                  <button type="button" role="tab" class="wb-seg-btn" data-val="NPM" aria-selected="false">npm 8</button>
+                </div>
+              </div>
+
+              <div class="wb-field">
+                <label class="wb-label" for="root-select">Project root</label>
+                <select id="root-select" class="wb-select"></select>
+              </div>
+
+              <div class="wb-field">
+                <div class="wb-label-row">
+                  <label class="wb-label" for="cutoff-range">Scorecard cutoff</label>
+                  <span id="cutoff-out" class="wb-readout">5.0</span>
+                </div>
+                <input id="cutoff-range" class="wb-range" type="range" min="4.0" max="8.0" step="0.5" value="5.0">
+                <div class="wb-ticks" aria-label="Preset cutoffs">
+                  <button type="button" class="tick-btn" data-cut="4.0">4.0</button>
+                  <button type="button" class="tick-btn is-active" data-cut="5.0">5.0</button>
+                  <button type="button" class="tick-btn" data-cut="6.0">6.0</button>
+                  <button type="button" class="tick-btn" data-cut="7.0">7.0</button>
+                  <button type="button" class="tick-btn" data-cut="8.0">8.0</button>
+                </div>
+              </div>
+
+              <div class="wb-field">
+                <span class="wb-label" id="depth-lbl">Tree depth</span>
+                <div class="wb-seg" role="tablist" aria-labelledby="depth-lbl" id="depth-seg">
+                  <div class="wb-seg-thumb" aria-hidden="true"></div>
+                  <button type="button" role="tab" class="wb-seg-btn" data-val="ALL" aria-selected="true">Full</button>
+                  <button type="button" role="tab" class="wb-seg-btn" data-val="1" aria-selected="false">Depth 1</button>
+                  <button type="button" role="tab" class="wb-seg-btn" data-val="2" aria-selected="false">Depth 1–2</button>
+                </div>
+              </div>
+
+              <div class="wb-field">
+                <span class="wb-label">Case studies</span>
+                <div class="wb-quick-list" aria-label="Quick case studies">
+                  <button type="button" class="quick-pill" data-root="cargo:humantime@2.1.0">humantime 2.1.0</button>
+                  <button type="button" class="quick-pill" data-root="cargo:tokio@1.41.0">tokio 1.41.0</button>
+                  <button type="button" class="quick-pill" data-root="cargo:axum@0.7.5">axum 0.7.5</button>
+                  <button type="button" class="quick-pill" data-root="pypi:requests@2.32.3">requests 2.32.3</button>
+                  <button type="button" class="quick-pill" data-root="npm:express@4.21.1">express 4.21.1</button>
+                </div>
+              </div>
+
+              <div class="wb-switch-row">
+                <label class="switch-label" for="missing-switch">Include unscored deps in bounds</label>
+                <input id="missing-switch" type="checkbox" switch checked>
+              </div>
+            </div>
+          </div>
+
+          <div class="wb-pane">
+            <div class="wb-bar">
+              <div class="wb-bar-title">
+                <img id="wb-eco-icon" class="ic ic-16 ic-ink" src="assets/icons/rust.svg" alt="" width="16" height="16" loading="lazy">
+                <b>Support card</b>
+                <span id="wb-active-name" class="mono"></span>
+              </div>
+              <button id="copy-card-btn" type="button" class="btn btn--primary">
+                <svg id="copy-icon" class="btn-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="5" width="8.5" height="9" rx="1.8"></rect>
+                  <path d="M3.5 11H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h6.5A1.5 1.5 0 0 1 11 3v.5"></path>
+                </svg>
+                <svg id="check-icon" class="btn-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                  <path d="M3.2 8.4l3.1 3.1 6.5-6.8"></path>
+                </svg>
+                <span id="copy-label">Copy support card</span>
+              </button>
+            </div>
+            <div id="root-stage" class="wb-results">
+              <div id="root-kpis" class="wb-ledger"></div>
+              <div id="root-checks" class="checks-strip" aria-label="Root Scorecard check profile"></div>
+              <div id="root-context"></div>
+              <div id="root-help-area"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="surface-card" aria-labelledby="deps-heading">
-      <div class="section-head">
-        <h2 id="deps-heading">4. Runtime Dependencies &amp; Support Opportunities</h2>
-        <span class="pill pill-info">Click any row to open Inspector Sheet</span>
+    <!-- SCREEN 3: FINDINGS + DEALT MOMENT (counter-rolls on lit sky field) -->
+    <section class="section bg-field" id="findings" style="--h: 1" aria-labelledby="findings-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="findings-h">Lockfile isolation across 50 Cargo crates</h2>
+        </div>
+
+        <dl class="stats" data-moment="counter-rolls">
+          <div><dt class="t-small muted">Pinned project roots across Cargo, PyPI, npm</dt><dd class="t-stat">24</dd></div>
+          <div><dt class="t-small muted">Unique runtime package versions mapped</dt><dd class="t-stat">312</dd></div>
+          <div><dt class="t-small muted">Verified runtime dependency edges</dt><dd class="t-stat">610</dd></div>
+          <div><dt class="t-small muted">Extra dev-leak nodes removed from deps.dev</dt><dd class="t-stat">380</dd></div>
+        </dl>
+
+        <div class="grid eco-cards">
+          <article class="card card--row span-4 m-nolift">
+            <div class="eco-card-head">
+              <span class="ic-tile"><img class="ic ic-24 ic-ink" src="assets/icons/rust.svg" alt="Rust" width="24" height="24" loading="lazy"></span>
+              <h3>Cargo lockfile audit</h3>
+            </div>
+            <p>The deps.dev graph API failed on 24 of 50 crates and leaked dev edges on all 14 ok crates carrying dev sections. Native lockfiles pruned 380 test nodes.</p>
+          </article>
+          <article class="card card--row span-4 m-nolift">
+            <div class="eco-card-head">
+              <span class="ic-tile"><img class="ic ic-24" src="assets/icons/python.svg" alt="Python" width="24" height="24" loading="lazy"></span>
+              <h3>PyPI coverage ceiling</h3>
+            </div>
+            <p>Treating unscored packages as safe drops measured weak dependency rates sharply. Showing unverified packages separately keeps missing coverage visible.</p>
+          </article>
+          <article class="card card--row span-4 m-nolift">
+            <div class="eco-card-head">
+              <span class="ic-tile"><img class="ic ic-24" src="assets/icons/npm.svg" alt="npm" width="24" height="24" loading="lazy"></span>
+              <h3>npm depth separation</h3>
+            </div>
+            <p>Direct dependencies account for a fraction of public advisories and missing Security-Policy or Token-Permissions checks across transitive graphs.</p>
+          </article>
+        </div>
       </div>
-      <div tabindex="0" role="region" aria-labelledby="deps-caption" class="table-wrapper responsive-deps">
-        <table>
-          <caption id="deps-caption">Sorted by public OSV count then Scorecard; dev-only edges excluded, no maintainer handles</caption>
-          <thead>
-            <tr>
-              <th scope="col">Package &amp; Version</th>
-              <th scope="col">Hops</th>
-              <th scope="col">Scorecard</th>
-              <th scope="col">Public OSV IDs</th>
-              <th scope="col">Where Community Can Help</th>
-            </tr>
-          </thead>
-          <tbody id="deps-tbody"></tbody>
-        </table>
+    </section>
+
+    <!-- SCREEN 4: THRESHOLD SWEEP (5+7 split aligned to k=5 split line x=623, ui-panel visual) -->
+    <section class="section" id="sweep" style="--h: 1" aria-labelledby="sweep-h">
+      <div class="wrap">
+        <div class="grid">
+          <div class="span-5 sweep-panel-visual">
+            <h2 id="sweep-h">Threshold sweep across six definitions</h2>
+            <p id="sweep-note" class="t-body"></p>
+            <p class="t-body"><strong>Optimistic floor:</strong> counts only scored dependencies below the active definition and assumes unscored packages pass.</p>
+            <p class="t-body"><strong>Missing-data ceiling:</strong> keeps unscored packages visible so Scorecard coverage gaps stay explicit.</p>
+            <div class="sweep-facts">
+              <div class="sweep-fact-row">
+                <span class="sweep-fact-k">Cargo resolver baseline (M = 50)</span>
+                <p class="t-small">24 of 50 manifests failed deps.dev lookup; 14 of 14 remaining crates leaked dev-only edges until pruned via Cargo.lock.</p>
+              </div>
+              <div class="sweep-fact-row">
+                <span class="sweep-fact-k">Cutoff and scope coupling</span>
+                <p class="t-small">Raising the cutoff or toggling missing-data visibility updates all six rows live using GPU transform bars.</p>
+              </div>
+            </div>
+            <div class="eco-badge-strip" aria-hidden="true">
+              <span class="ic-tile"><img class="ic ic-24 ic-ink" src="assets/icons/rust.svg" alt="" width="24" height="24" loading="lazy"></span>
+              <span class="ic-tile"><img class="ic ic-24" src="assets/icons/python.svg" alt="" width="24" height="24" loading="lazy"></span>
+              <span class="ic-tile"><img class="ic ic-24" src="assets/icons/npm.svg" alt="" width="24" height="24" loading="lazy"></span>
+              <span class="ic-tile"><img class="ic ic-24" src="assets/icons/github-actions.svg" alt="" width="24" height="24" loading="lazy"></span>
+            </div>
+          </div>
+
+          <div class="span-7 start-6 ui ui-panel wb-panel-table" data-visual>
+            <table class="wb-table">
+              <caption id="sweep-caption">Share of roots at or above the active cutoff depending on a weak or unverified package</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Weak definition</th>
+                  <th scope="col">Optimistic floor</th>
+                  <th scope="col">Missing-data ceiling</th>
+                  <th scope="col">Floor vs. ceiling</th>
+                </tr>
+              </thead>
+              <tbody id="sweep-tbody"></tbody>
+            </table>
+            <div class="sweep-legend-bar">
+              <div class="sweep-legend-keys">
+                <span class="sweep-key"><i class="sweep-swatch" aria-hidden="true"></i>Optimistic floor</span>
+                <span class="sweep-key"><i class="sweep-swatch sweep-swatch--ceil" aria-hidden="true"></i>Unscored ceiling gap</span>
+              </div>
+              <span class="t-small">Updates with workbench controls</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: RUNTIME DEPENDENCIES MATRIX (h2 on wrap left x=80, ui-panel visual + action) -->
+    <section class="section bg-halo" id="deps" style="--h: 1" aria-labelledby="deps-h">
+      <div class="wrap">
+        <div class="section-head deps-head-tools">
+          <div>
+            <h2 id="deps-h">Scorecard dependency risk table</h2>
+            <p class="t-body" id="deps-summary-line">Sorted by OSV advisory count then Scorecard. Select any package row to inspect checks.</p>
+          </div>
+          <div class="deps-search-field">
+            <label class="t-small" for="dep-search-input">Filter dependencies</label>
+            <input id="dep-search-input" class="wb-input" type="search" placeholder="Package, OSV ID, or help">
+          </div>
+        </div>
+
+        <div class="ui ui-panel wb-panel-table" data-visual>
+          <table class="wb-table">
+            <caption id="deps-caption">Top prioritized runtime dependencies (dev-only edges excluded from tree)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Package and version</th>
+                <th scope="col">Hops</th>
+                <th scope="col">Scorecard</th>
+                <th scope="col">Public OSV IDs</th>
+                <th scope="col">Support opportunities</th>
+              </tr>
+            </thead>
+            <tbody id="deps-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="deps-foot-bar">
+          <p class="t-small muted" id="deps-count-note"></p>
+          <div class="eco-badge-strip">
+            <span class="ic-tile"><img id="deps-eco-icon" class="ic ic-24 ic-ink" src="assets/icons/rust.svg" alt="" width="24" height="24" loading="lazy"></span>
+            <a class="btn btn--secondary" href="#workbench">Compare trees</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="shell">
-    Offline snapshot generated by <code>make replay</code> from <code>data/dataset.json</code>,
-    <code>data/analysis.json</code>, and <code>data/cargo_audit_summary.json</code>. Upstream receipts:
-    <a href="https://github.com/google/deps.dev/issues/430">google/deps.dev#430</a> ·
-    <a href="https://github.com/ossf/scorecard/pull/5548">ossf/scorecard#5548</a>.
+  <!-- SCREEN 6: DAYLIGHT STATEMENT CLOSING BAND (footer--statement on lit sky slab) -->
+  <footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--word">
+        <div class="section-head--split">
+          <div>
+            <h2 id="close-h">Compare dependency trees offline</h2>
+            <p class="t-lead">Built from pinned lockfiles, Syft SBOM manifests, public OSV advisories, and OpenSSF Scorecard records.</p>
+          </div>
+          <a class="btn btn--primary" href="#workbench">Compare trees<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <p class="close__word" aria-hidden="true">BEAR</p>
+      </div>
+
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-4 stack-4">
+            <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>BEAR</a>
+            <p class="footer__lede">Zero-backend dependency risk workbench.</p>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Workbench</h3>
+            <ul>
+              <li><a href="#workbench">Support cards</a></li>
+              <li><a href="#findings">Audit proof</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Analysis</h3>
+            <ul>
+              <li><a href="#sweep">Threshold sweep</a></li>
+              <li><a href="#deps">Dependencies</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Methodology</h3>
+            <ul>
+              <li><a href="SUMMARY.md">Summary report</a></li>
+              <li><a href="METHOD.md">Audit method</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Receipts</h3>
+            <ul>
+              <li><a href="https://github.com/google/deps.dev/issues/430">deps.dev #430</a></li>
+              <li><a href="https://github.com/ossf/scorecard/pull/5548">Scorecard #5548</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <span>&copy; 2026 Inherited Risk Multi-Ecosystem Pilot</span>
+          <span>Offline replay · Fair Reporting Guidelines</span>
+        </div>
+      </div>
+    </div>
   </footer>
 
-  <!-- Slide-over Dependency Support Inspector Sheet (1:1 swipe-to-dismiss with spring + projection) -->
+  <!-- Slide-over Dependency Inspector Sheet (createSpring 1:1 swipe-to-dismiss) -->
   <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
   <aside id="dep-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-pkg-title" hidden>
     <div class="sheet-grabber" aria-hidden="true"></div>
     <div id="sheet-drag-handle" class="sheet-header">
       <div>
-        <h2 id="sheet-pkg-title" class="sheet-title">Package Details</h2>
+        <h2 id="sheet-pkg-title" class="sheet-title">Package details</h2>
         <p id="sheet-pkg-sub" class="sheet-hint">Drag right or press Esc to close</p>
       </div>
-      <button id="sheet-close-btn" type="button" class="btn">Close</button>
+      <button id="sheet-close-btn" type="button" class="btn btn--secondary">Close panel</button>
     </div>
     <div id="sheet-body" class="sheet-body"></div>
   </aside>
@@ -1445,19 +1834,24 @@ def generate_explorer_html(
       const DATA = JSON.parse(document.getElementById("bear-data").textContent);
 
       const PRACTICE_HELP = {{
-        "Maintained": "Confirm mature/stable status or offer triage help",
-        "Code-Review": "Encourage PR review (when >1 maintainer)",
+        "Maintained": "Confirm mature or stable status",
+        "Code-Review": "Encourage PR review on multi-maintainer repos",
         "Branch-Protection": "Protect default branch from force-push",
-        "Pinned-Dependencies": "SHA-pin GitHub Actions workflows",
-        "SAST": "Add lightweight static check (Clippy/CodeQL/Bandit)",
-        "Fuzzing": "Add fuzz target for parser/network boundary",
-        "Security-Policy": "Add SECURITY.md reporting contact",
-        "Token-Permissions": "Set workflow permissions: contents: read"
+        "Pinned-Dependencies": "Pin GitHub Actions workflow refs",
+        "SAST": "Enable static analysis checks in CI",
+        "Fuzzing": "Add fuzz target for parser boundary",
+        "Security-Policy": "Add SECURITY.md reporting instructions",
+        "Token-Permissions": "Scope workflow permissions to contents read"
       }};
       const CHECK_ORDER = Object.keys(PRACTICE_HELP);
+      const ECO_ICONS = {{
+        CARGO: {{ src: "assets/icons/rust.svg", ink: true }},
+        PYPI: {{ src: "assets/icons/python.svg", ink: false }},
+        NPM: {{ src: "assets/icons/npm.svg", ink: false }},
+      }};
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      // Apple WWDC 2018 Damping-Ratio + Response Spring Solver (interruptible, velocity-preserving)
+      // Critically damped spring solver (interruptible, velocity-preserving)
       function createSpring(initialVal, onFrame) {{
         let x = initialVal;
         let v = 0;
@@ -1514,13 +1908,11 @@ def generate_explorer_html(
         }};
       }}
 
-      // Apple exponential-decay momentum projection (Designing Fluid Interfaces, WWDC 2018)
       function projectMomentum(velocityPxPerSec, decelerationRate) {{
         const d = decelerationRate || 0.998;
         return (velocityPxPerSec / 1000) * d / (1 - d);
       }}
 
-      // Boundary rubber-banding
       function rubberband(overshoot, dim, c) {{
         const k = c || 0.55;
         return (overshoot * dim * k) / (dim + k * Math.abs(overshoot));
@@ -1529,6 +1921,7 @@ def generate_explorer_html(
       let activeEco = "ALL";
       let activeDepth = "ALL";
       let toastTimer = null;
+      let toastHovering = false;
       let lastTriggerEl = null;
 
       const ecoSeg = document.getElementById("eco-seg");
@@ -1539,15 +1932,16 @@ def generate_explorer_html(
       const missingSwitch = document.getElementById("missing-switch");
       const searchInput = document.getElementById("dep-search-input");
       const statusLive = document.getElementById("status-live");
-      const guideBtn = document.getElementById("guide-btn");
-      const guidePopover = document.getElementById("guide-popover");
+      const wbActiveName = document.getElementById("wb-active-name");
+      const wbEcoIcon = document.getElementById("wb-eco-icon");
+      const depsEcoIcon = document.getElementById("deps-eco-icon");
+      const depsCountNote = document.getElementById("deps-count-note");
       const copyBtn = document.getElementById("copy-card-btn");
       const copyIcon = document.getElementById("copy-icon");
       const checkIcon = document.getElementById("check-icon");
       const copyLabel = document.getElementById("copy-label");
       const toastEl = document.getElementById("toast");
       const toastMsg = document.getElementById("toast-msg");
-      let toastHovering = false;
 
       const rootStage = document.getElementById("root-stage");
       const rootKpis = document.getElementById("root-kpis");
@@ -1613,8 +2007,8 @@ def generate_explorer_html(
       }});
 
       function attachSpringSegmentedControl(segEl, onSelect) {{
-        const btns = Array.from(segEl.querySelectorAll(".seg-btn"));
-        const thumb = segEl.querySelector(".seg-thumb");
+        const btns = Array.from(segEl.querySelectorAll(".wb-seg-btn"));
+        const thumb = segEl.querySelector(".wb-seg-thumb");
         const spring = createSpring(0, (tx) => {{
           thumb.style.transform = `translate3d(${{tx.toFixed(2)}}px, 0, 0)`;
         }});
@@ -1623,11 +2017,11 @@ def generate_explorer_html(
           let targetBtn = btns[0];
           btns.forEach((b) => {{
             const on = b.dataset.val === val;
-            b.setAttribute("aria-pressed", on ? "true" : "false");
+            b.setAttribute("aria-selected", on ? "true" : "false");
             if (on) targetBtn = b;
           }});
           const offsetLeft = targetBtn.offsetLeft - 3;
-          thumb.style.inlineSize = `${{targetBtn.offsetWidth}}px`;
+          thumb.style.width = `${{targetBtn.offsetWidth}}px`;
           if (animate) {{
             spring.to(offsetLeft, {{ damping: 1.0, response: 0.28 }});
           }} else {{
@@ -1638,24 +2032,24 @@ def generate_explorer_html(
         function activate(btn, shouldAnimate) {{
           if (!btn) return;
           const val = btn.dataset.val;
-          if (btn.getAttribute("aria-pressed") === "true") return;
+          if (btn.getAttribute("aria-selected") === "true") return;
           layoutThumb(val, shouldAnimate);
           onSelect(val, shouldAnimate);
         }}
 
         segEl.addEventListener("pointerdown", (e) => {{
-          activate(e.target.closest(".seg-btn"), true);
+          activate(e.target.closest(".wb-seg-btn"), true);
         }});
         segEl.addEventListener("keydown", (e) => {{
           if (e.key === "Enter" || e.key === " ") {{
-            const btn = e.target.closest(".seg-btn");
+            const btn = e.target.closest(".wb-seg-btn");
             if (!btn) return;
             e.preventDefault();
             activate(btn, false);
           }}
         }});
         window.addEventListener("resize", () => {{
-          const active = btns.find((b) => b.getAttribute("aria-pressed") === "true") || btns[0];
+          const active = btns.find((b) => b.getAttribute("aria-selected") === "true") || btns[0];
           layoutThumb(active.dataset.val, false);
         }});
 
@@ -1673,7 +2067,7 @@ def generate_explorer_html(
         for (const r of list) {{
           const rnode = DATA.nodes[r.root_purl];
           const sc = rnode && rnode.scorecard_aggregate !== null ? rnode.scorecard_aggregate.toFixed(1) : "n/a";
-          const opt = el("option", null, `${{r.ecosystem}} · ${{r.name}}@${{r.version}} (Scorecard ${{sc}})`);
+          const opt = el("option", null, `${{r.ecosystem}} · ${{r.name}}@${{r.version}} (${{sc}})`);
           opt.value = r.project_id;
           rootSelect.appendChild(opt);
         }}
@@ -1701,6 +2095,13 @@ def generate_explorer_html(
         return root.deps.filter((d) => maxDepth === null || d.depth <= maxDepth);
       }}
 
+      function updateEcoIcon(imgEl, eco) {{
+        if (!imgEl) return;
+        const spec = ECO_ICONS[eco] || ECO_ICONS.CARGO;
+        imgEl.src = spec.src;
+        imgEl.classList.toggle("ic-ink", spec.ink);
+      }}
+
       function renderRootCard() {{
         const root = DATA.roots.find((r) => r.project_id === rootSelect.value) || DATA.roots[0];
         const rnode = DATA.nodes[root.root_purl];
@@ -1708,8 +2109,11 @@ def generate_explorer_html(
         const maxDepth = activeDepth === "ALL" ? null : parseInt(activeDepth, 10);
         const includeCeiling = missingSwitch.checked;
 
+        if (wbActiveName) wbActiveName.textContent = `${{root.name}}@${{root.version}}`;
+        updateEcoIcon(wbEcoIcon, root.ecosystem);
+        updateEcoIcon(depsEcoIcon, root.ecosystem);
+
         const deps = activeDepsForRoot(root, maxDepth);
-        let scoredCnt = 0;
         let lowCnt = 0;
         let unknownCnt = 0;
         let osvCnt = 0;
@@ -1720,7 +2124,6 @@ def generate_explorer_html(
           if (!nd) continue;
           if (nd.osv_vuln_count > 0) osvCnt += 1;
           if (nd.scorecard_status === "scored" && nd.scorecard_aggregate !== null) {{
-            scoredCnt += 1;
             if (nd.scorecard_aggregate < cutoff) lowCnt += 1;
           }} else {{
             unknownCnt += 1;
@@ -1738,26 +2141,21 @@ def generate_explorer_html(
         const rootMeets = rnode.scorecard_aggregate !== null && rnode.scorecard_aggregate >= cutoff;
 
         const lowRange = includeCeiling && unknownCnt > 0
-          ? `${{lowCnt}}–${{lowCnt + unknownCnt}} / ${{deps.length}}`
-          : `${{lowCnt}} / ${{deps.length}}`;
+          ? `${{lowCnt}}–${{lowCnt + unknownCnt}}/${{deps.length}}`
+          : `${{lowCnt}}/${{deps.length}}`;
         const lowSub = includeCeiling
-          ? `Floor ${{lowCnt}} confirmed + ${{unknownCnt}} unscored`
-          : `${{unknownCnt}} unscored treated as safe`;
+          ? `${{lowCnt}} low + ${{unknownCnt}} unscored`
+          : `${{unknownCnt}} unscored treated safe`;
 
-        const cards = [
+        const metrics = [
           ["Root Scorecard", String(rootScVal), rootMeets ? `Meets >= ${{cutoff.toFixed(1)}}` : `Below ${{cutoff.toFixed(1)}}`],
-          ["Runtime Deps Shown", String(deps.length), `Source: ${{root.dep_graph_source}}`],
-          [`Deps < ${{cutoff.toFixed(1)}} / Unscored`, lowRange, lowSub],
-          ["Public OSV Deps", String(osvCnt), "Runtime only (dev excluded)"],
+          ["Runtime deps", String(deps.length), `Source: ${{root.dep_graph_source}}`],
+          [`Deps < ${{cutoff.toFixed(1)}}`, lowRange, lowSub],
+          ["Public OSV deps", String(osvCnt), "Runtime edges only"],
         ];
-        if (root.ecosystem === "CARGO") {{
-          const pkgScore = rnode.checks && "Packaging" in rnode.checks ? rnode.checks["Packaging"] : "n/a";
-          const srScore = rnode.checks && "Signed-Releases" in rnode.checks ? rnode.checks["Signed-Releases"] : "n/a";
-          cards.push(["Cargo -1 Signals", `Pkg ${{pkgScore}} / SR ${{srScore}}`, "-1 means inconclusive"]);
-        }}
 
-        for (const [lbl, val, sub] of cards) {{
-          const box = el("div", "kpi");
+        for (const [lbl, val, sub] of metrics) {{
+          const box = el("div", "wb-metric");
           box.appendChild(el("div", "kpi-label", lbl));
           box.appendChild(el("div", "kpi-val", val));
           box.appendChild(el("div", "kpi-sub", sub));
@@ -1778,19 +2176,22 @@ def generate_explorer_html(
 
         clearNode(rootContext);
         if (root.ecosystem === "CARGO") {{
+          const pkgScore = rnode.checks && "Packaging" in rnode.checks ? rnode.checks["Packaging"] : "n/a";
+          const srScore = rnode.checks && "Signed-Releases" in rnode.checks ? rnode.checks["Signed-Releases"] : "n/a";
           const box = el("div", "cargo-callout");
           if (root.cargo_delta) {{
             const cd = root.cargo_delta;
             box.textContent =
-              `deps.dev vs. runtime lockfile audit: deps.dev returns ${{cd.depsdev_dep_count}} deps ` +
-              `(${{cd.depsdev_osv_affected_packages}} OSV-affected packages / ${{cd.depsdev_osv_dedup_advisories}} advisories ` +
-              `and ${{cd.depsdev_low5_scored_obs[0]}} deps < 5.0), vs. ${{cd.runtime_dep_count}} runtime deps ` +
-              `and ${{cd.runtime_osv_affected_packages}} OSV-affected packages in cargo metadata (google/deps.dev#430).`;
+              `Cargo signal (Pkg ${{pkgScore}} / SR ${{srScore}}): deps.dev returned ${{cd.depsdev_dep_count}} deps ` +
+              `(${{cd.depsdev_osv_affected_packages}} OSV packages, ${{cd.depsdev_low5_scored_obs[0]}} < 5.0), ` +
+              `versus ${{cd.runtime_dep_count}} runtime deps in Cargo metadata (google/deps.dev#430).`;
           }} else if (root.depsdev_graph_status !== "ok") {{
             box.textContent =
-              `deps.dev returned "${{root.depsdev_graph_status}}" (0 nodes). ` +
-              `Recovered ${{deps.length}} runtime deps via Cargo.lock + cargo metadata (Syft components: ${{root.syft_component_count}}).` +
-              (root.name === "axum" ? " Also affected by Scorecard Packaging = -1 on release-plz (fix PR: ossf/scorecard#5548)." : "");
+              `Cargo signal (Pkg ${{pkgScore}} / SR ${{srScore}}): deps.dev returned "${{root.depsdev_graph_status}}". ` +
+              `Recovered ${{deps.length}} runtime deps from Cargo.lock and metadata (Syft components: ${{root.syft_component_count}}).` +
+              (root.name === "axum" ? " Upstream release-plz detection PR: ossf/scorecard#5548." : "");
+          }} else {{
+            box.textContent = `Cargo signals: Packaging ${{pkgScore}}, Signed-Releases ${{srScore}} (-1 indicates inconclusive automation check).`;
           }}
           if (box.textContent) rootContext.appendChild(box);
         }}
@@ -1800,10 +2201,10 @@ def generate_explorer_html(
           .sort((a, b) => b[1] - a[1])
           .slice(0, 4);
         if (topPractices.length > 0) {{
-          rootHelpArea.appendChild(el("p", "live-note", "Top community support opportunities across runtime dependencies:"));
+          rootHelpArea.appendChild(el("p", "t-small muted", "Frequent dependency checks scoring under 5:"));
           const strip = el("div", "help-strip");
           for (const [chk, cnt] of topPractices) {{
-            strip.appendChild(el("span", "pill pill-info", `${{chk}} (${{cnt}}) · ${{PRACTICE_HELP[chk]}}`));
+            strip.appendChild(el("span", "data-pill pill-info", `${{chk}} (${{cnt}})`));
           }}
           rootHelpArea.appendChild(strip);
         }}
@@ -1854,7 +2255,7 @@ def generate_explorer_html(
 
         sweepNote.textContent =
           `Active cohort: ${{activeEco}} — ${{qualified.length}} of ${{pool.length}} roots meet Scorecard >= ${{cutoff.toFixed(1)}}` +
-          (qualified.length === 0 ? " (lower cutoff below 6.8 or choose All to include Cargo roots)." : ".");
+          (qualified.length === 0 ? " (lower cutoff below 6.8 or select All to include Cargo roots)." : ".");
 
         if (!sweepTbody._rows) {{
           clearNode(sweepTbody);
@@ -1864,18 +2265,21 @@ def generate_explorer_html(
             th.setAttribute("scope", "row");
             tr.appendChild(th);
             const floorTd = el("td", "mono");
+            floorTd.setAttribute("data-label", "Optimistic floor");
             const ceilTd = el("td", "mono");
+            ceilTd.setAttribute("data-label", "Missing-data ceiling");
             tr.appendChild(floorTd);
             tr.appendChild(ceilTd);
 
             const vizTd = el("td");
+            vizTd.setAttribute("data-label", "Gap");
             const track = el("div", "sweep-bar-track");
             const rail = el("div", "sweep-rail");
             const ceilBar = el("div", "sweep-bar sweep-bar-ceil");
             const floorBar = el("div", "sweep-bar");
             rail.appendChild(ceilBar);
             rail.appendChild(floorBar);
-            const gapPill = el("span", "pill pill-warn");
+            const gapPill = el("span", "data-pill pill-warn");
             gapPill.hidden = true;
             track.appendChild(rail);
             track.appendChild(gapPill);
@@ -1886,7 +2290,7 @@ def generate_explorer_html(
           }});
         }}
 
-        defs.forEach(([label, isWeak, isUnk], idx) => {{
+        defs.forEach(([_label, isWeak, isUnk], idx) => {{
           let floorHits = 0;
           let ceilHits = 0;
           for (const r of qualified) {{
@@ -1920,8 +2324,7 @@ def generate_explorer_html(
         }});
       }}
 
-      // Slide-over Inspector Sheet with Apple 1:1 Pointer Drag + Momentum Projection
-      const sheetWidth = () => Math.max(320, sheetEl.getBoundingClientRect().width || 440);
+      const sheetWidth = () => Math.max(320, sheetEl.getBoundingClientRect().width || 460);
       const sheetSpring = createSpring(600, (tx) => {{
         sheetEl.style.transform = `translate3d(${{tx.toFixed(2)}}px, 0, 0)`;
       }});
@@ -1934,14 +2337,14 @@ def generate_explorer_html(
 
         clearNode(sheetBody);
 
-        const summaryRow = el("div", "kpi-grid");
-        const k1 = el("div", "kpi");
+        const summaryRow = el("div", "wb-ledger");
+        const k1 = el("div", "wb-metric");
         k1.appendChild(el("div", "kpi-label", "Scorecard"));
         k1.appendChild(el("div", "kpi-val", node.scorecard_aggregate !== null ? node.scorecard_aggregate.toFixed(1) : node.scorecard_status));
         k1.appendChild(el("div", "kpi-sub", node.scorecard_status === "scored" ? "Weekly GitHub scan" : "Treat as unverified"));
         summaryRow.appendChild(k1);
 
-        const k2 = el("div", "kpi");
+        const k2 = el("div", "wb-metric");
         k2.appendChild(el("div", "kpi-label", "Public OSV IDs"));
         k2.appendChild(el("div", "kpi-val", String(node.osv_vuln_count)));
         k2.appendChild(el("div", "kpi-sub", node.osv_primary_ids.length ? node.osv_primary_ids.join(", ") : "None in osv.dev"));
@@ -1949,9 +2352,9 @@ def generate_explorer_html(
         sheetBody.appendChild(summaryRow);
 
         const checksWrap = el("div");
-        checksWrap.appendChild(el("h3", null, "Per-Check Scores (-1 = Inconclusive)"));
-        checksWrap.lastChild.style.margin = "0 0 0.5rem";
-        checksWrap.lastChild.style.fontSize = "0.9rem";
+        const chTitle = el("h3", "t-card", "Per-check scores (-1 is inconclusive)");
+        chTitle.style.marginBottom = "8px";
+        checksWrap.appendChild(chTitle);
         const grid = el("div", "checks-strip");
         for (const [k, v] of Object.entries(node.checks || {{}})) {{
           const cell = el("div", "chk-cell");
@@ -1961,27 +2364,26 @@ def generate_explorer_html(
           grid.appendChild(cell);
         }}
         if (grid.childElementCount === 0) {{
-          checksWrap.appendChild(el("p", "live-note", "No per-check scores recorded in snapshot."));
+          checksWrap.appendChild(el("p", "t-small muted", "No per-check scores recorded in snapshot."));
         }} else {{
           checksWrap.appendChild(grid);
         }}
         sheetBody.appendChild(checksWrap);
 
         const helpBox = el("div");
-        const hTitle = el("h3", null, "Non-Shaming Help Opportunities");
-        hTitle.style.margin = "0 0 0.45rem";
-        hTitle.style.fontSize = "0.9rem";
+        const hTitle = el("h3", "t-card", "Support opportunities");
+        hTitle.style.marginBottom = "6px";
         helpBox.appendChild(hTitle);
         const lowChks = CHECK_ORDER.filter((c) => node.checks && c in node.checks && node.checks[c] >= 0 && node.checks[c] < 5);
         if (lowChks.length === 0) {{
-          helpBox.appendChild(el("p", "live-note", node.scorecard_status === "scored" ? "All tracked CI/policy checks scored >= 5." : "Package needs initial Scorecard scan or repo mapping before attributing gaps."));
+          helpBox.appendChild(el("p", "t-small muted", node.scorecard_status === "scored" ? "All tracked CI and policy checks scored 5 or higher." : "Package needs Scorecard scan or repo mapping before attributing gaps."));
         }} else {{
           const list = el("ul");
-          list.style.margin = "0";
-          list.style.paddingInlineStart = "1.1rem";
+          list.style.paddingLeft = "18px";
+          list.style.listStyle = "disc";
           list.style.display = "grid";
-          list.style.gap = "0.35rem";
-          list.style.fontSize = "0.86rem";
+          list.style.gap = "6px";
+          list.style.fontSize = "14px";
           for (const c of lowChks) {{
             list.appendChild(el("li", null, `${{c}} (${{node.checks[c]}}/10): ${{PRACTICE_HELP[c]}}`));
           }}
@@ -1990,7 +2392,7 @@ def generate_explorer_html(
         sheetBody.appendChild(helpBox);
 
         if (node.repo_url) {{
-          const link = el("a", "btn btn-tint", `Open https://${{node.repo_url}}`);
+          const link = el("a", "btn btn--primary", `Open https://${{node.repo_url}}`);
           link.href = `https://${{node.repo_url}}`;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
@@ -2031,7 +2433,6 @@ def generate_explorer_html(
         }}, reducedMotion.matches ? 20 : 320);
       }}
 
-      // Pointer Capture + Hysteresis + Boundary Rubber-Banding + Momentum Projection on Sheet
       let dragPointerId = null;
       let dragStartX = 0;
       let dragStartOffset = 0;
@@ -2102,20 +2503,25 @@ def generate_explorer_html(
           return a.dep.depth - b.dep.depth || a.node.package.localeCompare(b.node.package);
         }});
 
-        clearNode(depsTbody);
-        let shown = 0;
+        const matched = [];
         for (const {{ dep, node }} of rows) {{
           const missingChecks = CHECK_ORDER.filter(
             (c) => node.checks && c in node.checks && node.checks[c] >= 0 && node.checks[c] < 5
           );
           const helpText = missingChecks.length > 0
-            ? missingChecks.slice(0, 3).map((c) => `${{c}}: ${{PRACTICE_HELP[c]}}`).join(" · ")
-            : (node.scorecard_status === "scored" ? "No CI/policy gap (<5) flagged" : "Needs Scorecard scan (unverified, not unsafe)");
+            ? missingChecks.slice(0, 2).map((c) => `${{c}}: ${{PRACTICE_HELP[c]}}`).join(" · ")
+            : (node.scorecard_status === "scored" ? "No CI or policy gap (<5) flagged" : "Needs Scorecard scan");
 
           const haystack = `${{node.package}} ${{node.version}} ${{node.scorecard_status}} ${{node.osv_primary_ids.join(" ")}} ${{helpText}}`.toLowerCase();
           if (q && !haystack.includes(q)) continue;
-          shown += 1;
+          matched.push({{ dep, node, helpText }});
+        }}
 
+        const DISPLAY_CAP = 5;
+        const visible = matched.slice(0, DISPLAY_CAP);
+        clearNode(depsTbody);
+
+        for (const {{ dep, node, helpText }} of visible) {{
           const tr = el("tr", "dep-row");
           const pkgTh = el("th");
           pkgTh.setAttribute("scope", "row");
@@ -2131,24 +2537,24 @@ def generate_explorer_html(
           const scTd = el("td");
           scTd.setAttribute("data-label", "Scorecard");
           if (node.scorecard_status === "scored" && node.scorecard_aggregate !== null) {{
-            const cls = node.scorecard_aggregate < cutoff ? "pill pill-alert" : "pill pill-ok";
+            const cls = node.scorecard_aggregate < cutoff ? "data-pill pill-alert" : "data-pill pill-ok";
             scTd.appendChild(el("span", cls, node.scorecard_aggregate.toFixed(1)));
           }} else {{
-            scTd.appendChild(el("span", "pill pill-muted", `Unknown (${{node.scorecard_status}})`));
+            scTd.appendChild(el("span", "data-pill pill-muted", `Unknown (${{node.scorecard_status}})`));
           }}
           tr.appendChild(scTd);
 
           const osvTd = el("td");
           osvTd.setAttribute("data-label", "Public OSV IDs");
           if (node.osv_vuln_count > 0) {{
-            osvTd.appendChild(el("span", "pill pill-warn", node.osv_primary_ids.join(", ")));
+            osvTd.appendChild(el("span", "data-pill pill-warn", node.osv_primary_ids.join(", ")));
           }} else {{
             osvTd.textContent = "None";
           }}
           tr.appendChild(osvTd);
 
           const helpTd = el("td", null, helpText);
-          helpTd.setAttribute("data-label", "Where Community Can Help");
+          helpTd.setAttribute("data-label", "Support opportunities");
           tr.appendChild(helpTd);
 
           tr.addEventListener("click", (e) => {{
@@ -2158,12 +2564,18 @@ def generate_explorer_html(
           depsTbody.appendChild(tr);
         }}
 
-        if (shown === 0) {{
+        if (visible.length === 0) {{
           const tr = el("tr");
-          const td = el("td", null, "No runtime dependencies match the active filter for this root (humantime@2.1.0 and dotenvy@0.15.7 have 0 runtime dependencies once dev edges are excluded).");
+          const td = el("td", null, "No runtime dependencies match this filter (humantime and dotenvy carry zero runtime edges).");
           td.colSpan = 5;
           tr.appendChild(td);
           depsTbody.appendChild(tr);
+        }}
+
+        if (depsCountNote) {{
+          depsCountNote.textContent = matched.length > DISPLAY_CAP
+            ? `Showing top ${{visible.length}} of ${{matched.length}} runtime packages by OSV advisory and lowest Scorecard.`
+            : `Showing ${{visible.length}} of ${{rows.length}} runtime packages for ${{root.name}}@${{root.version}}.`;
         }}
       }}
 
@@ -2176,9 +2588,7 @@ def generate_explorer_html(
         renderSweepTable();
         renderDepsTable();
         const root = DATA.roots.find((r) => r.project_id === rootSelect.value);
-        statusLive.textContent = root
-          ? `Showing ${{root.name}}@${{root.version}} (${{root.ecosystem}}) at cutoff ${{cutoff.toFixed(1)}}.`
-          : "";
+        statusLive.textContent = root ? `${{root.ecosystem}} · ${{cutoff.toFixed(1)}}` : "";
       }}
 
       const syncEcoThumb = attachSpringSegmentedControl(ecoSeg, (val, shouldAnimate) => {{
@@ -2255,31 +2665,9 @@ def generate_explorer_html(
         }});
       }});
 
-      guideBtn.addEventListener("click", () => {{
-        const open = guidePopover.hasAttribute("hidden");
-        if (open) {{
-          guidePopover.removeAttribute("hidden");
-          guideBtn.setAttribute("aria-expanded", "true");
-        }} else {{
-          guidePopover.setAttribute("hidden", "");
-          guideBtn.setAttribute("aria-expanded", "false");
-        }}
-      }});
-      document.addEventListener("click", (e) => {{
-        if (!guidePopover.hasAttribute("hidden") && !e.target.closest(".popover-anchor")) {{
-          guidePopover.setAttribute("hidden", "");
-          guideBtn.setAttribute("aria-expanded", "false");
-        }}
-      }});
       document.addEventListener("keydown", (e) => {{
-        if (e.key === "Escape") {{
-          if (isSheetOpen) {{
-            closeInspector(0);
-          }} else if (!guidePopover.hasAttribute("hidden")) {{
-            guidePopover.setAttribute("hidden", "");
-            guideBtn.setAttribute("aria-expanded", "false");
-            guideBtn.focus();
-          }}
+        if (e.key === "Escape" && isSheetOpen) {{
+          closeInspector(0);
         }}
       }});
 
@@ -2303,17 +2691,17 @@ def generate_explorer_html(
           copyBtn.classList.add("btn-confirm");
           if (copyIcon) copyIcon.setAttribute("hidden", "");
           if (checkIcon) checkIcon.removeAttribute("hidden");
-          if (copyLabel) copyLabel.textContent = "Copied Card";
+          if (copyLabel) copyLabel.textContent = "Copied card";
           clearTimeout(copyResetTimer);
           copyResetTimer = setTimeout(() => {{
             copyBtn.classList.remove("btn-confirm");
             if (checkIcon) checkIcon.setAttribute("hidden", "");
             if (copyIcon) copyIcon.removeAttribute("hidden");
-            if (copyLabel) copyLabel.textContent = "Copy 1-Min Card";
+            if (copyLabel) copyLabel.textContent = "Copy support card";
           }}, 1800);
-          showToast(`Copied 1-min card for ${{root.name}}@${{root.version}}`);
+          showToast(`Copied support card for ${{root.name}}@${{root.version}}`);
         }} catch (_err) {{
-          showToast("Clipboard unavailable — view cards in docs/sample_cards/");
+          showToast("Clipboard unavailable — inspect sample cards in docs/sample_cards/");
         }}
       }});
 
@@ -2329,7 +2717,7 @@ def generate_explorer_html(
       cutoffRange.addEventListener("blur", () => document.body.classList.remove("is-scrubbing"));
 
       rootSelect.addEventListener("change", () => {{
-        pulseRootStage();
+        pulseRootStage(true);
         refreshAll();
       }});
       cutoffRange.addEventListener("input", refreshAll);
@@ -2342,6 +2730,9 @@ def generate_explorer_html(
       refreshAll();
     }})();
   </script>
+  <script type="module" src="assets/system.js"></script>
+  <script type="module" src="assets/motion/motion.js"></script>
+  <script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
 """
