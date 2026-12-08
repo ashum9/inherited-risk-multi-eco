@@ -1,8 +1,11 @@
 """Generate the zero-backend, offline-ready Fair Support Card & Threshold Explorer (HTML).
 
-Reads the pinned snapshot (dataset.json, analysis.json, cargo_audit_summary.json) and writes a
-self-contained interactive HTML page using semantic landmarks, safe DOM textContent rendering,
-responsive @container tables, and progressive-enhancement <input type="checkbox" switch> controls.
+Design-engineered with:
+- Emil Kowalski interaction craft: clip-path segmented controls, custom ease-out curves
+  (cubic-bezier(0.23, 1, 0.32, 1)), scale(0.97) press feedback, origin-aware info popover,
+  tabular numerals, Sonner-inspired confirmation toast, and reduced-motion/hover media guards.
+- Modern Web Guidance accessibility: semantic landmarks, skip link, explicit labels,
+  <input type="checkbox" switch>, @container responsive tables, and safe textContent DOM writes.
 """
 
 from __future__ import annotations
@@ -117,7 +120,6 @@ def generate_explorer_html(
 ) -> list[Path]:
     """Write a zero-backend interactive HTML explorer to one or more output paths."""
     payload = _build_explorer_payload(dataset, analysis, cargo_audit)
-    # Escape '<' inside embedded JSON so </script> can never break HTML parsing
     embedded_json = json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
 
     page_title = "BEAR Inherited Risk — Fair Support Card & Threshold Explorer"
@@ -129,27 +131,36 @@ def generate_explorer_html(
   <title>{html.escape(page_title)}</title>
   <style>
     :root {{
-      --bg: #f8fafc;
+      --bg: #fafafa;
       --surface: #ffffff;
-      --surface-muted: #f1f5f9;
-      --border: #cbd5e1;
-      --border-soft: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #475569;
+      --surface-subtle: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
       --accent: #0f766e;
-      --accent-soft: #ccfbf1;
       --accent-ink: #115e59;
-      --warn-bg: #fef3c7;
+      --accent-soft: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
       --warn-ink: #92400e;
-      --alert-bg: #fee2e2;
+      --alert-bg: #fef2f2;
+      --alert-border: #fecaca;
       --alert-ink: #991b1b;
-      --ok-bg: #dcfce7;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
       --ok-ink: #166534;
-      --info-bg: #e0f2fe;
+      --info-bg: #f0f9ff;
+      --info-border: #bae6fd;
       --info-ink: #075985;
       --focus: #c2410c;
-      --radius: 10px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --shadow-card: 0 1px 2px rgb(9 9 11 / 0.04), 0 8px 24px -16px rgb(9 9 11 / 0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }}
 
@@ -159,8 +170,12 @@ def generate_explorer_html(
       margin: 0;
       font-family: var(--sans);
       color: var(--text);
-      background: var(--bg);
+      background:
+        radial-gradient(1200px 420px at 50% -120px, rgb(15 118 110 / 0.06), transparent 70%),
+        var(--bg);
       line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }}
 
     .skip-link {{
@@ -170,8 +185,8 @@ def generate_explorer_html(
       background: var(--text);
       color: #fff;
       padding: 10px 14px;
-      border-radius: 6px;
-      z-index: 100;
+      border-radius: var(--radius-sm);
+      z-index: 200;
       text-decoration: none;
       font-weight: 600;
     }}
@@ -182,20 +197,22 @@ def generate_explorer_html(
     }}
 
     :where(a, button, select, input):focus-visible {{
-      outline: 3px solid var(--focus);
+      outline: 2.5px solid var(--focus);
       outline-offset: 2px;
     }}
 
     .container {{
-      max-inline-size: 1180px;
+      max-inline-size: 1160px;
       margin-inline: auto;
       padding-inline: 20px;
     }}
 
+    /* Header */
     header.site-header {{
-      background: var(--surface);
-      border-block-end: 1px solid var(--border-soft);
-      padding-block: 20px;
+      background: rgb(255 255 255 / 0.85);
+      backdrop-filter: blur(10px);
+      border-block-end: 1px solid var(--border);
+      padding-block: 18px;
     }}
 
     .header-top {{
@@ -206,128 +223,373 @@ def generate_explorer_html(
       gap: 16px;
     }}
 
+    .eyebrow-row {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-block-end: 8px;
+    }}
+
+    .status-chip {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      color: var(--accent-ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }}
+
+    .status-dot {{
+      inline-size: 7px;
+      block-size: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }}
+
     h1 {{
       margin: 0 0 6px;
-      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-      line-height: 1.2;
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }}
 
     .subtitle {{
       margin: 0;
-      color: var(--text-muted);
-      max-inline-size: 72ch;
-      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-inline-size: 68ch;
+      font-size: 0.95rem;
     }}
 
     nav.header-links {{
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }}
 
-    nav.header-links a {{
+    .btn {{
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 6px;
       min-block-size: 36px;
       padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
-      text-decoration: none;
-      font-size: 0.9rem;
+      font: inherit;
+      font-size: 0.86rem;
       font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
     }}
-    nav.header-links a:hover {{
-      background: var(--surface-muted);
+    .btn:active {{
+      transform: scale(0.97);
+    }}
+    .btn-primary {{
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }}
+    @media (hover: hover) and (pointer: fine) {{
+      .btn:hover {{
+        background: var(--surface-subtle);
+        border-color: #a1a1aa;
+      }}
+      .btn-primary:hover {{
+        background: #27272a;
+        border-color: #27272a;
+      }}
     }}
 
-    .fair-banner {{
-      margin-block: 18px 0;
-      padding: 12px 16px;
+    .fair-strip {{
+      margin-block-start: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }}
+
+    /* Origin-aware Info Popover */
+    .popover-wrap {{
+      position: relative;
+      display: inline-block;
+    }}
+
+    .info-popover {{
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-start: calc(100% + 8px);
+      inline-size: min(360px, 86vw);
+      padding: 14px 16px;
       border-radius: var(--radius);
-      background: var(--info-bg);
-      border: 1px solid #bae6fd;
-      color: var(--info-ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 32px -8px rgb(9 9 11 / 0.18);
+      color: var(--text);
+      font-size: 0.85rem;
+      z-index: 80;
+      transform-origin: top right;
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      transition: transform 160ms var(--ease-out), opacity 140ms var(--ease-out);
+    }}
+
+    .info-popover[hidden] {{
+      display: block;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+    }}
+
+    .info-popover h3 {{
+      margin: 0 0 6px;
       font-size: 0.92rem;
     }}
-
-    main {{
-      padding-block: 22px 48px;
+    .info-popover ul {{
+      margin: 0;
+      padding-inline-start: 18px;
       display: grid;
-      gap: 22px;
+      gap: 4px;
+      color: var(--text-secondary);
+    }}
+
+    /* Layout & Cards */
+    main {{
+      padding-block: 22px 56px;
+      display: grid;
+      gap: 20px;
     }}
 
     .card {{
       background: var(--surface);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
     }}
 
-    .card h2 {{
-      margin: 0 0 12px;
-      font-size: 1.18rem;
+    .section-head {{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-block-end: 16px;
     }}
 
-    .controls-grid {{
+    .section-head h2 {{
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }}
+
+    /* Emil's clip-path segmented tabs */
+    .seg-shell {{
+      position: relative;
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      max-inline-size: 100%;
+    }}
+
+    .seg-layer {{
+      display: contents;
+    }}
+
+    .seg-overlay {{
+      position: absolute;
+      inset: 3px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      align-items: end;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      border-radius: 7px;
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgb(9 9 11 / 0.1);
+      pointer-events: none;
+      clip-path: inset(0 75% 0 0 round 7px);
+      transition: clip-path 200ms var(--ease-out);
+      z-index: 2;
     }}
 
-    .field {{
+    .seg-btn {{
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      min-block-size: 32px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 140ms var(--ease-out), color 140ms ease;
+    }}
+    .seg-btn:active {{
+      transform: scale(0.97);
+    }}
+
+    .seg-overlay-label {{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 6px 12px;
+      white-space: nowrap;
+    }}
+
+    .controls-row {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }}
+
+    .control-block {{
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }}
 
-    .field label {{
-      font-size: 0.88rem;
+    .control-label {{
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text);
     }}
 
-    .field select,
-    .field input[type="search"] {{
-      min-block-size: 40px;
+    .control-select,
+    .control-input {{
+      min-block-size: 38px;
       padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
       font: inherit;
+      font-size: 0.9rem;
       background: var(--surface);
       color: var(--text);
     }}
 
-    .range-row {{
+    /* Featured quick-pick root pills */
+    .quick-roots {{
+      margin-block-start: 14px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      min-block-size: 40px;
+      gap: 6px;
     }}
 
-    .range-row input[type="range"] {{
-      flex: 1;
+    .quick-label {{
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-inline-end: 4px;
+    }}
+
+    .quick-pill {{
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-block-size: 28px;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }}
+    .quick-pill:active {{
+      transform: scale(0.97);
+    }}
+    .quick-pill[aria-pressed="true"] {{
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }}
+    @media (hover: hover) and (pointer: fine) {{
+      .quick-pill:not([aria-pressed="true"]):hover {{
+        background: var(--surface-subtle);
+        border-color: var(--border-strong);
+        color: var(--text);
+      }}
+    }}
+
+    /* Range slider + clickable stops */
+    .range-header {{
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }}
+    .cutoff-badge {{
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-ink);
+    }}
+    .slider-el {{
+      inline-size: 100%;
       accent-color: var(--accent);
       cursor: pointer;
+      margin: 4px 0 2px;
     }}
-
-    .range-val {{
+    .tick-row {{
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }}
+    .tick-btn {{
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
       font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 130ms var(--ease-out), background-color 130ms ease, color 130ms ease;
+    }}
+    .tick-btn:active {{
+      transform: scale(0.96);
+    }}
+    .tick-btn.active-tick {{
+      background: var(--accent-soft);
+      color: var(--accent-ink);
       font-weight: 700;
-      min-inline-size: 46px;
-      text-align: end;
     }}
 
     .switches-bar {{
       margin-block-start: 16px;
       padding-block-start: 14px;
-      border-block-start: 1px solid var(--border-soft);
+      border-block-start: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      justify-content: space-between;
+      gap: 14px;
       align-items: center;
     }}
 
@@ -335,138 +597,183 @@ def generate_explorer_html(
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      min-block-size: 32px;
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
     }}
 
     input[type="checkbox"][switch] {{
       accent-color: var(--accent);
-      inline-size: 2.2rem;
+      inline-size: 2.15rem;
       block-size: 1.25rem;
       margin: 0;
       cursor: pointer;
     }}
 
-    .live-note {{
-      margin-block-start: 10px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+    /* Root Support Card */
+    .root-card-body {{
+      transition: opacity 160ms var(--ease-out), filter 160ms var(--ease-out);
+    }}
+    .root-card-body.swapping {{
+      opacity: 0.72;
+      filter: blur(1.5px);
     }}
 
     .kpi-grid {{
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
-      margin-block-end: 16px;
+      margin-block-end: 14px;
     }}
 
     .kpi {{
-      background: var(--surface-muted);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       padding: 12px 14px;
     }}
 
     .kpi-label {{
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
     }}
 
     .kpi-val {{
       margin-block-start: 4px;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
+      letter-spacing: -0.02em;
       font-family: var(--mono);
     }}
 
     .kpi-sub {{
       margin-block-start: 2px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }}
+
+    /* Root Check Fingerprint Grid */
+    .checks-strip {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-block: 12px 14px;
+    }}
+
+    .chk-cell {{
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+    }}
+    .chk-name {{
+      color: var(--text-secondary);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }}
+    .chk-score {{
+      font-family: var(--mono);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.76rem;
+      flex-shrink: 0;
+    }}
+    .chk-ok {{ background: var(--ok-bg); color: var(--ok-ink); }}
+    .chk-low {{ background: var(--warn-bg); color: var(--warn-ink); }}
+    .chk-inc {{ background: var(--surface-subtle); color: var(--text-muted); }}
+
+    .cargo-callout {{
+      margin-block: 10px 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      font-size: 0.89rem;
     }}
 
     .pill {{
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 600;
       line-height: 1.5;
       white-space: nowrap;
+      border: 1px solid transparent;
     }}
-    .pill-ok {{ background: var(--ok-bg); color: var(--ok-ink); }}
-    .pill-warn {{ background: var(--warn-bg); color: var(--warn-ink); }}
-    .pill-alert {{ background: var(--alert-bg); color: var(--alert-ink); }}
-    .pill-info {{ background: var(--info-bg); color: var(--info-ink); }}
-    .pill-muted {{ background: var(--surface-muted); color: var(--text-muted); }}
+    .pill-ok {{ background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }}
+    .pill-warn {{ background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }}
+    .pill-alert {{ background: var(--alert-bg); border-color: var(--alert-border); color: var(--alert-ink); }}
+    .pill-info {{ background: var(--info-bg); border-color: var(--info-border); color: var(--info-ink); }}
+    .pill-muted {{ background: var(--surface-subtle); border-color: var(--border); color: var(--text-secondary); }}
 
     .help-strip {{
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-block: 10px 4px;
+      gap: 7px;
+      margin-block-start: 6px;
     }}
 
-    .cargo-callout {{
-      margin-block-start: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #78350f;
-      font-size: 0.92rem;
-    }}
-
-    /* Responsive Accessible Table (@container query pattern) */
+    /* Tables (@container responsive + sticky headers) */
     .table-wrapper {{
       overflow: auto;
       max-inline-size: 100%;
-      max-block-size: min(520px, 72vh);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
+      max-block-size: min(500px, 70vh);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       container-type: inline-size;
     }}
 
     table {{
-      width: 100%;
+      inline-size: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }}
 
     caption {{
       text-align: start;
-      padding: 10px 12px;
+      padding: 10px 14px;
       font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      background: var(--surface-muted);
-      border-block-end: 1px solid var(--border-soft);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border-block-end: 1px solid var(--border);
     }}
 
     thead {{
       position: sticky;
       inset-block-start: 0;
       z-index: 2;
-      background: var(--surface-muted);
+      background: var(--surface-subtle);
     }}
 
     th, td {{
-      padding: 9px 12px;
+      padding: 10px 14px;
       text-align: start;
-      border-block-end: 1px solid var(--border-soft);
-      vertical-align: top;
+      border-block-end: 1px solid var(--border);
+      vertical-align: middle;
     }}
 
     th {{
       font-weight: 700;
-      font-size: 0.84rem;
-      color: var(--text);
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }}
 
     tbody th {{
@@ -474,8 +781,18 @@ def generate_explorer_html(
       inset-inline-start: 0;
       background: var(--surface);
       font-family: var(--mono);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
       z-index: 1;
+    }}
+
+    @media (hover: hover) and (pointer: fine) {{
+      tbody tr:hover td,
+      tbody tr:hover th {{
+        background: #fafafa;
+      }}
     }}
 
     .sweep-bar-track {{
@@ -484,10 +801,11 @@ def generate_explorer_html(
       gap: 8px;
     }}
     .sweep-bar {{
-      block-size: 10px;
+      block-size: 9px;
       border-radius: 999px;
       background: var(--accent);
       min-inline-size: 4px;
+      transition: inline-size 180ms var(--ease-out);
     }}
     .sweep-bar-ceil {{
       background: #d97706;
@@ -506,133 +824,230 @@ def generate_explorer_html(
         display: none;
       }}
       .responsive-deps tr {{
-        margin-block-end: 12px;
-        border: 1px solid var(--border-soft);
-        border-radius: 8px;
+        margin-block-end: 10px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
         overflow: hidden;
       }}
       .responsive-deps tbody th {{
         position: static;
-        background: var(--surface-muted);
+        background: var(--surface-subtle);
       }}
       .responsive-deps td::before {{
         content: attr(data-label) ": ";
         font-weight: 700;
-        color: var(--text-muted);
+        color: var(--text-secondary);
       }}
+    }}
+
+    .live-note {{
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }}
 
     .mono {{ font-family: var(--mono); }}
 
+    /* Sonner-inspired toast */
+    .toast {{
+      position: fixed;
+      inset-inline-end: 20px;
+      inset-block-end: 20px;
+      z-index: 150;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--text);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px -6px rgb(9 9 11 / 0.35);
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 320ms var(--ease-out), opacity 220ms var(--ease-out);
+    }}
+    .toast.visible {{
+      transform: translateY(0);
+      opacity: 1;
+    }}
+
+    @media (prefers-reduced-motion: reduce) {{
+      *, *::before, *::after {{
+        transition-duration: 0.01ms !important;
+      }}
+      .root-card-body.swapping {{
+        filter: none;
+      }}
+      .toast {{
+        transform: none;
+      }}
+    }}
+
     footer {{
-      border-block-start: 1px solid var(--border-soft);
+      border-block-start: 1px solid var(--border);
       padding-block: 18px 32px;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }}
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main explorer</a>
+  <a href="#main-content" class="skip-link">Skip to explorer</a>
 
   <header class="site-header">
     <div class="container">
       <div class="header-top">
         <div>
+          <div class="eyebrow-row">
+            <span class="status-chip"><span class="status-dot" aria-hidden="true"></span>Offline Snapshot · 2026-12-07</span>
+            <span class="pill pill-muted">24 Roots · 312 Packages · M=50 Cargo Audit</span>
+          </div>
           <h1>BEAR Fair Support Card &amp; Threshold Explorer</h1>
           <p class="subtitle">
-            Interactive offline explorer for <strong>24 pinned roots</strong> (Cargo, PyPI, npm;
-            <strong>312 unique packages</strong>, <strong>610 runtime edges</strong>, snapshot
-            <code>2026-12-07</code>) and the <strong>M = 50 Cargo resolver audit</strong>.
+            See how Scorecard thresholds, dependency depth, and missing/<code>-1</code> data reshape inherited risk across
+            Cargo, PyPI, and npm — framed around upstream help rather than maintainer blame.
           </p>
         </div>
         <nav class="header-links" aria-label="Documentation links">
-          <a href="https://github.com/ashum9/inherited-risk-multi-eco/blob/main/docs/SUMMARY.md">1-Page Summary</a>
-          <a href="https://github.com/ashum9/inherited-risk-multi-eco/blob/main/docs/REPORTING_PRINCIPLES.md">Fair Reporting Policy</a>
-          <a href="https://github.com/ashum9/inherited-risk-multi-eco/blob/main/docs/GUIDE.md">Plain-English Guide</a>
-          <a href="https://github.com/ashum9/inherited-risk-multi-eco/blob/main/docs/METHOD.md">Full Method</a>
+          <a class="btn" href="https://github.com/ashum9/inherited-risk-multi-eco/blob/main/docs/SUMMARY.md">1-Page Summary</a>
+          <a class="btn" href="https://github.com/ashum9/inherited-risk-multi-eco/blob/main/docs/REPORTING_PRINCIPLES.md">Fair Reporting</a>
+          <a class="btn" href="https://github.com/ashum9/inherited-risk-multi-eco/blob/main/docs/GUIDE.md">User Guide</a>
+          <a class="btn" href="https://github.com/ashum9/inherited-risk-multi-eco">GitHub Repo</a>
         </nav>
       </div>
-      <p class="fair-banner">
-        <strong>Fair-reporting rule:</strong> OpenSSF Scorecard checks are automated GitHub signals, not a
-        blame verdict on volunteer maintainers. Score <code>-1</code> means inconclusive (kept separate from
-        <code>0</code>), and only vulnerabilities already public in OSV are shown.
-      </p>
+
+      <div class="fair-strip">
+        <span>
+          <strong>Reading guide:</strong> Scorecard checks reflect automated GitHub signals; <code>-1</code> is
+          <em>inconclusive</em> (not <code>0</code>), and only public OSV advisories are listed.
+        </span>
+        <div class="popover-wrap">
+          <button id="guide-btn" type="button" class="btn" aria-expanded="false" aria-controls="guide-popover">
+            How Floor vs. Ceiling works
+          </button>
+          <div id="guide-popover" class="info-popover" hidden>
+            <h3>Why two numbers?</h3>
+            <ul>
+              <li><strong>Optimistic floor:</strong> Counts only scored dependencies under your cutoff; treats unscored packages as safe.</li>
+              <li><strong>Missing-data ceiling:</strong> Counts unscored packages as unverified so blind spots stay visible (often +15–30 pp).</li>
+              <li><strong>Cargo trap:</strong> Fixed <code>7.0</code> cutoff excludes <code>8/8</code> Cargo roots, and <code>deps.dev</code> leaks dev edges on <code>14/14</code> ok crates with dev deps.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1" class="container">
     <section class="card" aria-labelledby="controls-heading">
-      <h2 id="controls-heading">1. Explore Thresholds, Depth, and Missing Scorecard Data</h2>
-      <div class="controls-grid">
-        <div class="field">
-          <label for="eco-select">Ecosystem Filter</label>
-          <select id="eco-select">
-            <option value="ALL">All Ecosystems (24 roots)</option>
-            <option value="CARGO">Rust / Cargo (8 roots)</option>
-            <option value="PYPI">Python / PyPI (8 roots)</option>
-            <option value="NPM">JavaScript / npm (8 roots)</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="root-select">Project Root ("What You Inherit" Card)</label>
-          <select id="root-select"></select>
-        </div>
-
-        <div class="field">
-          <label for="cutoff-range">Scorecard Cutoff ("Well-Scored / Low" Threshold)</label>
-          <div class="range-row">
-            <input id="cutoff-range" type="range" min="4.0" max="8.0" step="0.5" value="5.0" aria-describedby="cutoff-hint">
-            <span id="cutoff-out" class="range-val">5.0</span>
+      <div class="section-head">
+        <h2 id="controls-heading">1. Cohort, Cutoff &amp; Depth Controls</h2>
+        <div class="seg-shell" role="group" aria-label="Ecosystem filter" id="eco-seg">
+          <div class="seg-layer">
+            <button type="button" class="seg-btn" data-val="ALL" aria-pressed="true">All (24)</button>
+            <button type="button" class="seg-btn" data-val="CARGO" aria-pressed="false">Cargo (8)</button>
+            <button type="button" class="seg-btn" data-val="PYPI" aria-pressed="false">PyPI (8)</button>
+            <button type="button" class="seg-btn" data-val="NPM" aria-pressed="false">npm (8)</button>
           </div>
-          <span id="cutoff-hint" class="live-note">At 7.0, 0/8 Cargo roots qualify (tokio 6.7, clap 6.6).</span>
+          <div class="seg-overlay" aria-hidden="true">
+            <span class="seg-overlay-label">All (24)</span>
+            <span class="seg-overlay-label">Cargo (8)</span>
+            <span class="seg-overlay-label">PyPI (8)</span>
+            <span class="seg-overlay-label">npm (8)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="control-block">
+          <label class="control-label" for="root-select">Select Project Root (24 available)</label>
+          <select id="root-select" class="control-select"></select>
         </div>
 
-        <div class="field">
-          <label for="depth-select">Dependency Tree Depth</label>
-          <select id="depth-select">
-            <option value="ALL">Full runtime closure</option>
-            <option value="1">Depth 1 only (direct deps)</option>
-            <option value="2">Depth 1–2 only</option>
-          </select>
+        <div class="control-block">
+          <div class="range-header">
+            <label class="control-label" for="cutoff-range">Scorecard Threshold</label>
+            <span id="cutoff-out" class="cutoff-badge">5.0</span>
+          </div>
+          <input id="cutoff-range" class="slider-el" type="range" min="4.0" max="8.0" step="0.5" value="5.0">
+          <div class="tick-row" aria-label="Preset cutoffs">
+            <button type="button" class="tick-btn" data-cut="4.0">4.0</button>
+            <button type="button" class="tick-btn active-tick" data-cut="5.0">5.0</button>
+            <button type="button" class="tick-btn" data-cut="6.0">6.0</button>
+            <button type="button" class="tick-btn" data-cut="7.0">7.0</button>
+            <button type="button" class="tick-btn" data-cut="8.0">8.0</button>
+          </div>
         </div>
+
+        <div class="control-block">
+          <span class="control-label" id="depth-lbl">Tree Depth</span>
+          <div class="seg-shell" role="group" aria-labelledby="depth-lbl" id="depth-seg">
+            <div class="seg-layer">
+              <button type="button" class="seg-btn" data-val="ALL" aria-pressed="true">Full</button>
+              <button type="button" class="seg-btn" data-val="1" aria-pressed="false">Depth 1</button>
+              <button type="button" class="seg-btn" data-val="2" aria-pressed="false">Depth 1–2</button>
+            </div>
+            <div class="seg-overlay" aria-hidden="true">
+              <span class="seg-overlay-label">Full</span>
+              <span class="seg-overlay-label">Depth 1</span>
+              <span class="seg-overlay-label">Depth 1–2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-roots" aria-label="Quick case studies">
+        <span class="quick-label">Quick examples:</span>
+        <button type="button" class="quick-pill" data-root="cargo:humantime@2.1.0">humantime@2.1.0 (dev leak)</button>
+        <button type="button" class="quick-pill" data-root="cargo:tokio@1.41.0">tokio@1.41.0 (deps.dev error)</button>
+        <button type="button" class="quick-pill" data-root="cargo:axum@0.7.5">axum@0.7.5 (Packaging -1)</button>
+        <button type="button" class="quick-pill" data-root="cargo:pulldown-cmark@0.11.0">pulldown-cmark@0.11.0</button>
+        <button type="button" class="quick-pill" data-root="pypi:requests@2.32.3">requests@2.32.3</button>
+        <button type="button" class="quick-pill" data-root="npm:express@4.21.1">express@4.21.1</button>
       </div>
 
       <div class="switches-bar">
         <label class="switch-label" for="missing-switch">
           <input id="missing-switch" type="checkbox" switch checked>
-          Show Missing-Data Ceiling alongside Naive Floor (don't treat unscored deps as safe)
+          Show Missing-Data Ceiling alongside Optimistic Floor
         </label>
 
-        <label class="switch-label" for="dep-search-input">
-          Filter table:
-          <input id="dep-search-input" type="search" placeholder="package name, OSV ID, or help need">
-        </label>
+        <div class="control-block" style="min-inline-size: min(290px, 100%);">
+          <label class="control-label" for="dep-search-input">Filter Dependency Table</label>
+          <input id="dep-search-input" class="control-input" type="search" placeholder="package name, OSV ID, or practice...">
+        </div>
       </div>
 
       <p id="status-live" class="live-note" aria-live="polite"></p>
     </section>
 
     <section class="card" aria-labelledby="root-card-heading">
-      <h2 id="root-card-heading">2. "What You Inherit" Support Card (Selected Root)</h2>
-      <div id="root-kpis" class="kpi-grid"></div>
-      <div id="root-context"></div>
-      <div id="root-help-area"></div>
+      <div class="section-head">
+        <h2 id="root-card-heading">2. "What You Inherit" Support Card</h2>
+        <button id="copy-card-btn" type="button" class="btn btn-primary">Copy 1-Min Markdown Card</button>
+      </div>
+      <div id="root-card-body" class="root-card-body">
+        <div id="root-kpis" class="kpi-grid"></div>
+        <div id="root-checks" class="checks-strip" aria-label="Root Scorecard check profile"></div>
+        <div id="root-context"></div>
+        <div id="root-help-area"></div>
+      </div>
     </section>
 
     <section class="card" aria-labelledby="sweep-heading">
-      <h2 id="sweep-heading">3. Live Cohort Sweep: How Cutoff &amp; Missing Data Change Conclusions</h2>
-      <p id="sweep-note" class="live-note"></p>
+      <div class="section-head">
+        <h2 id="sweep-heading">3. Threshold Sweep: Six Definitions of "Weak" Dependency</h2>
+      </div>
+      <p id="sweep-note" class="live-note" style="margin-block: 0 12px;"></p>
       <div tabindex="0" role="region" aria-labelledby="sweep-caption" class="table-wrapper">
         <table>
-          <caption id="sweep-caption">Share of well-scored roots (&gt;= chosen cutoff) inheriting at least one weak or unverified runtime dependency</caption>
+          <caption id="sweep-caption">Share of well-scored roots (&gt;= active cutoff) inheriting at least one weak or unverified runtime dependency</caption>
           <thead>
             <tr>
-              <th scope="col">Weak Dependency Definition</th>
-              <th scope="col">Optimistic Floor (unknown = safe)</th>
-              <th scope="col">Missing-Data Ceiling (unknown = unverified)</th>
-              <th scope="col">Visual Spread</th>
+              <th scope="col">Weak Definition</th>
+              <th scope="col">Optimistic Floor</th>
+              <th scope="col">Missing-Data Ceiling</th>
+              <th scope="col">Floor vs. Unverified Gap</th>
             </tr>
           </thead>
           <tbody id="sweep-tbody"></tbody>
@@ -641,17 +1056,19 @@ def generate_explorer_html(
     </section>
 
     <section class="card" aria-labelledby="deps-heading">
-      <h2 id="deps-heading">4. Runtime Dependencies &amp; Support Opportunities</h2>
+      <div class="section-head">
+        <h2 id="deps-heading">4. Runtime Dependencies &amp; Community Support Opportunities</h2>
+      </div>
       <div tabindex="0" role="region" aria-labelledby="deps-caption" class="table-wrapper responsive-deps">
         <table>
-          <caption id="deps-caption">Dependencies of the selected root under active depth, threshold, and search filters (no maintainer names)</caption>
+          <caption id="deps-caption">Sorted by public OSV count then Scorecard; dev-only edges excluded, no maintainer handles</caption>
           <thead>
             <tr>
               <th scope="col">Package &amp; Version</th>
               <th scope="col">Hops</th>
-              <th scope="col">Scorecard State</th>
-              <th scope="col">Public OSV Advisories</th>
-              <th scope="col">How Community Can Help (Non-Shaming)</th>
+              <th scope="col">Scorecard</th>
+              <th scope="col">Public OSV IDs</th>
+              <th scope="col">Where Community Can Help</th>
             </tr>
           </thead>
           <tbody id="deps-tbody"></tbody>
@@ -661,11 +1078,13 @@ def generate_explorer_html(
   </main>
 
   <footer class="container">
-    Offline snapshot generated deterministically by <code>make replay</code> from <code>data/dataset.json</code>,
-    <code>data/analysis.json</code>, and <code>data/cargo_audit_summary.json</code>. Related upstream work:
-    <a href="https://github.com/google/deps.dev/issues/430">google/deps.dev#430</a> and
+    Offline snapshot generated by <code>make replay</code> from <code>data/dataset.json</code>,
+    <code>data/analysis.json</code>, and <code>data/cargo_audit_summary.json</code>. Upstream receipts:
+    <a href="https://github.com/google/deps.dev/issues/430">google/deps.dev#430</a> ·
     <a href="https://github.com/ossf/scorecard/pull/5548">ossf/scorecard#5548</a>.
   </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script id="bear-data" type="application/json">{embedded_json}</script>
   <script>
@@ -684,16 +1103,27 @@ def generate_explorer_html(
       }};
       const CHECK_ORDER = Object.keys(PRACTICE_HELP);
 
-      const ecoSelect = document.getElementById("eco-select");
+      let activeEco = "ALL";
+      let activeDepth = "ALL";
+      let swapTimer = null;
+      let toastTimer = null;
+
+      const ecoSeg = document.getElementById("eco-seg");
+      const depthSeg = document.getElementById("depth-seg");
       const rootSelect = document.getElementById("root-select");
       const cutoffRange = document.getElementById("cutoff-range");
       const cutoffOut = document.getElementById("cutoff-out");
-      const depthSelect = document.getElementById("depth-select");
       const missingSwitch = document.getElementById("missing-switch");
       const searchInput = document.getElementById("dep-search-input");
       const statusLive = document.getElementById("status-live");
+      const guideBtn = document.getElementById("guide-btn");
+      const guidePopover = document.getElementById("guide-popover");
+      const copyBtn = document.getElementById("copy-card-btn");
+      const toastEl = document.getElementById("toast");
 
+      const rootCardBody = document.getElementById("root-card-body");
       const rootKpis = document.getElementById("root-kpis");
+      const rootChecks = document.getElementById("root-checks");
       const rootContext = document.getElementById("root-context");
       const rootHelpArea = document.getElementById("root-help-area");
       const sweepNote = document.getElementById("sweep-note");
@@ -711,9 +1141,30 @@ def generate_explorer_html(
         while (node.firstChild) node.removeChild(node.firstChild);
       }}
 
+      function showToast(msg) {{
+        toastEl.textContent = msg;
+        toastEl.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2400);
+      }}
+
+      function updateSegmentedClip(segEl, val) {{
+        const btns = Array.from(segEl.querySelectorAll(".seg-btn"));
+        const overlay = segEl.querySelector(".seg-overlay");
+        const count = btns.length;
+        let activeIdx = 0;
+        btns.forEach((b, i) => {{
+          const match = b.dataset.val === val;
+          b.setAttribute("aria-pressed", match ? "true" : "false");
+          if (match) activeIdx = i;
+        }});
+        const leftPct = (activeIdx * 100) / count;
+        const rightPct = ((count - 1 - activeIdx) * 100) / count;
+        overlay.style.clipPath = `inset(0 ${{rightPct.toFixed(2)}}% 0 ${{leftPct.toFixed(2)}}% round 7px)`;
+      }}
+
       function filteredRoots() {{
-        const eco = ecoSelect.value;
-        return DATA.roots.filter((r) => eco === "ALL" || r.ecosystem === eco);
+        return DATA.roots.filter((r) => activeEco === "ALL" || r.ecosystem === activeEco);
       }}
 
       function populateRootsDropdown() {{
@@ -734,6 +1185,19 @@ def generate_explorer_html(
         }}
       }}
 
+      function syncQuickPills() {{
+        const cur = rootSelect.value;
+        document.querySelectorAll(".quick-pill").forEach((btn) => {{
+          btn.setAttribute("aria-pressed", btn.dataset.root === cur ? "true" : "false");
+        }});
+      }}
+
+      function syncCutoffTicks(val) {{
+        document.querySelectorAll(".tick-btn").forEach((btn) => {{
+          btn.classList.toggle("active-tick", parseFloat(btn.dataset.cut) === val);
+        }});
+      }}
+
       function activeDepsForRoot(root, maxDepth) {{
         return root.deps.filter((d) => maxDepth === null || d.depth <= maxDepth);
       }}
@@ -742,7 +1206,7 @@ def generate_explorer_html(
         const root = DATA.roots.find((r) => r.project_id === rootSelect.value) || DATA.roots[0];
         const rnode = DATA.nodes[root.root_purl];
         const cutoff = parseFloat(cutoffRange.value);
-        const maxDepth = depthSelect.value === "ALL" ? null : parseInt(depthSelect.value, 10);
+        const maxDepth = activeDepth === "ALL" ? null : parseInt(activeDepth, 10);
         const includeCeiling = missingSwitch.checked;
 
         const deps = activeDepsForRoot(root, maxDepth);
@@ -778,19 +1242,19 @@ def generate_explorer_html(
           ? `${{lowCnt}}–${{lowCnt + unknownCnt}} / ${{deps.length}}`
           : `${{lowCnt}} / ${{deps.length}}`;
         const lowSub = includeCeiling
-          ? `Floor ${{lowCnt}} confirmed + ${{unknownCnt}} unscored (${{scoredCnt}} scored)`
-          : `Unscored (${{unknownCnt}}) treated as safe (floor only)`;
+          ? `Floor ${{lowCnt}} confirmed + ${{unknownCnt}} unscored`
+          : `${{unknownCnt}} unscored treated as safe`;
 
         const cards = [
-          ["Root Scorecard", String(rootScVal), rootMeets ? `Meets >= ${{cutoff.toFixed(1)}} cutoff` : `Below ${{cutoff.toFixed(1)}} cutoff`],
+          ["Root Scorecard", String(rootScVal), rootMeets ? `Meets >= ${{cutoff.toFixed(1)}}` : `Below ${{cutoff.toFixed(1)}}`],
           ["Runtime Deps Shown", String(deps.length), `Source: ${{root.dep_graph_source}}`],
-          [`Deps < ${{cutoff.toFixed(1)}} or Unknown`, lowRange, lowSub],
-          ["Public OSV Deps", String(osvCnt), "Runtime edges only (dev excluded)"],
+          [`Deps < ${{cutoff.toFixed(1)}} / Unscored`, lowRange, lowSub],
+          ["Public OSV Deps", String(osvCnt), "Runtime only (dev excluded)"],
         ];
         if (root.ecosystem === "CARGO") {{
           const pkgScore = rnode.checks && "Packaging" in rnode.checks ? rnode.checks["Packaging"] : "n/a";
           const srScore = rnode.checks && "Signed-Releases" in rnode.checks ? rnode.checks["Signed-Releases"] : "n/a";
-          cards.push(["Cargo -1 Check Trap", `Pkg: ${{pkgScore}} | SR: ${{srScore}}`, "-1 = inconclusive (never 0)"]);
+          cards.push(["Cargo -1 Signals", `Pkg ${{pkgScore}} / SR ${{srScore}}`, "-1 means inconclusive"]);
         }}
 
         for (const [lbl, val, sub] of cards) {{
@@ -801,6 +1265,19 @@ def generate_explorer_html(
           rootKpis.appendChild(box);
         }}
 
+        // Root per-check fingerprint strip
+        clearNode(rootChecks);
+        const fingerprintChecks = [...CHECK_ORDER, ...(root.ecosystem === "CARGO" ? ["Packaging", "Signed-Releases"] : [])];
+        for (const chk of fingerprintChecks) {{
+          if (!rnode.checks || !(chk in rnode.checks)) continue;
+          const v = rnode.checks[chk];
+          const cell = el("div", "chk-cell");
+          cell.appendChild(el("span", "chk-name", chk));
+          const cls = v === -1 ? "chk-score chk-inc" : (v < 5 ? "chk-score chk-low" : "chk-score chk-ok");
+          cell.appendChild(el("span", cls, v === -1 ? "-1" : `${{v}}/10`));
+          rootChecks.appendChild(cell);
+        }}
+
         clearNode(rootContext);
         if (root.ecosystem === "CARGO") {{
           const box = el("div", "cargo-callout");
@@ -808,14 +1285,13 @@ def generate_explorer_html(
             const cd = root.cargo_delta;
             box.textContent =
               `deps.dev vs. runtime lockfile audit: deps.dev returns ${{cd.depsdev_dep_count}} deps ` +
-              `(with ${{cd.depsdev_osv_affected_packages}} OSV-affected packages / ${{cd.depsdev_osv_dedup_advisories}} advisories ` +
-              `and ${{cd.depsdev_low5_scored_obs[0]}} deps < 5.0), whereas true runtime cargo metadata has ` +
-              `${{cd.runtime_dep_count}} deps and ${{cd.runtime_osv_affected_packages}} OSV-affected packages ` +
-              `(see google/deps.dev#430).`;
+              `(${{cd.depsdev_osv_affected_packages}} OSV-affected packages / ${{cd.depsdev_osv_dedup_advisories}} advisories ` +
+              `and ${{cd.depsdev_low5_scored_obs[0]}} deps < 5.0), vs. ${{cd.runtime_dep_count}} runtime deps ` +
+              `and ${{cd.runtime_osv_affected_packages}} OSV-affected packages in cargo metadata (google/deps.dev#430).`;
           }} else if (root.depsdev_graph_status !== "ok") {{
             box.textContent =
-              `deps.dev resolver failure: API returned "${{root.depsdev_graph_status}}" (0 deps). ` +
-              `Recovered ${{deps.length}} runtime deps via Cargo.lock + cargo metadata (Syft component count: ${{root.syft_component_count}}).` +
+              `deps.dev returned "${{root.depsdev_graph_status}}" (0 nodes). ` +
+              `Recovered ${{deps.length}} runtime deps via Cargo.lock + cargo metadata (Syft components: ${{root.syft_component_count}}).` +
               (root.name === "axum" ? " Also affected by Scorecard Packaging = -1 on release-plz (fix PR: ossf/scorecard#5548)." : "");
           }}
           if (box.textContent) rootContext.appendChild(box);
@@ -826,11 +1302,10 @@ def generate_explorer_html(
           .sort((a, b) => b[1] - a[1])
           .slice(0, 4);
         if (topPractices.length > 0) {{
-          const title = el("p", "live-note", "Top upstream support opportunities in this root's tree (count of runtime deps scoring 0–4 on each check):");
-          rootHelpArea.appendChild(title);
+          rootHelpArea.appendChild(el("p", "live-note", "Top upstream help opportunities across runtime dependencies (check score 0–4):"));
           const strip = el("div", "help-strip");
           for (const [chk, cnt] of topPractices) {{
-            strip.appendChild(el("span", "pill pill-info", `${{chk}} (${{cnt}} deps) — ${{PRACTICE_HELP[chk]}}`));
+            strip.appendChild(el("span", "pill pill-info", `${{chk}} (${{cnt}}) · ${{PRACTICE_HELP[chk]}}`));
           }}
           rootHelpArea.appendChild(strip);
         }}
@@ -838,7 +1313,7 @@ def generate_explorer_html(
 
       function renderSweepTable() {{
         const cutoff = parseFloat(cutoffRange.value);
-        const maxDepth = depthSelect.value === "ALL" ? null : parseInt(depthSelect.value, 10);
+        const maxDepth = activeDepth === "ALL" ? null : parseInt(activeDepth, 10);
         const includeCeiling = missingSwitch.checked;
         const pool = filteredRoots();
         const qualified = pool.filter((r) => {{
@@ -880,8 +1355,8 @@ def generate_explorer_html(
         ];
 
         sweepNote.textContent =
-          `Active cohort: ${{ecoSelect.value}} — ${{qualified.length}} of ${{pool.length}} roots have root Scorecard >= ${{cutoff.toFixed(1)}}` +
-          (qualified.length === 0 ? " (raise pool or lower cutoff slider below 6.8 to include Cargo roots)." : ".");
+          `Active cohort: ${{activeEco}} — ${{qualified.length}} of ${{pool.length}} roots meet Scorecard >= ${{cutoff.toFixed(1)}}` +
+          (qualified.length === 0 ? " (lower cutoff below 6.8 or switch to All to include Cargo roots)." : ".");
 
         clearNode(sweepTbody);
         for (const [label, isWeak, isUnk] of defs) {{
@@ -899,15 +1374,12 @@ def generate_explorer_html(
           const ceilPct = nq ? Math.round((ceilHits / nq) * 1000) / 10 : 0;
 
           const tr = el("tr");
-          tr.appendChild(el("th", null, label));
-          tr.lastChild.setAttribute("scope", "row");
+          const th = el("th", null, label);
+          th.setAttribute("scope", "row");
+          tr.appendChild(th);
           tr.appendChild(el("td", "mono", `${{floorHits}}/${{nq}} (${{floorPct}}%)`));
           tr.appendChild(
-            el(
-              "td",
-              "mono",
-              includeCeiling ? `${{ceilHits}}/${{nq}} (${{ceilPct}}%)` : "Hidden (floor-only switch)"
-            )
+            el("td", "mono", includeCeiling ? `${{ceilHits}}/${{nq}} (${{ceilPct}}%)` : "Hidden")
           );
 
           const vizTd = el("td");
@@ -919,7 +1391,7 @@ def generate_explorer_html(
             const cbar = el("div", "sweep-bar sweep-bar-ceil");
             cbar.style.inlineSize = `${{Math.max(4, Math.round((ceilPct - floorPct) * 1.4))}}px`;
             track.appendChild(cbar);
-            track.appendChild(el("span", "pill pill-warn", `+${{(ceilPct - floorPct).toFixed(1)}}pp unverified`));
+            track.appendChild(el("span", "pill pill-warn", `+${{(ceilPct - floorPct).toFixed(1)}}pp`));
           }}
           vizTd.appendChild(track);
           tr.appendChild(vizTd);
@@ -930,7 +1402,7 @@ def generate_explorer_html(
       function renderDepsTable() {{
         const root = DATA.roots.find((r) => r.project_id === rootSelect.value) || DATA.roots[0];
         const cutoff = parseFloat(cutoffRange.value);
-        const maxDepth = depthSelect.value === "ALL" ? null : parseInt(depthSelect.value, 10);
+        const maxDepth = activeDepth === "ALL" ? null : parseInt(activeDepth, 10);
         const q = searchInput.value.trim().toLowerCase();
 
         const rows = activeDepsForRoot(root, maxDepth)
@@ -954,7 +1426,7 @@ def generate_explorer_html(
           );
           const helpText = missingChecks.length > 0
             ? missingChecks.slice(0, 3).map((c) => `${{c}}: ${{PRACTICE_HELP[c]}}`).join(" · ")
-            : (node.scorecard_status === "scored" ? "No major CI/docs practice gap (<5) flagged" : "Needs first Scorecard scan (treat as unverified, not unsafe)");
+            : (node.scorecard_status === "scored" ? "No CI/docs practice gap (<5) flagged" : "Needs Scorecard scan (unverified, not unsafe)");
 
           const haystack = `${{node.package}} ${{node.version}} ${{node.scorecard_status}} ${{node.osv_primary_ids.join(" ")}} ${{helpText}}`.toLowerCase();
           if (q && !haystack.includes(q)) continue;
@@ -970,7 +1442,7 @@ def generate_explorer_html(
           tr.appendChild(depthTd);
 
           const scTd = el("td");
-          scTd.setAttribute("data-label", "Scorecard State");
+          scTd.setAttribute("data-label", "Scorecard");
           if (node.scorecard_status === "scored" && node.scorecard_aggregate !== null) {{
             const cls = node.scorecard_aggregate < cutoff ? "pill pill-alert" : "pill pill-ok";
             scTd.appendChild(el("span", cls, node.scorecard_aggregate.toFixed(1)));
@@ -980,7 +1452,7 @@ def generate_explorer_html(
           tr.appendChild(scTd);
 
           const osvTd = el("td");
-          osvTd.setAttribute("data-label", "Public OSV Advisories");
+          osvTd.setAttribute("data-label", "Public OSV IDs");
           if (node.osv_vuln_count > 0) {{
             osvTd.appendChild(el("span", "pill pill-warn", node.osv_primary_ids.join(", ")));
           }} else {{
@@ -989,7 +1461,7 @@ def generate_explorer_html(
           tr.appendChild(osvTd);
 
           const helpTd = el("td", null, helpText);
-          helpTd.setAttribute("data-label", "How Community Can Help");
+          helpTd.setAttribute("data-label", "Where Community Can Help");
           tr.appendChild(helpTd);
 
           depsTbody.appendChild(tr);
@@ -997,36 +1469,134 @@ def generate_explorer_html(
 
         if (shown === 0) {{
           const tr = el("tr");
-          const td = el("td", null, "No runtime dependencies match the active filter for this root (e.g. humantime@2.1.0 and dotenvy@0.15.7 have 0 runtime deps once dev-only edges are excluded).");
+          const td = el("td", null, "No runtime dependencies match the active filter for this root (humantime@2.1.0 and dotenvy@0.15.7 have 0 runtime dependencies once dev edges are excluded).");
           td.colSpan = 5;
           tr.appendChild(td);
           depsTbody.appendChild(tr);
         }}
       }}
 
-      function refreshAll() {{
-        cutoffOut.textContent = parseFloat(cutoffRange.value).toFixed(1);
+      function refreshAll(withBlurPulse) {{
+        const cutoff = parseFloat(cutoffRange.value);
+        cutoffOut.textContent = cutoff.toFixed(1);
+        syncCutoffTicks(cutoff);
+        syncQuickPills();
+
+        if (withBlurPulse) {{
+          rootCardBody.classList.add("swapping");
+          clearTimeout(swapTimer);
+          swapTimer = setTimeout(() => rootCardBody.classList.remove("swapping"), 140);
+        }}
+
         renderRootCard();
         renderSweepTable();
         renderDepsTable();
         const root = DATA.roots.find((r) => r.project_id === rootSelect.value);
         statusLive.textContent = root
-          ? `Showing ${{root.name}}@${{root.version}} (${{root.ecosystem}}) at threshold ${{parseFloat(cutoffRange.value).toFixed(1)}}, ceiling ${{missingSwitch.checked ? "on" : "off"}}.`
+          ? `Showing ${{root.name}}@${{root.version}} (${{root.ecosystem}}) at cutoff ${{cutoff.toFixed(1)}}.`
           : "";
       }}
 
-      ecoSelect.addEventListener("change", () => {{
+      // Segmented tab clicks
+      ecoSeg.addEventListener("click", (e) => {{
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        activeEco = btn.dataset.val;
+        updateSegmentedClip(ecoSeg, activeEco);
         populateRootsDropdown();
-        refreshAll();
+        refreshAll(true);
       }});
-      rootSelect.addEventListener("change", refreshAll);
-      cutoffRange.addEventListener("input", refreshAll);
-      depthSelect.addEventListener("change", refreshAll);
-      missingSwitch.addEventListener("change", refreshAll);
+
+      depthSeg.addEventListener("click", (e) => {{
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        activeDepth = btn.dataset.val;
+        updateSegmentedClip(depthSeg, activeDepth);
+        refreshAll(true);
+      }});
+
+      // Quick case-study pills
+      document.querySelectorAll(".quick-pill").forEach((btn) => {{
+        btn.addEventListener("click", () => {{
+          const targetId = btn.dataset.root;
+          const targetRoot = DATA.roots.find((r) => r.project_id === targetId);
+          if (!targetRoot) return;
+          if (activeEco !== "ALL" && activeEco !== targetRoot.ecosystem) {{
+            activeEco = "ALL";
+            updateSegmentedClip(ecoSeg, "ALL");
+            populateRootsDropdown();
+          }}
+          rootSelect.value = targetId;
+          refreshAll(true);
+        }});
+      }});
+
+      // Clickable slider ticks
+      document.querySelectorAll(".tick-btn").forEach((btn) => {{
+        btn.addEventListener("click", () => {{
+          cutoffRange.value = btn.dataset.cut;
+          refreshAll(false);
+        }});
+      }});
+
+      // Origin-aware guide popover
+      guideBtn.addEventListener("click", () => {{
+        const open = guidePopover.hasAttribute("hidden");
+        if (open) {{
+          guidePopover.removeAttribute("hidden");
+          guideBtn.setAttribute("aria-expanded", "true");
+        }} else {{
+          guidePopover.setAttribute("hidden", "");
+          guideBtn.setAttribute("aria-expanded", "false");
+        }}
+      }});
+      document.addEventListener("click", (e) => {{
+        if (!guidePopover.hasAttribute("hidden") && !e.target.closest(".popover-wrap")) {{
+          guidePopover.setAttribute("hidden", "");
+          guideBtn.setAttribute("aria-expanded", "false");
+        }}
+      }});
+      document.addEventListener("keydown", (e) => {{
+        if (e.key === "Escape" && !guidePopover.hasAttribute("hidden")) {{
+          guidePopover.setAttribute("hidden", "");
+          guideBtn.setAttribute("aria-expanded", "false");
+          guideBtn.focus();
+        }}
+      }});
+
+      // Copy 1-minute non-shaming markdown card
+      copyBtn.addEventListener("click", async () => {{
+        const root = DATA.roots.find((r) => r.project_id === rootSelect.value) || DATA.roots[0];
+        const rnode = DATA.nodes[root.root_purl];
+        const maxDepth = activeDepth === "ALL" ? null : parseInt(activeDepth, 10);
+        const deps = activeDepsForRoot(root, maxDepth).map((d) => ({{ dep: d, node: DATA.nodes[d.purl] }}));
+        const scored = deps.filter((x) => x.node.scorecard_status === "scored").length;
+        const osv = deps.filter((x) => x.node.osv_vuln_count > 0);
+        const md = [
+          `# What You Inherit: \\`${{root.name}}@${{root.version}}\\` (${{root.ecosystem}})`,
+          `- Snapshot: \\`${{DATA.retrieved_at}}\\` | Root Scorecard: \\`${{rnode.scorecard_aggregate}}\\``,
+          `- Runtime deps (${{root.dep_graph_source}}): \\`${{deps.length}}\\` (\\`${{scored}}/${{deps.length}}\\` scored)`,
+          `- Public OSV advisories in runtime tree: \\`${{osv.length}}\\``,
+          `- Note: Automated Scorecard signals only; -1 is inconclusive and dev edges are excluded.`
+        ].join("\\n");
+        try {{
+          await navigator.clipboard.writeText(md);
+          showToast(`Copied 1-min card for ${{root.name}}@${{root.version}}`);
+        }} catch (_err) {{
+          showToast("Clipboard unavailable — view cards in docs/sample_cards/");
+        }}
+      }});
+
+      rootSelect.addEventListener("change", () => refreshAll(true));
+      // Instant updates during continuous slider drag / search typing (no transition delay)
+      cutoffRange.addEventListener("input", () => refreshAll(false));
+      missingSwitch.addEventListener("change", () => refreshAll(false));
       searchInput.addEventListener("input", renderDepsTable);
 
+      updateSegmentedClip(ecoSeg, activeEco);
+      updateSegmentedClip(depthSeg, activeDepth);
       populateRootsDropdown();
-      refreshAll();
+      refreshAll(false);
     }})();
   </script>
 </body>
