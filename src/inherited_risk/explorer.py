@@ -130,36 +130,45 @@ def generate_explorer_html(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>{html.escape(page_title)}</title>
   <style>
     :root {{
-      --bg: #f5f5f7;
+      --bg: #fbfbfd;
       --surface: #ffffff;
       --surface-elevated: #ffffff;
-      --surface-subtle: #efeff4;
-      --glass-bg: rgb(255 255 255 / 0.72);
-      --glass-sheet: rgb(255 255 255 / 0.84);
-      --glass-border: rgb(255 255 255 / 0.65);
-      --border: rgb(60 60 67 / 0.12);
-      --border-strong: rgb(60 60 67 / 0.22);
-      --text: #1d1d1f;
-      --text-secondary: #48484a;
-      --text-muted: #6e6e73;
+      --surface-subtle: #f4f5f7;
+      --glass-bg: rgb(255 255 255 / 0.8);
+      --glass-sheet: rgb(255 255 255 / 0.94);
+      --glass-border: rgb(15 23 42 / 0.08);
+      --border: rgb(15 23 42 / 0.08);
+      --border-strong: rgb(15 23 42 / 0.14);
+      --text: #111827;
+      --text-secondary: #374151;
+      --text-muted: #64748b;
       --tint: #0071e3;
-      --tint-soft: rgb(0 113 227 / 0.11);
+      --tint-soft: rgb(0 113 227 / 0.09);
       --tint-ink: #0058b0;
-      --green: #1d8348;
-      --green-bg: rgb(40 167 69 / 0.12);
-      --amber: #9a5b00;
-      --amber-bg: rgb(255 159 10 / 0.15);
+      --green: #15803d;
+      --green-bg: rgb(22 163 74 / 0.11);
+      --amber: #a16207;
+      --amber-bg: rgb(245 158 11 / 0.13);
       --red: #b91c1c;
-      --red-bg: rgb(255 59 48 / 0.12);
+      --red-bg: rgb(239 68 68 / 0.11);
       --purple: #6b21a8;
-      --purple-bg: rgb(147 51 234 / 0.11);
-      --scrim: rgb(0 0 0 / 0.28);
-      --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.12);
-      --shadow-sheet: -16px 0 48px -12px rgb(0 0 0 / 0.22);
+      --purple-bg: rgb(147 51 234 / 0.09);
+      --scrim: rgb(15 23 42 / 0.14);
+      --shadow-card:
+        0 0 0 1px rgb(15 23 42 / 0.04),
+        0 1px 2px rgb(15 23 42 / 0.03),
+        0 8px 24px -10px rgb(15 23 42 / 0.07);
+      --shadow-popover:
+        0 0 0 1px rgb(15 23 42 / 0.06),
+        0 16px 36px -10px rgb(15 23 42 / 0.14),
+        0 4px 12px -4px rgb(15 23 42 / 0.05);
+      --shadow-sheet:
+        0 0 0 1px rgb(15 23 42 / 0.06),
+        -10px 0 40px -12px rgb(15 23 42 / 0.14);
       --radius-lg: 20px;
       --radius: 14px;
       --radius-sm: 10px;
@@ -171,43 +180,12 @@ def generate_explorer_html(
       font: 100%/1.5 var(--sans);
     }}
 
-    @media (prefers-color-scheme: dark) {{
-      :root {{
-        --bg: #000000;
-        --surface: #1c1c1e;
-        --surface-elevated: #2c2c2e;
-        --surface-subtle: #242426;
-        --glass-bg: rgb(28 28 30 / 0.72);
-        --glass-sheet: rgb(36 36 38 / 0.84);
-        --glass-border: rgb(255 255 255 / 0.14);
-        --border: rgb(255 255 255 / 0.12);
-        --border-strong: rgb(255 255 255 / 0.22);
-        --text: #f5f5f7;
-        --text-secondary: #d1d1d6;
-        --text-muted: #98989d;
-        --tint: #2997ff;
-        --tint-soft: rgb(41 151 255 / 0.18);
-        --tint-ink: #66b3ff;
-        --green: #30d158;
-        --green-bg: rgb(48 209 88 / 0.16);
-        --amber: #ffd60a;
-        --amber-bg: rgb(255 214 10 / 0.16);
-        --red: #ff6961;
-        --red-bg: rgb(255 69 58 / 0.18);
-        --purple: #bf5af2;
-        --purple-bg: rgb(191 90 242 / 0.16);
-        --scrim: rgb(0 0 0 / 0.56);
-        --shadow-card: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 16px 36px -18px rgb(0 0 0 / 0.7);
-        --shadow-sheet: -20px 0 56px -12px rgb(0 0 0 / 0.75);
-      }}
-    }}
-
     @media (prefers-reduced-transparency: reduce) {{
       :root {{
         --glass-bg: var(--surface);
         --glass-sheet: var(--surface);
       }}
-      .sticky-nav, .sheet, .info-popover {{
+      .sticky-nav, .sheet, .info-popover, .sheet-backdrop {{
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
       }}
@@ -229,13 +207,12 @@ def generate_explorer_html(
       font-family: var(--sans);
       color: var(--text);
       background:
-        radial-gradient(960px 440px at 18% -10%, rgb(0 113 227 / 0.08), transparent 65%),
-        radial-gradient(840px 400px at 85% -8%, rgb(48 209 88 / 0.06), transparent 65%),
+        radial-gradient(960px 440px at 16% -8%, rgb(0 113 227 / 0.05), transparent 65%),
+        radial-gradient(840px 400px at 86% -6%, rgb(16 185 129 / 0.04), transparent 65%),
         var(--bg);
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      transition: background-color 240ms ease, color 200ms ease;
     }}
 
     .skip-link {{
@@ -244,8 +221,8 @@ def generate_explorer_html(
       inset-inline-start: 1rem;
       padding: 0.65rem 1rem;
       border-radius: var(--radius-sm);
-      background: var(--text);
-      color: var(--bg);
+      background: var(--tint);
+      color: #ffffff;
       font-weight: 600;
       text-decoration: none;
       z-index: 500;
@@ -284,7 +261,7 @@ def generate_explorer_html(
       inset-inline: 0;
       inset-block-end: -14px;
       block-size: 14px;
-      background: linear-gradient(to bottom, rgb(0 0 0 / 0.04), transparent);
+      background: linear-gradient(to bottom, rgb(15 23 42 / 0.025), transparent);
       pointer-events: none;
     }}
 
@@ -340,11 +317,12 @@ def generate_explorer_html(
       justify-content: center;
       gap: 0.35rem;
       min-block-size: 2.15rem;
-      padding: 0.38rem 0.8rem;
+      padding: 0.38rem 0.85rem;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--surface-elevated);
       color: var(--text);
+      box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
       font: inherit;
       font-size: 0.82rem;
       font-weight: 600;
@@ -356,19 +334,22 @@ def generate_explorer_html(
         transform 160ms var(--ease-out),
         background-color 140ms var(--ease-out),
         border-color 140ms var(--ease-out),
+        box-shadow 140ms var(--ease-out),
         color 140ms var(--ease-out);
     }}
     .btn:active {{
       transform: scale(0.97);
     }}
     .btn-tint {{
-      background: var(--tint);
-      border-color: transparent;
+      background: linear-gradient(180deg, #0077ed 0%, #0066cc 100%);
+      border-color: rgb(0 88 176 / 0.25);
+      box-shadow: 0 1px 2px rgb(0 102 204 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.22);
       color: #ffffff;
     }}
     .btn-confirm {{
       background: var(--green) !important;
       border-color: transparent !important;
+      box-shadow: 0 1px 2px rgb(21 128 61 / 0.22) !important;
       color: #ffffff !important;
     }}
     .copy-btn-fixed {{
@@ -381,10 +362,14 @@ def generate_explorer_html(
     }}
     @media (hover: hover) and (pointer: fine) {{
       .btn:hover {{
-        background: var(--surface-subtle);
+        background: #f8fafc;
+        border-color: rgb(15 23 42 / 0.2);
       }}
       .btn-tint:hover {{
-        background: var(--tint-ink);
+        background: linear-gradient(180deg, #006be0 0%, #0058b0 100%);
+      }}
+      .btn-tint.btn-confirm:hover {{
+        background: var(--green) !important;
       }}
     }}
 
@@ -400,41 +385,49 @@ def generate_explorer_html(
       }}
     }}
     .hero {{
-      padding-block: 1.75rem 1.1rem;
+      padding-block: 1.85rem 1.2rem;
       animation: bearEnter 300ms var(--ease-out) backwards;
     }}
     .hero-eyebrow {{
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.78rem;
+      padding: 0.26rem 0.72rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+      font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--tint-ink);
-      margin-block-end: 0.4rem;
+      margin-block-end: 0.65rem;
     }}
     .live-dot {{
       inline-size: 0.45rem;
       block-size: 0.45rem;
       border-radius: 50%;
       background: var(--green);
+      box-shadow: 0 0 0 3px rgb(22 163 74 / 0.14);
     }}
     h1 {{
-      margin: 0 0 0.45rem;
-      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.8rem, 3.4vw, 2.45rem);
       font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.028em;
+      line-height: 1.07;
+      letter-spacing: -0.032em;
       font-optical-sizing: auto;
+      text-wrap: balance;
     }}
     .hero-lead {{
       margin: 0;
       font-size: 1rem;
-      line-height: 1.48;
+      line-height: 1.5;
       letter-spacing: -0.005em;
       color: var(--text-secondary);
       max-inline-size: 64ch;
+      text-wrap: pretty;
     }}
 
     /* Popover anchored to trigger */
@@ -452,8 +445,8 @@ def generate_explorer_html(
       background: var(--glass-sheet);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 18px 42px -12px rgb(0 0 0 / 0.25);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-popover);
       transform-origin: top right;
       visibility: visible;
       opacity: 1;
@@ -555,9 +548,9 @@ def generate_explorer_html(
       inset-block: 3px;
       inset-inline-start: 3px;
       border-radius: 8px;
-      background: var(--surface-elevated);
-      box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 1px 1px rgb(0 0 0 / 0.06);
-      border: 1px solid rgb(255 255 255 / 0.35);
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgb(15 23 42 / 0.09), 0 1px 1px rgb(15 23 42 / 0.04);
+      border: 1px solid rgb(15 23 42 / 0.06);
       pointer-events: none;
       will-change: transform;
       z-index: 1;
@@ -605,13 +598,25 @@ def generate_explorer_html(
     }}
     .control-select, .control-input {{
       min-block-size: 2.4rem;
-      padding: 0.4rem 0.7rem;
+      padding: 0.4rem 0.72rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--surface-elevated);
       color: var(--text);
+      box-shadow: 0 1px 2px rgb(15 23 42 / 0.03);
       font: inherit;
       font-size: 0.9rem;
+      transition: border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+    }}
+    .control-select:focus-visible, .control-input:focus-visible {{
+      outline: none;
+      border-color: var(--tint);
+      box-shadow: 0 0 0 3px rgb(0 113 227 / 0.14);
+    }}
+    @media (hover: hover) and (pointer: fine) {{
+      .control-select:hover, .control-input:hover {{
+        border-color: rgb(15 23 42 / 0.22);
+      }}
     }}
 
     /* Tactile Cutoff Scrubber */
@@ -628,9 +633,47 @@ def generate_explorer_html(
     }}
     .apple-range {{
       inline-size: 100%;
-      accent-color: var(--tint);
+      block-size: 1.5rem;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
       cursor: pointer;
-      margin: 0.25rem 0;
+      margin: 0.2rem 0;
+    }}
+    .apple-range::-webkit-slider-runnable-track {{
+      block-size: 6px;
+      border-radius: 999px;
+      background: #e2e5ea;
+      box-shadow: inset 0 1px 2px rgb(15 23 42 / 0.08);
+    }}
+    .apple-range::-webkit-slider-thumb {{
+      -webkit-appearance: none;
+      appearance: none;
+      inline-size: 18px;
+      block-size: 18px;
+      margin-block-start: -6px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgb(15 23 42 / 0.14);
+      box-shadow: 0 1px 3px rgb(15 23 42 / 0.16), 0 0 0 2px rgb(0 113 227 / 0.12);
+      transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+    }}
+    .apple-range:active::-webkit-slider-thumb {{
+      transform: scale(1.08);
+      box-shadow: 0 2px 6px rgb(0 113 227 / 0.24), 0 0 0 4px rgb(0 113 227 / 0.16);
+    }}
+    .apple-range::-moz-range-track {{
+      block-size: 6px;
+      border-radius: 999px;
+      background: #e2e5ea;
+    }}
+    .apple-range::-moz-range-thumb {{
+      inline-size: 18px;
+      block-size: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgb(15 23 42 / 0.14);
+      box-shadow: 0 1px 3px rgb(15 23 42 / 0.16), 0 0 0 2px rgb(0 113 227 / 0.12);
     }}
     .tick-row {{
       display: flex;
@@ -703,9 +746,10 @@ def generate_explorer_html(
       }}
     }}
     .quick-pill[aria-pressed="true"] {{
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+      background: #ffffff;
+      color: var(--tint-ink);
+      border-color: rgb(0 113 227 / 0.36);
+      box-shadow: 0 0 0 1px rgb(0 113 227 / 0.12), 0 2px 6px -1px rgb(0 113 227 / 0.15);
     }}
 
     .switches-bar {{
@@ -727,11 +771,45 @@ def generate_explorer_html(
       cursor: pointer;
     }}
     input[type="checkbox"][switch] {{
-      accent-color: var(--tint);
-      inline-size: 2.3rem;
-      block-size: 1.35rem;
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      inline-size: 2.5rem;
+      block-size: 1.45rem;
       margin: 0;
+      border-radius: 999px;
+      background: #e2e5ea;
+      border: 1px solid rgb(15 23 42 / 0.08);
+      box-shadow: inset 0 1px 2px rgb(15 23 42 / 0.08);
       cursor: pointer;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+      flex-shrink: 0;
+    }}
+    input[type="checkbox"][switch]::after {{
+      content: "";
+      position: absolute;
+      inset-block-start: 2px;
+      inset-inline-start: 2px;
+      inline-size: calc(1.45rem - 6px);
+      block-size: calc(1.45rem - 6px);
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgb(15 23 42 / 0.2), 0 0 0 1px rgb(15 23 42 / 0.04);
+      transition: transform 180ms var(--ease-out);
+    }}
+    input[type="checkbox"][switch]:checked {{
+      background: var(--tint);
+      border-color: rgb(0 88 176 / 0.2);
+      box-shadow: none;
+    }}
+    input[type="checkbox"][switch]:checked::after {{
+      transform: translate3d(1.05rem, 0, 0);
+    }}
+    input[type="checkbox"][switch]:active::after {{
+      transform: scale(0.92);
+    }}
+    input[type="checkbox"][switch]:checked:active::after {{
+      transform: translate3d(1.05rem, 0, 0) scale(0.92);
     }}
 
     /* Root Support Card & Fingerprint */
@@ -742,8 +820,9 @@ def generate_explorer_html(
       margin-block-end: 0.9rem;
     }}
     .kpi {{
-      background: var(--surface-subtle);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
       border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgb(15 23 42 / 0.03);
       border-radius: var(--radius);
       padding: 0.85rem 0.95rem;
     }}
@@ -859,19 +938,19 @@ def generate_explorer_html(
       font-weight: 600;
       font-size: 0.84rem;
       color: var(--text-secondary);
-      background: var(--surface-subtle);
+      background: #fafbfc;
       border-block-end: 1px solid var(--border);
     }}
     thead {{
       position: sticky;
       inset-block-start: 0;
       z-index: 2;
-      background: var(--surface-subtle);
+      background: #f8fafc;
     }}
     th, td {{
       padding: 0.65rem 0.9rem;
       text-align: start;
-      border-block-end: 1px solid var(--border);
+      border-block-end: 1px solid rgb(15 23 42 / 0.06);
       vertical-align: middle;
     }}
     th {{
@@ -900,7 +979,7 @@ def generate_explorer_html(
     @media (hover: hover) and (pointer: fine) {{
       .dep-row:hover td,
       .dep-row:hover th {{
-        background: var(--tint-soft);
+        background: rgb(0 113 227 / 0.045);
       }}
       .dep-row:hover .row-inspect-btn {{
         text-decoration-color: var(--tint);
@@ -986,14 +1065,17 @@ def generate_explorer_html(
       position: fixed;
       inset: 0;
       background: var(--scrim);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 260ms var(--ease-out);
+      transition: opacity 180ms var(--ease-out);
       z-index: 200;
     }}
     .sheet-backdrop.open {{
       opacity: 1;
       pointer-events: auto;
+      transition: opacity 240ms var(--ease-out);
     }}
 
     .sheet {{
@@ -1070,27 +1152,38 @@ def generate_explorer_html(
       color: var(--text-muted);
     }}
 
-    /* Toast */
+    /* Toast (Sonner daylight card: pause on hover & hidden tab) */
     .toast {{
       position: fixed;
       inset-inline-end: 1.25rem;
       inset-block-end: 1.25rem;
       z-index: 300;
-      padding: 0.65rem 1rem;
-      border-radius: 999px;
-      background: var(--text);
-      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.05rem;
+      border-radius: var(--radius);
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
       font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 12px 30px -8px rgb(0 0 0 / 0.35);
+      box-shadow: var(--shadow-popover);
       transform: translate3d(0, calc(100% + 1.5rem), 0);
       opacity: 0;
       pointer-events: none;
-      transition: transform 380ms var(--ease-drawer), opacity 300ms ease;
+      transition: transform 360ms var(--ease-drawer), opacity 280ms ease;
     }}
     .toast.visible {{
       transform: translate3d(0, 0, 0);
       opacity: 1;
+      pointer-events: auto;
+    }}
+    .toast-icon {{
+      inline-size: 1rem;
+      block-size: 1rem;
+      color: var(--green);
+      flex-shrink: 0;
     }}
 
     .live-note {{
@@ -1338,7 +1431,13 @@ def generate_explorer_html(
     <div id="sheet-body" class="sheet-body"></div>
   </aside>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg class="toast-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" stroke-width="1.5"></circle>
+      <path d="M5.2 8.2l1.9 1.9 3.7-3.9"></path>
+    </svg>
+    <span id="toast-msg"></span>
+  </div>
 
   <script id="bear-data" type="application/json">{embedded_json}</script>
   <script>
@@ -1447,6 +1546,8 @@ def generate_explorer_html(
       const checkIcon = document.getElementById("check-icon");
       const copyLabel = document.getElementById("copy-label");
       const toastEl = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-msg");
+      let toastHovering = false;
 
       const rootStage = document.getElementById("root-stage");
       const rootKpis = document.getElementById("root-kpis");
@@ -1476,8 +1577,8 @@ def generate_explorer_html(
         while (node.firstChild) node.removeChild(node.firstChild);
       }}
 
-      function pulseRootStage() {{
-        if (reducedMotion.matches || !rootStage) return;
+      function pulseRootStage(shouldAnimate = true) {{
+        if (!shouldAnimate || reducedMotion.matches || !rootStage) return;
         rootStage.classList.add("is-swapping");
         void rootStage.offsetWidth;
         requestAnimationFrame(() => {{
@@ -1485,12 +1586,31 @@ def generate_explorer_html(
         }});
       }}
 
-      function showToast(msg) {{
-        toastEl.textContent = msg;
-        toastEl.classList.add("visible");
+      function scheduleToastHide() {{
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2400);
+        if (toastHovering || document.hidden) return;
+        toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2600);
       }}
+
+      function showToast(msg) {{
+        toastMsg.textContent = msg;
+        toastEl.classList.add("visible");
+        scheduleToastHide();
+      }}
+
+      toastEl.addEventListener("pointerenter", () => {{
+        toastHovering = true;
+        clearTimeout(toastTimer);
+      }});
+      toastEl.addEventListener("pointerleave", () => {{
+        toastHovering = false;
+        if (toastEl.classList.contains("visible")) scheduleToastHide();
+      }});
+      document.addEventListener("visibilitychange", () => {{
+        if (!toastEl.classList.contains("visible")) return;
+        if (document.hidden) clearTimeout(toastTimer);
+        else scheduleToastHide();
+      }});
 
       function attachSpringSegmentedControl(segEl, onSelect) {{
         const btns = Array.from(segEl.querySelectorAll(".seg-btn"));
@@ -1515,23 +1635,23 @@ def generate_explorer_html(
           }}
         }}
 
-        function activate(btn) {{
+        function activate(btn, shouldAnimate) {{
           if (!btn) return;
           const val = btn.dataset.val;
           if (btn.getAttribute("aria-pressed") === "true") return;
-          layoutThumb(val, true);
-          onSelect(val);
+          layoutThumb(val, shouldAnimate);
+          onSelect(val, shouldAnimate);
         }}
 
         segEl.addEventListener("pointerdown", (e) => {{
-          activate(e.target.closest(".seg-btn"));
+          activate(e.target.closest(".seg-btn"), true);
         }});
         segEl.addEventListener("keydown", (e) => {{
           if (e.key === "Enter" || e.key === " ") {{
             const btn = e.target.closest(".seg-btn");
             if (!btn) return;
             e.preventDefault();
-            activate(btn);
+            activate(btn, false);
           }}
         }});
         window.addEventListener("resize", () => {{
@@ -2061,56 +2181,76 @@ def generate_explorer_html(
           : "";
       }}
 
-      const syncEcoThumb = attachSpringSegmentedControl(ecoSeg, (val) => {{
+      const syncEcoThumb = attachSpringSegmentedControl(ecoSeg, (val, shouldAnimate) => {{
         activeEco = val;
+        if (!shouldAnimate) document.body.classList.add("is-scrubbing");
         populateRootsDropdown();
-        pulseRootStage();
+        pulseRootStage(shouldAnimate);
         refreshAll();
+        if (!shouldAnimate) {{
+          void sweepTbody.offsetWidth;
+          document.body.classList.remove("is-scrubbing");
+        }}
       }});
 
-      const syncDepthThumb = attachSpringSegmentedControl(depthSeg, (val) => {{
+      const syncDepthThumb = attachSpringSegmentedControl(depthSeg, (val, shouldAnimate) => {{
         activeDepth = val;
-        pulseRootStage();
+        if (!shouldAnimate) document.body.classList.add("is-scrubbing");
+        pulseRootStage(shouldAnimate);
         refreshAll();
+        if (!shouldAnimate) {{
+          void sweepTbody.offsetWidth;
+          document.body.classList.remove("is-scrubbing");
+        }}
       }});
 
       document.querySelectorAll(".quick-pill").forEach((btn) => {{
-        const pick = () => {{
+        const pick = (shouldAnimate) => {{
           const targetId = btn.dataset.root;
           const targetRoot = DATA.roots.find((r) => r.project_id === targetId);
           if (!targetRoot) return;
+          if (!shouldAnimate) document.body.classList.add("is-scrubbing");
           if (activeEco !== "ALL" && activeEco !== targetRoot.ecosystem) {{
             activeEco = "ALL";
-            syncEcoThumb("ALL", true);
+            syncEcoThumb("ALL", shouldAnimate);
             populateRootsDropdown();
           }}
           if (rootSelect.value !== targetId) {{
             rootSelect.value = targetId;
-            pulseRootStage();
+            pulseRootStage(shouldAnimate);
             refreshAll();
           }}
+          if (!shouldAnimate) {{
+            void sweepTbody.offsetWidth;
+            document.body.classList.remove("is-scrubbing");
+          }}
         }};
-        btn.addEventListener("pointerdown", pick);
+        btn.addEventListener("pointerdown", () => pick(true));
         btn.addEventListener("keydown", (e) => {{
           if (e.key === "Enter" || e.key === " ") {{
             e.preventDefault();
-            pick();
+            pick(false);
           }}
         }});
       }});
 
       document.querySelectorAll(".tick-btn").forEach((btn) => {{
-        const snap = () => {{
+        const snap = (shouldAnimate) => {{
           if (cutoffRange.value !== btn.dataset.cut) {{
+            if (!shouldAnimate) document.body.classList.add("is-scrubbing");
             cutoffRange.value = btn.dataset.cut;
             refreshAll();
+            if (!shouldAnimate) {{
+              void sweepTbody.offsetWidth;
+              document.body.classList.remove("is-scrubbing");
+            }}
           }}
         }};
-        btn.addEventListener("pointerdown", snap);
+        btn.addEventListener("pointerdown", () => snap(true));
         btn.addEventListener("keydown", (e) => {{
           if (e.key === "Enter" || e.key === " ") {{
             e.preventDefault();
-            snap();
+            snap(false);
           }}
         }});
       }});
