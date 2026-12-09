@@ -264,6 +264,7 @@ def main(argv: list[str] | None = None) -> int:
         docs_dir = args.cards_dir.parent
         export_one_page_visual_summary(aud, docs_dir, analysis=ana)
         sbom_dir = args.out / "sboms"
+        sbom_aud = None
         if sbom_dir.exists():
             sbom_aud = run_sbom_audit(args.dataset, sbom_dir, args.out)
             export_sbom_audit_report(sbom_aud, docs_dir / "SBOM_AND_GUAC_AUDIT.md")
@@ -272,6 +273,8 @@ def main(argv: list[str] | None = None) -> int:
             ana,
             aud,
             out_paths=(docs_dir / "explorer.html", docs_dir / "index.html"),
+            sbom_audit=sbom_aud,
+            cargo_audit_csv=args.out / "cargo_audit_50.csv",
         )
         headlines = _extract_headlines(ds, ana, aud)
         _print_headline_table(ds, ana, aud, headlines)

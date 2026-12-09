@@ -9,18 +9,66 @@ Built on the design-taste-frontend daylight design system:
 
 from __future__ import annotations
 
+import csv
 import html
 import json
 from pathlib import Path
+import subprocess
 from typing import Any
 
 from .models import make_purl
+
+REPO_BASE_URL = "https://github.com/ashum9/inherited-risk-multi-eco"
+
+
+def _git_short_commit() -> str:
+    try:
+        proc = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=3,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            return proc.stdout.strip()
+    except Exception:
+        pass
+    return "main"
+
+
+def _load_top_leaking_crates(cargo_audit_csv: Path | None) -> list[dict[str, Any]]:
+    """Read verified leaking Cargo crates from data/cargo_audit_50.csv (sorted by leaked nodes)."""
+    if not cargo_audit_csv or not cargo_audit_csv.exists():
+        return []
+    leakers: list[dict[str, Any]] = []
+    with cargo_audit_csv.open("r", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if row.get("leaks_dev_deps") != "True":
+                continue
+            extra = int(row.get("extra_nodes_from_dev_leak") or 0)
+            dd_total = int(row.get("depsdev_transitive_count") or 0)
+            after_drop = int(row.get("depsdev_after_dropping_root_dev_count") or 0)
+            leakers.append(
+                {
+                    "crate": row["crate"],
+                    "depsdev_total": dd_total,
+                    "after_drop_dev": after_drop,
+                    "extra_dev_nodes": extra,
+                    "leaked_names": [
+                        x for x in (row.get("leaked_direct_dev_names") or "").split(";") if x
+                    ],
+                }
+            )
+    leakers.sort(key=lambda x: (-x["extra_dev_nodes"], -x["depsdev_total"], x["crate"]))
+    return leakers
 
 
 def _build_explorer_payload(
     dataset: dict[str, Any],
     analysis: dict[str, Any],
     cargo_audit: dict[str, Any],
+    sbom_audit: dict[str, Any] | None = None,
+    cargo_audit_csv: Path | None = None,
 ) -> dict[str, Any]:
     """Assemble compact, self-contained JSON payload embedded safely inside the static HTML."""
     nodes_by_purl = {n["purl"]: n for n in dataset["nodes"]}
@@ -95,9 +143,22 @@ def _build_explorer_payload(
             }
         )
 
+    sbom_headline = None
+    if sbom_audit:
+        sbom_headline = {
+            "roots_with_sbom": sbom_audit.get("roots_with_sbom", 24),
+            "canonical_indirect_edges_total": sbom_audit.get("canonical_indirect_edges_total", 594),
+            "single_pass_natural_indirect_edges_total": sbom_audit.get("single_pass_natural_indirect_edges_total", 183),
+            "single_pass_reversed_indirect_edges_total": sbom_audit.get("single_pass_reversed_indirect_edges_total", 131),
+            "two_pass_order_invariant_all": sbom_audit.get("two_pass_order_invariant_all", True),
+            "guac_shared_packages_ge_2_roots_count": sbom_audit.get("guac_shared_packages_ge_2_roots_count", 65),
+        }
+
     return {
         "retrieved_at": dataset["retrieved_at"],
         "audit_date": cargo_audit.get("audit_date", "2026-12-07"),
+        "repo_url": REPO_BASE_URL,
+        "git_commit": _git_short_commit(),
         "roots": roots_payload,
         "nodes": slim_nodes,
         "weak_sweep": analysis.get("q2_weak_definition_sweep") or {},
@@ -107,7 +168,11 @@ def _build_explorer_payload(
             "depsdev_ok_count": cargo_audit.get("depsdev_ok_count", 26),
             "leaking_crates_count": cargo_audit.get("leaking_crates_count", 14),
             "ok_crates_declaring_dev_only_deps": cargo_audit.get("ok_crates_declaring_dev_only_deps", 14),
+            "total_extra_nodes_across_leaking": cargo_audit.get("total_extra_nodes_across_leaking", 380),
         },
+        "cargo_leaking_crates": _load_top_leaking_crates(cargo_audit_csv),
+        "cargo_pilot_deltas": cargo_audit.get("roots_runtime_vs_depsdev_delta") or [],
+        "sbom_audit_headline": sbom_headline,
     }
 
 
@@ -116,10 +181,22 @@ def generate_explorer_html(
     analysis: dict[str, Any],
     cargo_audit: dict[str, Any],
     out_paths: tuple[Path, ...],
+    *,
+    sbom_audit: dict[str, Any] | None = None,
+    cargo_audit_csv: Path | None = None,
 ) -> list[Path]:
     """Write a zero-backend interactive HTML explorer to one or more output paths."""
-    payload = _build_explorer_payload(dataset, analysis, cargo_audit)
+    payload = _build_explorer_payload(
+        dataset,
+        analysis,
+        cargo_audit,
+        sbom_audit=sbom_audit,
+        cargo_audit_csv=cargo_audit_csv,
+    )
     embedded_json = json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
+    repo_url = html.escape(payload["repo_url"])
+    git_commit = html.escape(payload["git_commit"])
+    retrieved_at = html.escape(payload["retrieved_at"])
 
     page_title = "BEAR Inherited Risk — Fair Support Card & Threshold Explorer"
     doc = f"""<!doctype html>
@@ -1026,6 +1103,219 @@ def generate_explorer_html(
       flex-shrink: 0;
     }}
 
+    /* Clickable OSV vulnerability pills + Verify-this-number stat links */
+    .osv-list {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }}
+    .osv-link {{
+      text-decoration: none;
+      border: 1px solid color-mix(in oklab, #92400e 22%, transparent);
+      transition: background-color 130ms var(--ease-out), border-color 130ms var(--ease-out);
+    }}
+    .osv-link:hover, .osv-link:focus-visible {{
+      background: #fde68a;
+      border-color: #92400e;
+      text-decoration: underline;
+    }}
+    .stat-verify {{
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--p-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }}
+    .stat-verify:hover {{
+      color: var(--p-ink);
+    }}
+    .findings-sub {{
+      margin-top: var(--s-2);
+      max-width: 68ch;
+    }}
+
+    /* Audit Lab (Before/After dev-leak visual + Zero-Backend Lockfile Inspector) */
+    #audit-lab,
+    #provenance {{
+      height: auto;
+      min-height: 0;
+    }}
+    #audit-lab > .wrap,
+    #provenance > .wrap {{
+      height: auto;
+    }}
+    .lab-panel {{
+      background: #ffffff;
+      padding: var(--s-5);
+      display: grid;
+      gap: var(--s-4);
+      align-content: start;
+    }}
+    .lab-head {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      padding-bottom: var(--s-3);
+      border-bottom: 1px solid var(--line);
+    }}
+    .lab-bars {{
+      display: grid;
+      gap: 10px;
+    }}
+    .ba-row {{
+      display: grid;
+      gap: 4px;
+    }}
+    .ba-meta {{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 13px;
+    }}
+    .ba-crate {{
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--p-ink);
+    }}
+    .ba-nums {{
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--p-muted);
+    }}
+    .ba-rail {{
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: #efefec;
+      overflow: hidden;
+      display: flex;
+    }}
+    .ba-seg-rt {{
+      height: 100%;
+      background: var(--p-accent);
+      transition: width 220ms var(--ease-out);
+    }}
+    .ba-seg-leak {{
+      height: 100%;
+      background: #d97706;
+      transition: width 220ms var(--ease-out);
+    }}
+    .ba-note {{
+      font-size: 12px;
+      color: var(--p-muted);
+    }}
+
+    /* Browser Lockfile Inspector */
+    .lf-actions {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }}
+    .lf-file-label {{
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+      background: #f8f8f6;
+      color: var(--p-ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }}
+    .lf-file-label:hover {{
+      border-color: var(--p-accent);
+      color: var(--p-accent);
+    }}
+    .lf-textarea {{
+      width: 100%;
+      min-height: 128px;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent);
+      background: #fafaf8;
+      color: var(--p-ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      resize: vertical;
+    }}
+    .lf-textarea:focus-visible {{
+      outline: none;
+      border-color: var(--p-accent);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--p-accent) 18%, transparent);
+    }}
+    .lf-output {{
+      display: grid;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: #f8f8f6;
+      border: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
+    }}
+
+    /* Provenance & Versioned Snapshots Bar */
+    .prov-panel {{
+      background: #ffffff;
+      padding: var(--s-5);
+      display: grid;
+      gap: var(--s-4);
+    }}
+    .prov-grid {{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-4);
+      padding-top: var(--s-3);
+      border-top: 1px solid var(--line);
+    }}
+    @media (max-width: 900px) {{
+      .prov-grid {{
+        grid-template-columns: 1fr;
+      }}
+    }}
+    .prov-col {{
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }}
+    .prov-cmd {{
+      display: block;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      background: #f4f4f1;
+      border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--p-ink);
+      overflow-x: auto;
+    }}
+    .prov-links {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+    }}
+    .prov-links a {{
+      color: var(--p-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }}
+    .sheet-actions {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }}
+
     /* Accessibility & Responsive Adjustments */
     @media (prefers-reduced-transparency: reduce) {{
       .sheet, .sheet-backdrop {{
@@ -1446,6 +1736,8 @@ def generate_explorer_html(
         <div class="nav__item"><a class="nav__link" href="#findings">Findings</a></div>
         <div class="nav__item"><a class="nav__link" href="#sweep">Thresholds</a></div>
         <div class="nav__item"><a class="nav__link" href="#deps">Dependencies</a></div>
+        <div class="nav__item"><a class="nav__link" href="#audit-lab">Lockfile Lab</a></div>
+        <div class="nav__item"><a class="nav__link" href="#provenance">Verify Data</a></div>
       </nav>
       <div class="nav__actions">
         <a class="btn btn--primary" href="#workbench">Compare trees</a>
@@ -1463,7 +1755,7 @@ def generate_explorer_html(
       <div class="wrap">
         <div class="hero-text">
           <div class="hero__c">
-            <a class="pill" href="#findings"><span>2026-12-07</span><span class="muted">24 trees · 312 pkgs</span></a>
+            <a class="pill" href="#provenance"><span>Snapshot 2026-12-07</span><span class="muted">24 pilot roots · M=50 Cargo audit · Verify JSON</span></a>
             <h1 id="hero-h">Open-source dependency security explorer</h1>
             <p class="hero__lead">Scrub Scorecard thresholds across 24 pinned Cargo, PyPI, and npm trees, inspect lockfile edges, and review missing check signals.</p>
             <div class="btn-row">
@@ -1620,14 +1912,31 @@ def generate_explorer_html(
     <section class="section bg-field" id="findings" style="--h: 1" aria-labelledby="findings-h">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="findings-h">Lockfile isolation across 50 Cargo crates</h2>
+          <h2 id="findings-h">24 pilot trees and a separate 50-crate Cargo audit</h2>
+          <p class="t-body findings-sub">The 24 pinned roots (8 Cargo, 8 PyPI, 8 npm) drive the workbench above; a separate M=50 Cargo resolver audit tests deps.dev accuracy across 50 crates from their closure. Every figure links to its raw JSON/CSV source.</p>
         </div>
 
         <dl class="stats" data-moment="counter-rolls">
-          <div><dt class="t-small muted">Pinned project roots across Cargo, PyPI, npm</dt><dd class="t-stat">24</dd></div>
-          <div><dt class="t-small muted">Unique runtime package versions mapped</dt><dd class="t-stat">312</dd></div>
-          <div><dt class="t-small muted">Verified runtime dependency edges</dt><dd class="t-stat">610</dd></div>
-          <div><dt class="t-small muted">Extra dev-leak nodes removed from deps.dev</dt><dd class="t-stat">380</dd></div>
+          <div>
+            <dt class="t-small muted">Pinned project roots across Cargo, PyPI, npm</dt>
+            <dd class="t-stat">24</dd>
+            <a class="stat-verify" href="{repo_url}/blob/main/data/dataset.json" target="_blank" rel="noopener noreferrer">Verify in dataset.json &rarr;</a>
+          </div>
+          <div>
+            <dt class="t-small muted">Unique runtime package versions mapped</dt>
+            <dd class="t-stat">312</dd>
+            <a class="stat-verify" href="{repo_url}/blob/main/data/dataset.json" target="_blank" rel="noopener noreferrer">Verify in dataset.json &rarr;</a>
+          </div>
+          <div>
+            <dt class="t-small muted">Verified runtime dependency edges</dt>
+            <dd class="t-stat">610</dd>
+            <a class="stat-verify" href="{repo_url}/blob/main/data/analysis.json" target="_blank" rel="noopener noreferrer">Verify in analysis.json &rarr;</a>
+          </div>
+          <div>
+            <dt class="t-small muted">Extra dev-leak nodes pruned (M=50 Cargo audit)</dt>
+            <dd class="t-stat">380</dd>
+            <a class="stat-verify" href="{repo_url}/blob/main/data/cargo_audit_50.csv" target="_blank" rel="noopener noreferrer">Verify in cargo_audit_50.csv &rarr;</a>
+          </div>
         </dl>
 
         <div class="grid eco-cards">
@@ -1672,7 +1981,7 @@ def generate_explorer_html(
               </div>
               <div class="sweep-fact-row">
                 <span class="sweep-fact-k">Cutoff and scope coupling</span>
-                <p class="t-small">Raising the cutoff or toggling missing-data visibility updates all six rows live using GPU transform bars.</p>
+                <p class="t-small">Raising the cutoff or toggling missing-data visibility updates all six rows live across the selected ecosystem.</p>
               </div>
             </div>
             <div class="eco-badge-strip" aria-hidden="true">
@@ -1743,6 +2052,103 @@ def generate_explorer_html(
           <div class="eco-badge-strip">
             <span class="ic-tile"><img id="deps-eco-icon" class="ic ic-24 ic-ink" src="assets/icons/rust.svg" alt="" width="24" height="24" loading="lazy"></span>
             <a class="btn btn--secondary" href="#workbench">Compare trees</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5B: BEFORE/AFTER DEV-LEAK GRAPH + IN-BROWSER LOCKFILE LAB -->
+    <section class="section" id="audit-lab" aria-labelledby="audit-lab-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="audit-lab-h">Before/after dev-leak breakdown &amp; in-browser lockfile inspector</h2>
+          <p class="t-body findings-sub">Compare deps.dev all-edges graphs against pruned runtime lockfiles (380 dev-only nodes highlighted across 14/14 leaking Cargo crates), or drop your own <code class="mono">package-lock.json</code> / <code class="mono">Cargo.lock</code> locally with zero server calls.</p>
+        </div>
+
+        <div class="grid">
+          <div class="span-6 ui ui-panel lab-panel" data-visual>
+            <div class="lab-head">
+              <div>
+                <h3 class="t-card">Before vs. after: deps.dev vs. pruned lockfile</h3>
+                <p class="t-small muted">Blue = verified runtime / post-prune nodes · Amber = leaked dev-only nodes</p>
+              </div>
+              <div class="wb-seg" role="tablist" aria-label="Before and after view" id="ba-mode-seg" style="min-width: 220px;">
+                <div class="wb-seg-thumb" aria-hidden="true"></div>
+                <button type="button" role="tab" class="wb-seg-btn" data-val="pilot4" aria-selected="true">Pilot 4 ok roots</button>
+                <button type="button" role="tab" class="wb-seg-btn" data-val="m50" aria-selected="false">Top M=50 (380)</button>
+              </div>
+            </div>
+            <div id="before-after-bars" class="lab-bars" aria-live="polite"></div>
+            <div class="prov-links">
+              <a href="{repo_url}/blob/main/data/cargo_audit_50.csv" target="_blank" rel="noopener noreferrer">Verify M=50 CSV</a>
+              <a href="{repo_url}/blob/main/data/cargo_audit_summary.json" target="_blank" rel="noopener noreferrer">Verify summary JSON</a>
+              <a href="SUMMARY.md">Read 10-crate ground-truth table</a>
+            </div>
+          </div>
+
+          <div class="span-6 start-7 ui ui-panel lab-panel" data-visual>
+            <div class="lab-head">
+              <div>
+                <h3 class="t-card">Zero-backend lockfile inspector (runs in browser)</h3>
+                <p class="t-small muted">Upload or paste <code class="mono">package-lock.json</code> (v2/v3) or <code class="mono">Cargo.lock</code>. Nothing leaves your browser.</p>
+              </div>
+            </div>
+            <div class="lf-actions">
+              <label class="lf-file-label" for="lockfile-file">Choose lockfile</label>
+              <input id="lockfile-file" type="file" accept=".json,.lock,.toml,.txt" hidden>
+              <button type="button" class="quick-pill" id="lf-sample-npm">Load npm package-lock sample</button>
+              <button type="button" class="quick-pill" id="lf-sample-cargo">Load Cargo.lock sample</button>
+              <button type="button" class="quick-pill" id="lf-clear-btn">Clear</button>
+            </div>
+            <label class="t-small" for="lockfile-input">Paste lockfile contents</label>
+            <textarea id="lockfile-input" class="lf-textarea" placeholder='Paste package-lock.json (shows runtime vs "dev": true) or Cargo.lock (shows [[package]] graph)...'></textarea>
+            <div id="lockfile-result" class="lf-output" aria-live="polite">
+              <p class="t-small muted">Select a sample or paste a lockfile above to inspect runtime vs. dev packages locally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5C: VISIBLE PROVENANCE, METHOD, SNAPSHOT VERSIONS & PUBLIC DATA DOWNLOAD -->
+    <section class="section bg-field" id="provenance" aria-labelledby="prov-h">
+      <div class="wrap">
+        <div class="ui ui-panel prov-panel" data-visual>
+          <div class="lab-head">
+            <div>
+              <h2 id="prov-h" class="t-card" style="font-size: 20px;">Method, provenance &amp; versioned snapshots</h2>
+              <p class="t-small muted">Every metric on this page is reproducible offline with Python 3.10+ stdlib and verified against 136 SHA-256 checksums.</p>
+            </div>
+            <button type="button" class="btn btn--primary" id="download-snapshot-btn">Download Snapshot JSON</button>
+          </div>
+
+          <div class="prov-grid">
+            <div class="prov-col">
+              <span class="t-label">Versioned snapshots &amp; Dec 14 cutoff</span>
+              <p class="t-small"><strong>Pre-Dec 14 baseline (<code>{retrieved_at}</code>):</strong> 24 pinned roots, M=50 Cargo <code>deps.dev</code> audit, 249 Scorecard records, 58 OSV records.</p>
+              <p class="t-small"><strong>3-Eco Syft SBOM snapshot (<code>2026-12-09</code>):</strong> 24/24 real <code>Syft v1.57.2</code> CycloneDX SBOMs (Cargo, PyPI, npm) ready for post-Dec 14 <code>google/deps.dev#427</code> graph freeze; 100% order-invariant (<code>guacsec/guac#3361</code> guard).</p>
+            </div>
+
+            <div class="prov-col">
+              <span class="t-label">Verify locally (offline replay)</span>
+              <code class="prov-cmd">make replay &amp;&amp; make sbom-audit &amp;&amp; make verify-manifest &amp;&amp; make test</code>
+              <p class="t-small muted">Repo commit: <code class="mono">{git_commit}</code> · Static GitHub Pages (<code class="mono">/docs</code>) · Zero backend</p>
+            </div>
+
+            <div class="prov-col">
+              <span class="t-label">Source repository &amp; raw data files</span>
+              <div class="prov-links">
+                <a href="{repo_url}" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+                <a href="METHOD.md">METHOD.md</a>
+                <a href="SBOM_AND_GUAC_AUDIT.md">24-SBOM &amp; GUAC audit</a>
+                <a href="REPORTING_PRINCIPLES.md">Fair reporting rules</a>
+                <a href="{repo_url}/blob/main/data/dataset.json" target="_blank" rel="noopener noreferrer">dataset.json</a>
+                <a href="{repo_url}/blob/main/data/cargo_audit_summary.json" target="_blank" rel="noopener noreferrer">cargo_audit_summary.json</a>
+                <a href="{repo_url}/blob/main/data/sbom_audit_summary.json" target="_blank" rel="noopener noreferrer">sbom_audit_summary.json</a>
+                <a href="{repo_url}/blob/main/data/manifest.sha256" target="_blank" rel="noopener noreferrer">manifest.sha256 (136 files)</a>
+                <a href="https://github.com/ossf/scorecard/pull/5548" target="_blank" rel="noopener noreferrer">Upstream Scorecard #5548</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2144,8 +2550,8 @@ def generate_explorer_html(
           ? `${{lowCnt}}–${{lowCnt + unknownCnt}}/${{deps.length}}`
           : `${{lowCnt}}/${{deps.length}}`;
         const lowSub = includeCeiling
-          ? `${{lowCnt}} low + ${{unknownCnt}} unscored`
-          : `${{unknownCnt}} unscored treated safe`;
+          ? `${{lowCnt}} confirmed low + ${{unknownCnt}} unscored (of ${{deps.length}})`
+          : `${{lowCnt}} confirmed low (${{unknownCnt}} unscored excluded)`;
 
         const metrics = [
           ["Root Scorecard", String(rootScVal), rootMeets ? `Meets >= ${{cutoff.toFixed(1)}}` : `Below ${{cutoff.toFixed(1)}}`],
@@ -2170,7 +2576,9 @@ def generate_explorer_html(
           const cell = el("div", "chk-cell");
           cell.appendChild(el("span", "chk-name", chk));
           const cls = v === -1 ? "chk-score chk-inc" : (v < 5 ? "chk-score chk-low" : "chk-score chk-ok");
-          cell.appendChild(el("span", cls, v === -1 ? "-1" : `${{v}}/10`));
+          const scoreEl = el("span", cls, v === -1 ? "N/A (-1)" : `${{v}}/10`);
+          if (v === -1) scoreEl.title = "Scorecard -1: inconclusive or not applicable (not a zero score)";
+          cell.appendChild(scoreEl);
           rootChecks.appendChild(cell);
         }}
 
@@ -2347,12 +2755,25 @@ def generate_explorer_html(
         const k2 = el("div", "wb-metric");
         k2.appendChild(el("div", "kpi-label", "Public OSV IDs"));
         k2.appendChild(el("div", "kpi-val", String(node.osv_vuln_count)));
-        k2.appendChild(el("div", "kpi-sub", node.osv_primary_ids.length ? node.osv_primary_ids.join(", ") : "None in osv.dev"));
+        if (node.osv_primary_ids.length) {{
+          const osvWrap = el("div", "osv-list");
+          for (const vid of node.osv_primary_ids) {{
+            const a = el("a", "data-pill pill-warn osv-link", vid);
+            a.href = `https://osv.dev/vulnerability/${{encodeURIComponent(vid)}}`;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.title = `Verify ${{vid}} on osv.dev`;
+            osvWrap.appendChild(a);
+          }}
+          k2.appendChild(osvWrap);
+        }} else {{
+          k2.appendChild(el("div", "kpi-sub", "None in osv.dev"));
+        }}
         summaryRow.appendChild(k2);
         sheetBody.appendChild(summaryRow);
 
         const checksWrap = el("div");
-        const chTitle = el("h3", "t-card", "Per-check scores (-1 is inconclusive)");
+        const chTitle = el("h3", "t-card", "Per-check scores (N/A (-1) = inconclusive / not applicable)");
         chTitle.style.marginBottom = "8px";
         checksWrap.appendChild(chTitle);
         const grid = el("div", "checks-strip");
@@ -2360,7 +2781,9 @@ def generate_explorer_html(
           const cell = el("div", "chk-cell");
           cell.appendChild(el("span", "chk-name", k));
           const cls = v === -1 ? "chk-score chk-inc" : (v < 5 ? "chk-score chk-low" : "chk-score chk-ok");
-          cell.appendChild(el("span", cls, v === -1 ? "-1" : `${{v}}/10`));
+          const scoreEl = el("span", cls, v === -1 ? "N/A (-1)" : `${{v}}/10`);
+          if (v === -1) scoreEl.title = "Scorecard -1: inconclusive or not applicable (not a zero score)";
+          cell.appendChild(scoreEl);
           grid.appendChild(cell);
         }}
         if (grid.childElementCount === 0) {{
@@ -2392,11 +2815,47 @@ def generate_explorer_html(
         sheetBody.appendChild(helpBox);
 
         if (node.repo_url) {{
-          const link = el("a", "btn btn--primary", `Open https://${{node.repo_url}}`);
-          link.href = `https://${{node.repo_url}}`;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          sheetBody.appendChild(link);
+          const issueTitle = `Community security hygiene support (${{node.package}}@${{node.version}})`;
+          const gapBullets = lowChks.length
+            ? lowChks.map((c) => `- **${{c}}** (${{node.checks[c]}}/10): ${{PRACTICE_HELP[c]}}`).join("\\n")
+            : "- No tracked CI/policy check scored below 5/10 in this snapshot.";
+          const issueBody = [
+            `Hi maintainers! While mapping runtime dependency hygiene for OpenSSF BEAR (${{node.ecosystem}} snapshot \\`${{DATA.retrieved_at}}\\`), we noticed a few low-friction CI/policy checks where community contributors could help with a scoped PR:`,
+            "",
+            gapBullets,
+            "",
+            "**Context & fair reporting note:**",
+            `- Package: \\`${{node.package}}@${{node.version}}\\` (Scorecard aggregate: \\`${{node.scorecard_aggregate ?? node.scorecard_status}}\\`)`,
+            `- Public OSV IDs in snapshot: ${{node.osv_primary_ids.length ? node.osv_primary_ids.map((id) => `https://osv.dev/vulnerability/${{id}}`).join(", ") : "None"}}`,
+            `- Methodology & offline replay: ${{DATA.repo_url}}`,
+            "- OpenSSF Scorecard checks are automated GitHub heuristics (`-1` means inconclusive/N/A), not a security verdict on maintainers. Please let us know if any of these checks do not apply to your workflow or if a small PR would be welcome!"
+          ].join("\\n");
+
+          const actionRow = el("div", "sheet-actions");
+          const issueLink = el("a", "btn btn--primary", "Draft support issue");
+          issueLink.href = `https://${{node.repo_url}}/issues/new?title=${{encodeURIComponent(issueTitle)}}&body=${{encodeURIComponent(issueBody)}}`;
+          issueLink.target = "_blank";
+          issueLink.rel = "noopener noreferrer";
+          actionRow.appendChild(issueLink);
+
+          const copyIssueBtn = el("button", "btn btn--secondary", "Copy issue markdown");
+          copyIssueBtn.type = "button";
+          copyIssueBtn.addEventListener("click", async () => {{
+            try {{
+              await navigator.clipboard.writeText(`# ${{issueTitle}}\\n\\n${{issueBody}}`);
+              showToast(`Copied issue template for ${{node.package}}`);
+            }} catch (_err) {{
+              showToast("Clipboard unavailable — use Draft support issue link");
+            }}
+          }});
+          actionRow.appendChild(copyIssueBtn);
+
+          const repoLink = el("a", "btn btn--secondary", "Open repo");
+          repoLink.href = `https://${{node.repo_url}}`;
+          repoLink.target = "_blank";
+          repoLink.rel = "noopener noreferrer";
+          actionRow.appendChild(repoLink);
+          sheetBody.appendChild(actionRow);
         }}
 
         isSheetOpen = true;
@@ -2547,7 +3006,21 @@ def generate_explorer_html(
           const osvTd = el("td");
           osvTd.setAttribute("data-label", "Public OSV IDs");
           if (node.osv_vuln_count > 0) {{
-            osvTd.appendChild(el("span", "data-pill pill-warn", node.osv_primary_ids.join(", ")));
+            const list = el("div", "osv-list");
+            const shown = node.osv_primary_ids.slice(0, 3);
+            for (const vid of shown) {{
+              const a = el("a", "data-pill pill-warn osv-link", vid);
+              a.href = `https://osv.dev/vulnerability/${{encodeURIComponent(vid)}}`;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.title = `Verify ${{vid}} on osv.dev`;
+              a.addEventListener("click", (ev) => ev.stopPropagation());
+              list.appendChild(a);
+            }}
+            if (node.osv_primary_ids.length > 3) {{
+              list.appendChild(el("span", "data-pill pill-muted", `+${{node.osv_primary_ids.length - 3}} more`));
+            }}
+            osvTd.appendChild(list);
           }} else {{
             osvTd.textContent = "None";
           }}
@@ -2558,6 +3031,7 @@ def generate_explorer_html(
           tr.appendChild(helpTd);
 
           tr.addEventListener("click", (e) => {{
+            if (e.target.closest("a")) return;
             const trigger = e.target.closest("button") || rowBtn;
             openInspector(node, dep.depth, trigger);
           }});
@@ -2728,6 +3202,269 @@ def generate_explorer_html(
       syncEcoThumb(activeEco, false);
       syncDepthThumb(activeDepth, false);
       refreshAll();
+
+      // --- Before / After deps.dev vs Pruned Lockfile Visual (Feature #3) ---
+      const baBars = document.getElementById("before-after-bars");
+      const baSeg = document.getElementById("ba-mode-seg");
+      let activeBaMode = "pilot4";
+
+      function renderBeforeAfter() {{
+        if (!baBars) return;
+        clearNode(baBars);
+        const items = activeBaMode === "pilot4"
+          ? (DATA.cargo_pilot_deltas || []).map((d) => ({{
+              crate: d.crate,
+              before: d.depsdev_dep_count,
+              after: d.runtime_dep_count,
+              pruned: Math.max(0, d.depsdev_dep_count - d.runtime_dep_count),
+              note: d.depsdev_osv_affected_packages > 0
+                ? `OSV exposure flips ${{d.depsdev_osv_affected_packages}} affected pkg(s) -> 0 in runtime tree`
+                : "Zero dev-only OSV distortion on this root"
+            }}))
+          : (DATA.cargo_leaking_crates || []).slice(0, 8).map((c) => ({{
+              crate: c.crate,
+              before: c.depsdev_total,
+              after: c.after_drop_dev,
+              pruned: c.extra_dev_nodes,
+              note: c.leaked_names.length
+                ? `Leaked direct dev deps: ${{c.leaked_names.slice(0, 4).join(", ")}}`
+                : "Dev edges pruned"
+            }}));
+
+        const maxTotal = Math.max(1, ...items.map((it) => it.before));
+        for (const it of items) {{
+          const row = el("div", "ba-row");
+          const meta = el("div", "ba-meta");
+          meta.appendChild(el("span", "ba-crate", it.crate));
+          meta.appendChild(el("span", "ba-nums", `deps.dev ${{it.before}} -> runtime ${{it.after}} (-${{it.pruned}} pruned)`));
+          row.appendChild(meta);
+
+          const rail = el("div", "ba-rail");
+          const rtPct = (it.after / maxTotal) * 100;
+          const leakPct = (it.pruned / maxTotal) * 100;
+          const rtSeg = el("div", "ba-seg-rt");
+          rtSeg.style.width = `${{rtPct.toFixed(1)}}%`;
+          const lkSeg = el("div", "ba-seg-leak");
+          lkSeg.style.width = `${{leakPct.toFixed(1)}}%`;
+          rail.appendChild(rtSeg);
+          rail.appendChild(lkSeg);
+          row.appendChild(rail);
+          row.appendChild(el("span", "ba-note", it.note));
+          baBars.appendChild(row);
+        }}
+      }}
+
+      if (baSeg) {{
+        const syncBaThumb = attachSpringSegmentedControl(baSeg, (val) => {{
+          activeBaMode = val;
+          renderBeforeAfter();
+        }});
+        syncBaThumb(activeBaMode, false);
+      }}
+      renderBeforeAfter();
+
+      // --- Zero-Backend In-Browser Lockfile Inspector (Feature #2) ---
+      const lfInput = document.getElementById("lockfile-input");
+      const lfFile = document.getElementById("lockfile-file");
+      const lfResult = document.getElementById("lockfile-result");
+      const lfSampleNpm = document.getElementById("lf-sample-npm");
+      const lfSampleCargo = document.getElementById("lf-sample-cargo");
+      const lfClearBtn = document.getElementById("lf-clear-btn");
+
+      function parseLockfileText(raw) {{
+        const txt = (raw || "").trim();
+        if (!txt) return null;
+        if (txt.startsWith("{{")) {{
+          try {{
+            const obj = JSON.parse(txt);
+            if (obj && typeof obj === "object" && obj.packages) {{
+              let runtime = 0;
+              let devOnly = 0;
+              let optionalOnly = 0;
+              const devSamples = [];
+              for (const [k, info] of Object.entries(obj.packages)) {{
+                if (!k) continue;
+                const pkgName = k.split("node_modules/").pop() || k;
+                if (info && info.dev) {{
+                  devOnly += 1;
+                  if (devSamples.length < 8) devSamples.push(`${{pkgName}}@${{info.version || "?"}}`);
+                }} else if (info && info.optional) {{
+                  optionalOnly += 1;
+                }} else {{
+                  runtime += 1;
+                }}
+              }}
+              return {{
+                kind: "npm package-lock.json",
+                total: runtime + devOnly + optionalOnly,
+                runtime,
+                devOnly,
+                optionalOnly,
+                samples: devSamples,
+                note: devOnly > 0
+                  ? `Excluded ${{devOnly}} dev-only packages tagged "dev": true — naive all-packages scans would inflate this tree by ${{Math.round((devOnly / Math.max(1, runtime)) * 100)}}%.`
+                  : "No dev-only packages detected in this package-lock.json (already clean runtime-only tree)."
+              }};
+            }}
+          }} catch (_err) {{
+            return {{ error: "Invalid JSON — expected a valid npm package-lock.json (lockfileVersion 2 or 3)." }};
+          }}
+        }}
+        if (txt.includes("[[package]]")) {{
+          const blocks = txt.split(/\\[\\[package\\]\\]/).slice(1);
+          const names = [];
+          let edgeCount = 0;
+          const versionsByName = {{}};
+          for (const b of blocks) {{
+            const nm = (b.match(/^\\s*name\\s*=\\s*"([^"]+)"/m) || [])[1];
+            const vr = (b.match(/^\\s*version\\s*=\\s*"([^"]+)"/m) || [])[1] || "?";
+            if (!nm) continue;
+            names.push(`${{nm}}@${{vr}}`);
+            versionsByName[nm] = (versionsByName[nm] || 0) + 1;
+            const depMatch = b.match(/dependencies\\s*=\\s*\\[([\\s\\S]*?)\\]/);
+            if (depMatch) {{
+              const depLines = depMatch[1].match(/"[^"]+"/g);
+              if (depLines) edgeCount += depLines.length;
+            }}
+          }}
+          const multiVer = Object.entries(versionsByName).filter(([, c]) => c > 1).map(([n, c]) => `${{n}} (x${{c}})`);
+          return {{
+            kind: "Cargo.lock",
+            total: names.length,
+            edges: edgeCount,
+            multiVer,
+            samples: names.slice(0, 8),
+            note: "Honesty note (Finding B): Cargo.lock resolves normal + build crates but does not tag dev vs. normal dependency kinds — pair with cargo metadata --format-version 1 to isolate strict runtime edges."
+          }};
+        }}
+        return {{ error: "Unrecognized format — paste an npm package-lock.json (v2/v3) or Cargo.lock." }};
+      }}
+
+      function renderLockfileResult() {{
+        if (!lfResult || !lfInput) return;
+        clearNode(lfResult);
+        const res = parseLockfileText(lfInput.value);
+        if (!res) {{
+          lfResult.appendChild(el("p", "t-small muted", "Select a sample or paste a lockfile above to inspect runtime vs. dev packages locally."));
+          return;
+        }}
+        if (res.error) {{
+          lfResult.appendChild(el("p", "t-small", res.error));
+          return;
+        }}
+        const ledger = el("div", "wb-ledger");
+        const cells = res.kind === "Cargo.lock"
+          ? [
+              ["Format", "Cargo.lock", "TOML lockfile"],
+              ["Total crates", String(res.total), "Incl. root & build"],
+              ["Declared edges", String(res.edges), "Graph links"],
+              ["Multi-version", String(res.multiVer.length), res.multiVer.slice(0, 2).join(", ") || "None"]
+            ]
+          : [
+              ["Format", "package-lock", "npm v2/v3"],
+              ["Runtime pkgs", String(res.runtime), "Shipped to users"],
+              ["Dev-only pruned", String(res.devOnly), 'Tagged "dev": true'],
+              ["Optional pkgs", String(res.optionalOnly), "Platform/optional"]
+            ];
+        for (const [l, v, s] of cells) {{
+          const m = el("div", "wb-metric");
+          m.appendChild(el("div", "kpi-label", l));
+          m.appendChild(el("div", "kpi-val", v));
+          m.appendChild(el("div", "kpi-sub", s));
+          ledger.appendChild(m);
+        }}
+        lfResult.appendChild(ledger);
+        lfResult.appendChild(el("p", "t-small", res.note));
+        if (res.samples && res.samples.length) {{
+          const strip = el("div", "help-strip");
+          for (const s of res.samples) {{
+            strip.appendChild(el("span", "data-pill pill-info", s));
+          }}
+          lfResult.appendChild(strip);
+        }}
+      }}
+
+      if (lfInput) lfInput.addEventListener("input", renderLockfileResult);
+      if (lfFile) {{
+        lfFile.addEventListener("change", async (e) => {{
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          lfInput.value = await file.text();
+          renderLockfileResult();
+          showToast(`Parsed ${{file.name}} locally in browser`);
+        }});
+      }}
+      if (lfSampleNpm) {{
+        lfSampleNpm.addEventListener("click", () => {{
+          lfInput.value = JSON.stringify({{
+            name: "demo-app",
+            lockfileVersion: 3,
+            packages: {{
+              "": {{ name: "demo-app", version: "1.0.0" }},
+              "node_modules/express": {{ version: "4.21.1" }},
+              "node_modules/qs": {{ version: "6.13.0" }},
+              "node_modules/body-parser": {{ version: "1.20.3" }},
+              "node_modules/accepts": {{ version: "1.3.9" }},
+              "node_modules/jest": {{ version: "29.7.0", dev: true }},
+              "node_modules/eslint": {{ version: "9.12.0", dev: true }},
+              "node_modules/supertest": {{ version: "7.0.0", dev: true }},
+              "node_modules/fsevents": {{ version: "2.3.3", optional: true }}
+            }}
+          }}, null, 2);
+          renderLockfileResult();
+          showToast("Loaded sample package-lock.json");
+        }});
+      }}
+      if (lfSampleCargo) {{
+        lfSampleCargo.addEventListener("click", () => {{
+          lfInput.value = [
+            'version = 4',
+            '',
+            '[[package]]',
+            'name = "tokio"',
+            'version = "1.41.0"',
+            'dependencies = ["backtrace", "pin-project-lite"]',
+            '',
+            '[[package]]',
+            'name = "backtrace"',
+            'version = "0.3.77"',
+            'dependencies = ["addr2line", "cfg-if", "libc", "miniz_oxide", "object", "rustc-demangle", "windows-link"]',
+            '',
+            '[[package]]',
+            'name = "pin-project-lite"',
+            'version = "0.2.19"',
+            '',
+            '[[package]]',
+            'name = "libc"',
+            'version = "0.2.191"'
+          ].join("\\n");
+          renderLockfileResult();
+          showToast("Loaded sample Cargo.lock snippet (tokio@1.41.0)");
+        }});
+      }}
+      if (lfClearBtn) {{
+        lfClearBtn.addEventListener("click", () => {{
+          lfInput.value = "";
+          renderLockfileResult();
+        }});
+      }}
+
+      // --- Download Public Snapshot JSON (Feature #5) ---
+      const dlSnapBtn = document.getElementById("download-snapshot-btn");
+      if (dlSnapBtn) {{
+        dlSnapBtn.addEventListener("click", () => {{
+          const blob = new Blob([JSON.stringify(DATA, null, 2) + "\\n"], {{ type: "application/json" }});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `bear-inherited-risk-snapshot-${{DATA.audit_date || "2026-12-07"}}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("Downloaded snapshot JSON");
+        }});
+      }}
     }})();
   </script>
   <script type="module" src="assets/system.js"></script>

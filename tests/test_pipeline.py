@@ -325,6 +325,14 @@ class InheritedRiskPipelineTests(unittest.TestCase):
         self.assertIn("prefers-reduced-transparency", txt)
         self.assertIn("tokio", txt)
         self.assertIn("humantime", txt)
+        self.assertIn("N/A (-1)", txt)
+        self.assertIn("osv.dev/vulnerability/", txt)
+        self.assertIn("Verify in dataset.json", txt)
+        self.assertIn('id="before-after-bars"', txt)
+        self.assertIn('id="lockfile-input"', txt)
+        self.assertIn("Draft support issue", txt)
+        self.assertIn('id="download-snapshot-btn"', txt)
+        self.assertNotIn("GPU transform bars", txt)
         self.assertNotIn("antigravity", txt.lower())
 
     def test_cyclonedx_two_pass_parser_is_order_invariant_across_ecosystems(self) -> None:
