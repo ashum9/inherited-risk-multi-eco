@@ -26,17 +26,17 @@ All commits should include a Developer Certificate of Origin sign-off (`git comm
 
 Each item below is scoped for a small, verifiable PR with a clear acceptance check:
 
-1. **Add PyPI lockfile + Syft SBOM resolution (`uv pip compile` or `pip-compile`)**
-   - *Why:* `deps.dev` stops generating transitive graphs for newly published PyPI versions on Dec 14, 2026 (`google/deps.dev#427`).
-   - *Acceptance check:* Generate CycloneDX SBOMs for all 8 PyPI roots in `seeds/seed.csv` and compare component counts against `data/dataset.json` in an SBOM completeness table.
+1. **Extend lockfile + Syft SBOM resolution to Go (`go.sum`) and Maven (`pom.xml`)**
+   - *Why:* Cargo (`Cargo.lock`), PyPI (`uv.lock`), and npm (`package-lock.json --omit=dev`) are now live in `src/inherited_risk/sbom_audit.py` (`24/24` SBOMs under `data/sboms/`), surviving the Dec 14 `deps.dev` cutoff (`google/deps.dev#427`). Extending to Go and Maven widens ecosystem coverage.
+   - *Acceptance check:* Generate CycloneDX SBOMs for 5+ pinned Go or Maven roots, run `make sbom-audit`, and verify `two_pass_order_invariant == True` and `type: "file"` filtering.
 
-2. **Add npm lockfile + Syft SBOM resolution (`npm install --package-lock-only --omit=dev`)**
-   - *Why:* Mirrors our Cargo runtime-only resolution for npm and checks whether `deps.dev` agrees with `package-lock.json` on production dependencies.
-   - *Acceptance check:* Output `data/sboms/npm_*.cdx.json` for all 8 npm roots and add a unit test verifying `devDependencies` are excluded.
+2. **Add an automated live GUAC CI job (`guacgql` + `guacone`)**
+   - *Why:* `docs/guac/shared_dependencies.graphql` and offline order-invariance tests (`guacsec/guac#3361` guard) ship today; wiring a live `guacone collect files data/sboms/` integration job validates end-to-end GraphQL ingestion on every PR.
+   - *Acceptance check:* GitHub Actions job ingests all 24 `data/sboms/*.cdx.json` files and verifies `cargo:memchr` and `cargo:windows-link` appear with `>= 4` inbound roots.
 
-3. **Add a local GUAC quickstart & one GraphQL query script**
-   - *Why:* The BEAR Week 8 milestone links SBOMs, Scorecard, and OSV records in GUAC.
-   - *Acceptance check:* Ingest `data/sboms/cargo_*.cdx.json` into a local GUAC instance, run a query listing packages depended on by `>= 2` roots, and document any setup issues hit.
+3. **Add npm optional-dependency vs. `deps.dev` version-drift diff helper**
+   - *Why:* Our audit detected floating semver drift on `express@4.21.1` and `axios@1.7.7` (`get-intrinsic@1.3.1` vs `1.3.0`).
+   - *Acceptance check:* Add a `--diff-versions` mode to `sbom-audit` reporting exact version-range drift between `dataset.json` and freshly resolved lockfiles.
 
 4. **Plot SVG charts from `data/analysis.json` (zero-dependency SVG or matplotlib optional script)**
    - *Why:* Visual depth curves (Q2) and Scorecard check-coverage heatmaps (Q1) make findings accessible to non-specialists.

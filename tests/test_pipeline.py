@@ -33,6 +33,10 @@ from inherited_risk.models import (
     parse_scorecard_payload,
     wilson_ci,
 )
+from inherited_risk.sbom_audit import (
+    parse_cyclonedx_graph_two_pass,
+    simulate_single_pass_ordered_parser,
+)
 
 
 def _node(
@@ -322,6 +326,74 @@ class InheritedRiskPipelineTests(unittest.TestCase):
         self.assertIn("tokio", txt)
         self.assertIn("humantime", txt)
         self.assertNotIn("antigravity", txt.lower())
+
+    def test_cyclonedx_two_pass_parser_is_order_invariant_across_ecosystems(self) -> None:
+        """Two-pass BFS recovers 100% of edges in forward & reversed order; single-pass drops edges."""
+        repo_root = Path(__file__).resolve().parents[1]
+        cases = [
+            ("CARGO", "tokio", "1.41.0", "cargo_tokio_1.41.0.cdx.json", 10),
+            ("PYPI", "httpx", "0.27.2", "pypi_httpx_0.27.2.cdx.json", 6),
+            ("NPM", "express", "4.21.1", "npm_express_4.21.1.cdx.json", 99),
+        ]
+        for eco, name, ver, fname, expected_indirect in cases:
+            cdx = json.loads((repo_root / "data" / "sboms" / fname).read_text(encoding="utf-8"))
+            fwd = parse_cyclonedx_graph_two_pass(
+                cdx, ecosystem=eco, root_name=name, root_version=ver, reverse_dependencies=False
+            )
+            rev = parse_cyclonedx_graph_two_pass(
+                cdx, ecosystem=eco, root_name=name, root_version=ver, reverse_dependencies=True
+            )
+            self.assertEqual(fwd["guac_edges"], rev["guac_edges"])
+            self.assertEqual(fwd["indirect_edge_count"], expected_indirect)
+            self.assertEqual(fwd["file_component_count"], 1)
+
+            sp_nat = simulate_single_pass_ordered_parser(
+                cdx, root_ref=fwd["root_ref"], reverse_dependencies=False
+            )
+            self.assertLess(
+                sp_nat["indirect_edges"],
+                fwd["indirect_edge_count"],
+                f"Expected Syft alphabetical order to lose indirect edges under single-pass for {fname}",
+            )
+
+    def test_sbom_audit_cli_offline_across_all_24_roots(self) -> None:
+        """sbom-audit runs offline across all 24 roots, proves 100% invariance, and strips wrappers."""
+        import io
+        from contextlib import redirect_stdout
+        import tempfile
+
+        repo_root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            report_path = out_dir / "audit.md"
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli_main(
+                    [
+                        "sbom-audit",
+                        "--dataset",
+                        str(repo_root / "data" / "dataset.json"),
+                        "--sboms-dir",
+                        str(repo_root / "data" / "sboms"),
+                        "--out",
+                        str(out_dir),
+                        "--report",
+                        str(report_path),
+                    ]
+                )
+            self.assertEqual(rc, 0)
+            summary = json.loads(buf.getvalue())
+            self.assertEqual(summary["roots_total"], 24)
+            self.assertEqual(summary["roots_with_sbom"], 24)
+            self.assertTrue(summary["two_pass_order_invariant_all"])
+            self.assertEqual(summary["canonical_indirect_edges_total"], 594)
+            self.assertGreater(summary["sboms_losing_edges_in_natural_order"], 0)
+            self.assertGreater(summary["sboms_losing_edges_in_reversed_order"], 0)
+            top_keys = [item["package_key"] for item in summary["guac_top_shared_packages"]]
+            self.assertNotIn("cargo:bear-synthetic-probe", top_keys)
+            self.assertNotIn("pypi:bear-probe", top_keys)
+            self.assertNotIn("npm:bear-probe", top_keys)
+            self.assertTrue(report_path.exists())
 
 
 if __name__ == "__main__":

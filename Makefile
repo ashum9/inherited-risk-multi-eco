@@ -1,7 +1,7 @@
 PYTHON ?= python3
 PYTHONPATH := src
 
-.PHONY: test replay verify-manifest manifest repro clean
+.PHONY: test replay verify-manifest manifest sbom-audit repro clean
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -23,6 +23,13 @@ manifest:
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) -m inherited_risk.cli manifest \
 		--data-dir data \
 		--manifest data/manifest.sha256
+
+sbom-audit:
+	PYTHONPATH=$(PYTHONPATH) $(PYTHON) -m inherited_risk.cli sbom-audit \
+		--dataset data/dataset.json \
+		--sboms-dir data/sboms \
+		--out data \
+		--report docs/SBOM_AND_GUAC_AUDIT.md
 
 # Full live re-collection (requires network, cargo, and optionally syft + criticality snapshot)
 repro:

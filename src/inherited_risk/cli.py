@@ -21,6 +21,11 @@ from .analyze import (
 from .cargo_audit import filter_depsdev_cargo_tree, run_cargo_audit
 from .collect import run_collection
 from .explorer import generate_explorer_html
+from .sbom_audit import (
+    export_sbom_audit_report,
+    generate_pypi_and_npm_sboms,
+    run_sbom_audit,
+)
 
 
 def _tool_version(cmd: list[str]) -> str:
@@ -201,6 +206,20 @@ def main(argv: list[str] | None = None) -> int:
     p_man.add_argument("--manifest", type=Path, default=Path("data/manifest.sha256"))
     p_man.add_argument("--verify", action="store_true")
 
+    p_sbom = sub.add_parser(
+        "sbom-audit",
+        help="Run 3-ecosystem Syft SBOM completeness and CycloneDX/GUAC order-invariance audit",
+    )
+    p_sbom.add_argument("--dataset", type=Path, default=Path("data/dataset.json"))
+    p_sbom.add_argument("--sboms-dir", type=Path, default=Path("data/sboms"))
+    p_sbom.add_argument("--out", type=Path, default=Path("data"))
+    p_sbom.add_argument("--report", type=Path, default=Path("docs/SBOM_AND_GUAC_AUDIT.md"))
+    p_sbom.add_argument(
+        "--generate",
+        action="store_true",
+        help="Generate missing PyPI (uv.lock) and npm (package-lock.json --omit=dev) Syft SBOMs first",
+    )
+
     args = parser.parse_args(argv)
 
     if args.cmd == "collect":
@@ -244,6 +263,10 @@ def main(argv: list[str] | None = None) -> int:
         export_maintainer_cards(ds, ana, args.cards_dir)
         docs_dir = args.cards_dir.parent
         export_one_page_visual_summary(aud, docs_dir, analysis=ana)
+        sbom_dir = args.out / "sboms"
+        if sbom_dir.exists():
+            sbom_aud = run_sbom_audit(args.dataset, sbom_dir, args.out)
+            export_sbom_audit_report(sbom_aud, docs_dir / "SBOM_AND_GUAC_AUDIT.md")
         generate_explorer_html(
             ds,
             ana,
@@ -278,6 +301,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "manifest":
         return _write_or_verify_manifest(args.data_dir, args.manifest, verify=args.verify)
+
+    if args.cmd == "sbom-audit":
+        if args.generate:
+            generate_pypi_and_npm_sboms(args.dataset, args.sboms_dir)
+        summary = run_sbom_audit(args.dataset, args.sboms_dir, args.out)
+        export_sbom_audit_report(summary, args.report)
+        compact = {k: v for k, v in summary.items() if k != "per_root"}
+        print(json.dumps(compact, indent=2))
+        return 0
 
     return 1
 

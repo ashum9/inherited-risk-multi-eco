@@ -1,0 +1,35 @@
+# GUAC GraphQL query: list packages with inbound IsDependency links across ingested SBOMs.
+# Use with local GUAC GraphQL endpoint (default http://localhost:8080/query) after ingesting
+# data/sboms/*.cdx.json via `guacone collect files data/sboms/`.
+
+query SharedDependencies($pkgType: String!) {
+  IsDependency(isDependencySpec: { dependencyPackage: { type: $pkgType } }) {
+    id
+    justification
+    origin
+    package {
+      type
+      namespaces {
+        namespace
+        names {
+          name
+          versions {
+            version
+          }
+        }
+      }
+    }
+    dependencyPackage {
+      type
+      namespaces {
+        namespace
+        names {
+          name
+          versions {
+            version
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:aa71f181-d0f1-4b7c-9107-1eec6beb9f41",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-09T16:17:21+05:30",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "a47113846aba5a7f",
+      "type": "file",
+      "name": "package-lock.json",
+      "version": "sha256:588223bd4c75e39cc9c7b220808f0537f646bb45c8c12a224b6e1828581c27cb"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:npm/bear-probe@0.1.0?package-id=202ebc9a84fe082c",
+      "type": "library",
+      "name": "bear-probe",
+      "version": "0.1.0",
+      "cpe": "cpe:2.3:a:bear-probe:bear-probe:0.1.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/bear-probe@0.1.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear-probe:bear_probe:0.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_probe:bear-probe:0.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear_probe:bear_probe:0.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear:bear-probe:0.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:bear:bear_probe:0.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/dotenv@16.4.5?package-id=60f9862c3031e8a4",
+      "type": "library",
+      "name": "dotenv",
+      "version": "16.4.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:dotenv:dotenv:16.4.5:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/dotenv@16.4.5",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "fd71c2238fc07657",
+      "type": "file",
+      "name": "/package-lock.json",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "3f6b2c65f775a4ac85c89b2c542c508211867093"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "588223bd4c75e39cc9c7b220808f0537f646bb45c8c12a224b6e1828581c27cb"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/bear-probe@0.1.0?package-id=202ebc9a84fe082c",
+      "dependsOn": [
+        "pkg:npm/dotenv@16.4.5?package-id=60f9862c3031e8a4"
+      ]
+    }
+  ]
+}
