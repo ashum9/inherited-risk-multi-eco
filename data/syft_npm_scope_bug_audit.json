@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "package": "express@5.1.0",
+      "npm_direct_ground_truth": 27,
+      "upstream_syft_v1_57_2": {
+        "direct_count": 28,
+        "total_edges": 128,
+        "duplicate_direct_names": {
+          "content-type": 2
+        }
+      },
+      "patched_syft": {
+        "direct_count": 27,
+        "total_edges": 124,
+        "duplicate_direct_names": {}
+      },
+      "phantom_direct_eliminated": 1,
+      "phantom_total_edges_eliminated": 4
+    },
+    {
+      "package": "fastify@5.3.2",
+      "npm_direct_ground_truth": 15,
+      "upstream_syft_v1_57_2": {
+        "direct_count": 16,
+        "total_edges": 73,
+        "duplicate_direct_names": {
+          "fast-json-stringify": 2
+        }
+      },
+      "patched_syft": {
+        "direct_count": 15,
+        "total_edges": 67,
+        "duplicate_direct_names": {}
+      },
+      "phantom_direct_eliminated": 1,
+      "phantom_total_edges_eliminated": 6
+    },
+    {
+      "package": "axios@1.13.2",
+      "npm_direct_ground_truth": 3,
+      "upstream_syft_v1_57_2": {
+        "direct_count": 3,
+        "total_edges": 35,
+        "duplicate_direct_names": {}
+      },
+      "patched_syft": {
+        "direct_count": 3,
+        "total_edges": 35,
+        "duplicate_direct_names": {}
+      },
+      "phantom_direct_eliminated": 0,
+      "phantom_total_edges_eliminated": 0
+    },
+    {
+      "package": "express@4.21.1",
+      "npm_direct_ground_truth": 31,
+      "upstream_syft_v1_57_2": {
+        "direct_count": 32,
+        "total_edges": 132,
+        "duplicate_direct_names": {
+          "encodeurl": 2
+        }
+      },
+      "patched_syft": {
+        "direct_count": 31,
+        "total_edges": 126,
+        "duplicate_direct_names": {}
+      },
+      "phantom_direct_eliminated": 1,
+      "phantom_total_edges_eliminated": 6
+    },
+    {
+      "package": "axios@1.7.7",
+      "npm_direct_ground_truth": 3,
+      "upstream_syft_v1_57_2": {
+        "direct_count": 3,
+        "total_edges": 35,
+        "duplicate_direct_names": {}
+      },
+      "patched_syft": {
+        "direct_count": 3,
+        "total_edges": 35,
+        "duplicate_direct_names": {}
+      },
+      "phantom_direct_eliminated": 0,
+      "phantom_total_edges_eliminated": 0
+    }
+  ]
+}

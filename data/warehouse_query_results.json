@@ -1,0 +1,677 @@
+{
+  "database": "data/bear_warehouse.sqlite",
+  "ecosystems": [
+    "CARGO",
+    "GO",
+    "NPM",
+    "PYPI"
+  ],
+  "roots_total": 32,
+  "unique_packages_total": 396,
+  "dependency_edges_total": 457,
+  "queries": {
+    "coverage_by_ecosystem": [
+      {
+        "ecosystem": "CARGO",
+        "observed_packages": 198,
+        "mapped_to_github": 197,
+        "scored_packages": 161,
+        "coverage_pct": 81.3
+      },
+      {
+        "ecosystem": "GO",
+        "observed_packages": 84,
+        "mapped_to_github": 79,
+        "scored_packages": 76,
+        "coverage_pct": 90.5
+      },
+      {
+        "ecosystem": "NPM",
+        "observed_packages": 86,
+        "mapped_to_github": 85,
+        "scored_packages": 68,
+        "coverage_pct": 79.1
+      },
+      {
+        "ecosystem": "PYPI",
+        "observed_packages": 28,
+        "mapped_to_github": 28,
+        "scored_packages": 20,
+        "coverage_pct": 71.4
+      }
+    ],
+    "q1_check_fail_rates_with_minus_one": [
+      {
+        "ecosystem": "CARGO",
+        "check_name": "Code-Review",
+        "scored_0_to_10": 161,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 87,
+        "fail_rate_scored_pct": 54.0,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "CARGO",
+        "check_name": "Maintained",
+        "scored_0_to_10": 161,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 56,
+        "fail_rate_scored_pct": 34.8,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "CARGO",
+        "check_name": "Packaging",
+        "scored_0_to_10": 25,
+        "inconclusive_minus_1": 136,
+        "failed_below_5": 0,
+        "fail_rate_scored_pct": 0.0,
+        "minus_one_pct": 84.5
+      },
+      {
+        "ecosystem": "CARGO",
+        "check_name": "Pinned-Dependencies",
+        "scored_0_to_10": 154,
+        "inconclusive_minus_1": 7,
+        "failed_below_5": 88,
+        "fail_rate_scored_pct": 57.1,
+        "minus_one_pct": 4.3
+      },
+      {
+        "ecosystem": "CARGO",
+        "check_name": "SAST",
+        "scored_0_to_10": 161,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 151,
+        "fail_rate_scored_pct": 93.8,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "CARGO",
+        "check_name": "Security-Policy",
+        "scored_0_to_10": 161,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 77,
+        "fail_rate_scored_pct": 47.8,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "CARGO",
+        "check_name": "Signed-Releases",
+        "scored_0_to_10": 18,
+        "inconclusive_minus_1": 143,
+        "failed_below_5": 18,
+        "fail_rate_scored_pct": 100.0,
+        "minus_one_pct": 88.8
+      },
+      {
+        "ecosystem": "CARGO",
+        "check_name": "Token-Permissions",
+        "scored_0_to_10": 154,
+        "inconclusive_minus_1": 7,
+        "failed_below_5": 106,
+        "fail_rate_scored_pct": 68.8,
+        "minus_one_pct": 4.3
+      },
+      {
+        "ecosystem": "GO",
+        "check_name": "Code-Review",
+        "scored_0_to_10": 76,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 23,
+        "fail_rate_scored_pct": 30.3,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "GO",
+        "check_name": "Maintained",
+        "scored_0_to_10": 76,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 42,
+        "fail_rate_scored_pct": 55.3,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "GO",
+        "check_name": "Packaging",
+        "scored_0_to_10": 3,
+        "inconclusive_minus_1": 73,
+        "failed_below_5": 0,
+        "fail_rate_scored_pct": 0.0,
+        "minus_one_pct": 96.1
+      },
+      {
+        "ecosystem": "GO",
+        "check_name": "Pinned-Dependencies",
+        "scored_0_to_10": 48,
+        "inconclusive_minus_1": 28,
+        "failed_below_5": 35,
+        "fail_rate_scored_pct": 72.9,
+        "minus_one_pct": 36.8
+      },
+      {
+        "ecosystem": "GO",
+        "check_name": "SAST",
+        "scored_0_to_10": 75,
+        "inconclusive_minus_1": 1,
+        "failed_below_5": 70,
+        "fail_rate_scored_pct": 93.3,
+        "minus_one_pct": 1.3
+      },
+      {
+        "ecosystem": "GO",
+        "check_name": "Security-Policy",
+        "scored_0_to_10": 76,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 62,
+        "fail_rate_scored_pct": 81.6,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "GO",
+        "check_name": "Signed-Releases",
+        "scored_0_to_10": 3,
+        "inconclusive_minus_1": 73,
+        "failed_below_5": 3,
+        "fail_rate_scored_pct": 100.0,
+        "minus_one_pct": 96.1
+      },
+      {
+        "ecosystem": "GO",
+        "check_name": "Token-Permissions",
+        "scored_0_to_10": 38,
+        "inconclusive_minus_1": 38,
+        "failed_below_5": 25,
+        "fail_rate_scored_pct": 65.8,
+        "minus_one_pct": 50.0
+      },
+      {
+        "ecosystem": "NPM",
+        "check_name": "Code-Review",
+        "scored_0_to_10": 68,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 44,
+        "fail_rate_scored_pct": 64.7,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "NPM",
+        "check_name": "Maintained",
+        "scored_0_to_10": 68,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 51,
+        "fail_rate_scored_pct": 75.0,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "NPM",
+        "check_name": "Packaging",
+        "scored_0_to_10": 5,
+        "inconclusive_minus_1": 63,
+        "failed_below_5": 0,
+        "fail_rate_scored_pct": 0.0,
+        "minus_one_pct": 92.6
+      },
+      {
+        "ecosystem": "NPM",
+        "check_name": "Pinned-Dependencies",
+        "scored_0_to_10": 56,
+        "inconclusive_minus_1": 12,
+        "failed_below_5": 38,
+        "fail_rate_scored_pct": 67.9,
+        "minus_one_pct": 17.6
+      },
+      {
+        "ecosystem": "NPM",
+        "check_name": "SAST",
+        "scored_0_to_10": 67,
+        "inconclusive_minus_1": 1,
+        "failed_below_5": 37,
+        "fail_rate_scored_pct": 55.2,
+        "minus_one_pct": 1.5
+      },
+      {
+        "ecosystem": "NPM",
+        "check_name": "Security-Policy",
+        "scored_0_to_10": 68,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 20,
+        "fail_rate_scored_pct": 29.4,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "NPM",
+        "check_name": "Signed-Releases",
+        "scored_0_to_10": 0,
+        "inconclusive_minus_1": 68,
+        "failed_below_5": 0,
+        "fail_rate_scored_pct": null,
+        "minus_one_pct": 100.0
+      },
+      {
+        "ecosystem": "NPM",
+        "check_name": "Token-Permissions",
+        "scored_0_to_10": 56,
+        "inconclusive_minus_1": 12,
+        "failed_below_5": 25,
+        "fail_rate_scored_pct": 44.6,
+        "minus_one_pct": 17.6
+      },
+      {
+        "ecosystem": "PYPI",
+        "check_name": "Code-Review",
+        "scored_0_to_10": 20,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 6,
+        "fail_rate_scored_pct": 30.0,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "PYPI",
+        "check_name": "Maintained",
+        "scored_0_to_10": 20,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 7,
+        "fail_rate_scored_pct": 35.0,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "PYPI",
+        "check_name": "Packaging",
+        "scored_0_to_10": 12,
+        "inconclusive_minus_1": 8,
+        "failed_below_5": 0,
+        "fail_rate_scored_pct": 0.0,
+        "minus_one_pct": 40.0
+      },
+      {
+        "ecosystem": "PYPI",
+        "check_name": "Pinned-Dependencies",
+        "scored_0_to_10": 20,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 9,
+        "fail_rate_scored_pct": 45.0,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "PYPI",
+        "check_name": "SAST",
+        "scored_0_to_10": 20,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 16,
+        "fail_rate_scored_pct": 80.0,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "PYPI",
+        "check_name": "Security-Policy",
+        "scored_0_to_10": 20,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 9,
+        "fail_rate_scored_pct": 45.0,
+        "minus_one_pct": 0.0
+      },
+      {
+        "ecosystem": "PYPI",
+        "check_name": "Signed-Releases",
+        "scored_0_to_10": 7,
+        "inconclusive_minus_1": 13,
+        "failed_below_5": 2,
+        "fail_rate_scored_pct": 28.6,
+        "minus_one_pct": 65.0
+      },
+      {
+        "ecosystem": "PYPI",
+        "check_name": "Token-Permissions",
+        "scored_0_to_10": 20,
+        "inconclusive_minus_1": 0,
+        "failed_below_5": 11,
+        "fail_rate_scored_pct": 55.0,
+        "minus_one_pct": 0.0
+      }
+    ],
+    "q2_depth_and_missing_bounds_cutoff_5": [
+      {
+        "ecosystem": "CARGO",
+        "qualified_roots_ge_5": 5,
+        "depth1_low5_roots": 2,
+        "full_low5_floor_roots": 4,
+        "full_low5_ceiling_roots": 5,
+        "full_osv_roots": 1
+      },
+      {
+        "ecosystem": "GO",
+        "qualified_roots_ge_5": 6,
+        "depth1_low5_roots": 0,
+        "full_low5_floor_roots": 6,
+        "full_low5_ceiling_roots": 6,
+        "full_osv_roots": 5
+      },
+      {
+        "ecosystem": "NPM",
+        "qualified_roots_ge_5": 4,
+        "depth1_low5_roots": 2,
+        "full_low5_floor_roots": 2,
+        "full_low5_ceiling_roots": 2,
+        "full_osv_roots": 1
+      },
+      {
+        "ecosystem": "PYPI",
+        "qualified_roots_ge_5": 4,
+        "depth1_low5_roots": 1,
+        "full_low5_floor_roots": 1,
+        "full_low5_ceiling_roots": 3,
+        "full_osv_roots": 0
+      }
+    ],
+    "q3_shared_packages_and_version_splits": [
+      {
+        "ecosystem": "GO",
+        "package_name": "golang.org/x/sys",
+        "roots_depending": 5,
+        "distinct_versions": 4,
+        "min_scorecard": 5.5,
+        "max_osv_on_any_version": 1,
+        "min_osv_on_any_version": 1
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "gopkg.in/check.v1",
+        "roots_depending": 5,
+        "distinct_versions": 2,
+        "min_scorecard": null,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "golang.org/x/text",
+        "roots_depending": 4,
+        "distinct_versions": 3,
+        "min_scorecard": 4.4,
+        "max_osv_on_any_version": 2,
+        "min_osv_on_any_version": 2
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "windows-link",
+        "roots_depending": 4,
+        "distinct_versions": 2,
+        "min_scorecard": 5.0,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "memchr",
+        "roots_depending": 4,
+        "distinct_versions": 1,
+        "min_scorecard": null,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "windows-sys",
+        "roots_depending": 3,
+        "distinct_versions": 4,
+        "min_scorecard": 5.0,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "golang.org/x/net",
+        "roots_depending": 3,
+        "distinct_versions": 3,
+        "min_scorecard": 5.5,
+        "max_osv_on_any_version": 30,
+        "min_osv_on_any_version": 25
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "serde_derive",
+        "roots_depending": 3,
+        "distinct_versions": 2,
+        "min_scorecard": 5.2,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "syn",
+        "roots_depending": 3,
+        "distinct_versions": 2,
+        "min_scorecard": 5.8,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "golang.org/x/term",
+        "roots_depending": 3,
+        "distinct_versions": 2,
+        "min_scorecard": 3.8,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "gopkg.in/yaml.v3",
+        "roots_depending": 3,
+        "distinct_versions": 2,
+        "min_scorecard": null,
+        "max_osv_on_any_version": 2,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "libc",
+        "roots_depending": 3,
+        "distinct_versions": 1,
+        "min_scorecard": 7.7,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "pin-project-lite",
+        "roots_depending": 3,
+        "distinct_versions": 1,
+        "min_scorecard": 7.3,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "proc-macro2",
+        "roots_depending": 3,
+        "distinct_versions": 1,
+        "min_scorecard": 5.1,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "quote",
+        "roots_depending": 3,
+        "distinct_versions": 1,
+        "min_scorecard": 4.3,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "unicode-ident",
+        "roots_depending": 3,
+        "distinct_versions": 1,
+        "min_scorecard": 5.0,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "github.com/davecgh/go-spew",
+        "roots_depending": 3,
+        "distinct_versions": 1,
+        "min_scorecard": 2.9,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "PYPI",
+        "package_name": "idna",
+        "roots_depending": 3,
+        "distinct_versions": 1,
+        "min_scorecard": 8.7,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "CARGO",
+        "package_name": "bitflags",
+        "roots_depending": 2,
+        "distinct_versions": 2,
+        "min_scorecard": 7.1,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "github.com/golang/protobuf",
+        "roots_depending": 2,
+        "distinct_versions": 2,
+        "min_scorecard": 4.1,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "github.com/google/go-cmp",
+        "roots_depending": 2,
+        "distinct_versions": 2,
+        "min_scorecard": 8.3,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "github.com/stretchr/objx",
+        "roots_depending": 2,
+        "distinct_versions": 2,
+        "min_scorecard": 6.8,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "github.com/stretchr/testify",
+        "roots_depending": 2,
+        "distinct_versions": 2,
+        "min_scorecard": 5.6,
+        "max_osv_on_any_version": 0,
+        "min_osv_on_any_version": 0
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "golang.org/x/crypto",
+        "roots_depending": 2,
+        "distinct_versions": 2,
+        "min_scorecard": 5.0,
+        "max_osv_on_any_version": 40,
+        "min_osv_on_any_version": 38
+      },
+      {
+        "ecosystem": "GO",
+        "package_name": "google.golang.org/protobuf",
+        "roots_depending": 2,
+        "distinct_versions": 2,
+        "min_scorecard": 5.6,
+        "max_osv_on_any_version": 2,
+        "min_osv_on_any_version": 2
+      }
+    ],
+    "go_reachability_summary": [
+      {
+        "project_id": "go:github.com/gin-gonic/gin@v1.9.1",
+        "module_path": "github.com/gin-gonic/gin",
+        "version": "v1.9.1",
+        "native_dep_count": 38,
+        "syft_library_count": 25,
+        "dep_vulns_total": 49,
+        "dep_vulns_reachable": 5,
+        "reachable_pct": 10.2
+      },
+      {
+        "project_id": "go:golang.org/x/crypto@v0.21.0",
+        "module_path": "golang.org/x/crypto",
+        "version": "v0.21.0",
+        "native_dep_count": 4,
+        "syft_library_count": 1,
+        "dep_vulns_total": 21,
+        "dep_vulns_reachable": 0,
+        "reachable_pct": 0.0
+      },
+      {
+        "project_id": "go:golang.org/x/net@v0.23.0",
+        "module_path": "golang.org/x/net",
+        "version": "v0.23.0",
+        "native_dep_count": 4,
+        "syft_library_count": 1,
+        "dep_vulns_total": 20,
+        "dep_vulns_reachable": 0,
+        "reachable_pct": 0.0
+      },
+      {
+        "project_id": "go:github.com/prometheus/client_golang@v1.18.0",
+        "module_path": "github.com/prometheus/client_golang",
+        "version": "v1.18.0",
+        "native_dep_count": 32,
+        "syft_library_count": 9,
+        "dep_vulns_total": 6,
+        "dep_vulns_reachable": 4,
+        "reachable_pct": 66.7
+      },
+      {
+        "project_id": "go:github.com/gorilla/mux@v1.8.1",
+        "module_path": "github.com/gorilla/mux",
+        "version": "v1.8.1",
+        "native_dep_count": 0,
+        "syft_library_count": 1,
+        "dep_vulns_total": 4,
+        "dep_vulns_reachable": 4,
+        "reachable_pct": 100.0
+      },
+      {
+        "project_id": "go:github.com/sirupsen/logrus@v1.9.3",
+        "module_path": "github.com/sirupsen/logrus",
+        "version": "v1.9.3",
+        "native_dep_count": 7,
+        "syft_library_count": 2,
+        "dep_vulns_total": 1,
+        "dep_vulns_reachable": 0,
+        "reachable_pct": 0.0
+      },
+      {
+        "project_id": "go:github.com/spf13/cobra@v1.8.0",
+        "module_path": "github.com/spf13/cobra",
+        "version": "v1.8.0",
+        "native_dep_count": 6,
+        "syft_library_count": 3,
+        "dep_vulns_total": 0,
+        "dep_vulns_reachable": 0,
+        "reachable_pct": null
+      },
+      {
+        "project_id": "go:gopkg.in/yaml.v3@v3.0.1",
+        "module_path": "gopkg.in/yaml.v3",
+        "version": "v3.0.1",
+        "native_dep_count": 1,
+        "syft_library_count": 1,
+        "dep_vulns_total": 0,
+        "dep_vulns_reachable": 0,
+        "reachable_pct": null
+      }
+    ]
+  }
+}

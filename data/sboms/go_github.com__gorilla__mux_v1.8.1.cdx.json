@@ -1,0 +1,73 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:49832213-0266-4c05-8e3f-aa24195bca14",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T01:19:55+05:30",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "5a82a5539876ad96",
+      "type": "file",
+      "name": "go.mod",
+      "version": "sha256:088a26b8c3fe04effbd35223ff0bfd16f4ece85d36ac7c1c5f533fc0f50b2270"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:golang/github.com/gorilla/mux@v1.8.1?package-id=b7078ef81ccdb22d",
+      "type": "library",
+      "name": "github.com/gorilla/mux",
+      "version": "v1.8.1",
+      "cpe": "cpe:2.3:a:gorilla:mux:v1.8.1:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/gorilla/mux@v1.8.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "3fc5a8d3d86e9790",
+      "type": "file",
+      "name": "/go.mod",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "63106bf3756e428cd9ea634ad0f6efa700bfefd0"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "088a26b8c3fe04effbd35223ff0bfd16f4ece85d36ac7c1c5f533fc0f50b2270"
+        }
+      ]
+    }
+  ]
+}

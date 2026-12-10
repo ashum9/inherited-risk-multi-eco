@@ -26,6 +26,7 @@ from .sbom_audit import (
     generate_pypi_and_npm_sboms,
     run_sbom_audit,
 )
+from .warehouse import build_warehouse_and_run_queries, export_cross_tool_truth_matrix
 
 
 def _tool_version(cmd: list[str]) -> str:
@@ -220,6 +221,15 @@ def main(argv: list[str] | None = None) -> int:
         help="Generate missing PyPI (uv.lock) and npm (package-lock.json --omit=dev) Syft SBOMs first",
     )
 
+    p_truth = sub.add_parser(
+        "truth-audit",
+        help="Build 4-ecosystem SQLite warehouse, execute sql/bear_queries.sql, and write Cross-Tool Truth Matrix",
+    )
+    p_truth.add_argument("--dataset", type=Path, default=Path("data/dataset.json"))
+    p_truth.add_argument("--out", type=Path, default=Path("data"))
+    p_truth.add_argument("--sql", type=Path, default=Path("sql/bear_queries.sql"))
+    p_truth.add_argument("--report", type=Path, default=Path("docs/CROSS_TOOL_TRUTH_MATRIX.md"))
+
     args = parser.parse_args(argv)
 
     if args.cmd == "collect":
@@ -268,6 +278,34 @@ def main(argv: list[str] | None = None) -> int:
         if sbom_dir.exists():
             sbom_aud = run_sbom_audit(args.dataset, sbom_dir, args.out)
             export_sbom_audit_report(sbom_aud, docs_dir / "SBOM_AND_GUAC_AUDIT.md")
+        sql_path = Path("sql/bear_queries.sql")
+        if sql_path.exists():
+            wh_res = build_warehouse_and_run_queries(
+                dataset_path=args.dataset,
+                go_cohort_path=args.out / "go_cohort_8.json",
+                sql_path=sql_path,
+                db_path=args.out / "bear_warehouse.sqlite",
+                results_json_path=args.out / "warehouse_query_results.json",
+            )
+            go_coh = (
+                json.loads((args.out / "go_cohort_8.json").read_text(encoding="utf-8"))
+                if (args.out / "go_cohort_8.json").exists()
+                else None
+            )
+            syft_npm = (
+                json.loads((args.out / "syft_npm_scope_bug_audit.json").read_text(encoding="utf-8"))
+                if (args.out / "syft_npm_scope_bug_audit.json").exists()
+                else None
+            )
+            if sbom_aud is not None:
+                export_cross_tool_truth_matrix(
+                    warehouse_results=wh_res,
+                    cargo_audit=aud,
+                    sbom_audit=sbom_aud,
+                    go_cohort=go_coh,
+                    syft_npm_audit=syft_npm,
+                    out_path=docs_dir / "CROSS_TOOL_TRUTH_MATRIX.md",
+                )
         generate_explorer_html(
             ds,
             ana,
@@ -312,6 +350,47 @@ def main(argv: list[str] | None = None) -> int:
         export_sbom_audit_report(summary, args.report)
         compact = {k: v for k, v in summary.items() if k != "per_root"}
         print(json.dumps(compact, indent=2))
+        return 0
+
+    if args.cmd == "truth-audit":
+        wh_res = build_warehouse_and_run_queries(
+            dataset_path=args.dataset,
+            go_cohort_path=args.out / "go_cohort_8.json",
+            sql_path=args.sql,
+            db_path=args.out / "bear_warehouse.sqlite",
+            results_json_path=args.out / "warehouse_query_results.json",
+        )
+        aud = json.loads((args.out / "cargo_audit_summary.json").read_text(encoding="utf-8"))
+        sbom_aud = json.loads((args.out / "sbom_audit_summary.json").read_text(encoding="utf-8"))
+        go_coh = (
+            json.loads((args.out / "go_cohort_8.json").read_text(encoding="utf-8"))
+            if (args.out / "go_cohort_8.json").exists()
+            else None
+        )
+        syft_npm = (
+            json.loads((args.out / "syft_npm_scope_bug_audit.json").read_text(encoding="utf-8"))
+            if (args.out / "syft_npm_scope_bug_audit.json").exists()
+            else None
+        )
+        export_cross_tool_truth_matrix(
+            warehouse_results=wh_res,
+            cargo_audit=aud,
+            sbom_audit=sbom_aud,
+            go_cohort=go_coh,
+            syft_npm_audit=syft_npm,
+            out_path=args.report,
+        )
+        print(
+            json.dumps(
+                {
+                    "roots_total": wh_res["roots_total"],
+                    "unique_packages_total": wh_res["unique_packages_total"],
+                    "dependency_edges_total": wh_res["dependency_edges_total"],
+                    "queries_executed": list(wh_res["queries"].keys()),
+                },
+                indent=2,
+            )
+        )
         return 0
 
     return 1

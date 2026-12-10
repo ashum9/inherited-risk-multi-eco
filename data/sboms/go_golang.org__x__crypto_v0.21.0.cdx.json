@@ -1,0 +1,77 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:a75a6e5d-afe2-4ec7-93ad-19f4aaf909aa",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T01:20:00+05:30",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "34c65c15f257e0b5",
+      "type": "file",
+      "name": "go.mod",
+      "version": "sha256:a69d32261ada5c42c65c64802ead393941b5410e0cc268dcbeb71246a931b6c0"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:golang/golang.org/x/crypto@v0.21.0?package-id=a6c02d9f184e0816",
+      "type": "library",
+      "name": "golang.org/x/crypto",
+      "version": "v0.21.0",
+      "cpe": "cpe:2.3:a:golang:crypto:v0.21.0:*:*:*:*:go:*:*",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.21.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:go:ssh:v0.21.0:*:*:*:*:go:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "3fc5a8d3d86e9790",
+      "type": "file",
+      "name": "/go.mod",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "16188baf586317cd8100f3db8fcdf4f15df12c85"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a69d32261ada5c42c65c64802ead393941b5410e0cc268dcbeb71246a931b6c0"
+        }
+      ]
+    }
+  ]
+}

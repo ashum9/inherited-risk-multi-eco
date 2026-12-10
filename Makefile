@@ -1,7 +1,7 @@
 PYTHON ?= python3
 PYTHONPATH := src
 
-.PHONY: test replay verify-manifest manifest sbom-audit repro clean
+.PHONY: test replay verify-manifest manifest sbom-audit truth-audit repro clean
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -30,6 +30,13 @@ sbom-audit:
 		--sboms-dir data/sboms \
 		--out data \
 		--report docs/SBOM_AND_GUAC_AUDIT.md
+
+truth-audit:
+	PYTHONPATH=$(PYTHONPATH) $(PYTHON) -m inherited_risk.cli truth-audit \
+		--dataset data/dataset.json \
+		--out data \
+		--sql sql/bear_queries.sql \
+		--report docs/CROSS_TOOL_TRUTH_MATRIX.md
 
 # Full live re-collection (requires network, cargo, and optionally syft + criticality snapshot)
 repro:

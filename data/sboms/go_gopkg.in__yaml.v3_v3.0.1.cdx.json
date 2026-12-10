@@ -1,0 +1,73 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:b60a3a11-252f-4a2b-b04a-948244127ed7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T01:20:02+05:30",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "9fe7e198ee95887b",
+      "type": "file",
+      "name": "go.mod",
+      "version": "sha256:aff36d42c7f036e21d476311e0811923ce765f93df39209b3acae368d2455cfd"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:golang/gopkg.in/yaml.v3@v3.0.1?package-id=37afe94b4d0cd2e0",
+      "type": "library",
+      "name": "gopkg.in/yaml.v3",
+      "version": "v3.0.1",
+      "cpe": "cpe:2.3:a:yaml_project:yaml:v3.0.1:*:*:*:*:go:*:*",
+      "purl": "pkg:golang/gopkg.in/yaml.v3@v3.0.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "3fc5a8d3d86e9790",
+      "type": "file",
+      "name": "/go.mod",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "fb456d79f48b1838db2bc5f49e8da7e230230375"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "aff36d42c7f036e21d476311e0811923ce765f93df39209b3acae368d2455cfd"
+        }
+      ]
+    }
+  ]
+}

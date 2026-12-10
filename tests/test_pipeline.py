@@ -37,6 +37,7 @@ from inherited_risk.sbom_audit import (
     parse_cyclonedx_graph_two_pass,
     simulate_single_pass_ordered_parser,
 )
+from inherited_risk.warehouse import build_warehouse_and_run_queries
 
 
 def _node(
@@ -402,6 +403,42 @@ class InheritedRiskPipelineTests(unittest.TestCase):
             self.assertNotIn("pypi:bear-probe", top_keys)
             self.assertNotIn("npm:bear-probe", top_keys)
             self.assertTrue(report_path.exists())
+
+    def test_go_cohort_and_syft_npm_scope_bug_receipts(self) -> None:
+        """Verify 8-root Go cohort receipts (vanity mapping, -1, govulncheck) and Syft npm scope patch."""
+        repo_root = Path(__file__).resolve().parents[1]
+        go_data = json.loads((repo_root / "data" / "go_cohort_8.json").read_text(encoding="utf-8"))
+        self.assertEqual(go_data["roots_total"], 8)
+        self.assertEqual(go_data["unique_modules"], 84)
+        self.assertEqual(go_data["vanity_modules_resolved_to_github"], 25)
+        self.assertEqual(go_data["packaging_minus_one_count"], 73)
+        self.assertGreater(go_data["govulncheck_dep_vulns_total"], go_data["govulncheck_dep_vulns_reachable"])
+
+        syft_bench = json.loads((repo_root / "data" / "syft_npm_scope_bug_audit.json").read_text(encoding="utf-8"))
+        by_pkg = {c["package"]: c for c in syft_bench["cases"]}
+        for pname in ("express@5.1.0", "fastify@5.3.2", "express@4.21.1"):
+            c = by_pkg[pname]
+            self.assertEqual(c["patched_syft"]["direct_count"], c["npm_direct_ground_truth"])
+            self.assertGreater(c["upstream_syft_v1_57_2"]["direct_count"], c["npm_direct_ground_truth"])
+            self.assertEqual(c["patched_syft"]["duplicate_direct_names"], {})
+
+    def test_sqlite_warehouse_executes_all_4_ecosystem_sql_queries(self) -> None:
+        """Offline SQLite warehouse builds cleanly across 32 roots (4 ecosystems) and executes all SQL."""
+        import tempfile
+
+        repo_root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as td:
+            res = build_warehouse_and_run_queries(
+                dataset_path=repo_root / "data" / "dataset.json",
+                go_cohort_path=repo_root / "data" / "go_cohort_8.json",
+                sql_path=repo_root / "sql" / "bear_queries.sql",
+                db_path=Path(td) / "test.sqlite",
+                results_json_path=Path(td) / "results.json",
+            )
+            self.assertEqual(res["roots_total"], 32)
+            self.assertEqual(len(res["queries"]["coverage_by_ecosystem"]), 4)
+            self.assertGreaterEqual(len(res["queries"]["q3_shared_packages_and_version_splits"]), 10)
+            self.assertEqual(len(res["queries"]["go_reachability_summary"]), 8)
 
 
 if __name__ == "__main__":
