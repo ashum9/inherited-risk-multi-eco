@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="Who Carries Inherited Dependencies: CHAOSS Contributor Absence Factor Across 291 Repos">
+  <title>Who Carries Inherited Dependencies: CHAOSS Contributor Absence Factor Across 291 Repos</title>
+  <defs>
+    <style>
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #141413; letter-spacing: -0.02em; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #52524E; }
+      .sec { font: 700 13px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #1C1C1A; letter-spacing: 0.01em; }
+      .label { font: 600 12px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #262624; }
+      .small { font: 400 11px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #575753; }
+      .val { font: 700 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+      .val-light { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FFFFFF; }
+      .kicker { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0F766E; letter-spacing: 0.08em; text-transform: uppercase; }
+      .foot { font: 400 10.5px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #6B6B66; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="920" height="470" rx="12" fill="#FAF9F6" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="36" y="34" class="kicker">OPENSSF BEAR · CHAOSS MAINTAINER CAPACITY AUDIT</text>
+  <text x="36" y="60" class="title">86.5% of "Weak" Inherited Dependencies Sit at CAF &lt;= 1</text>
+  <text x="36" y="81" class="subtitle">Human git commits (2025-12-01..2026-11-30, bots &amp; AI agents excluded) across 291 mapped GitHub repos from 32 roots (Cargo, PyPI, npm, Go)</text>
+  <rect x="36" y="98" width="12" height="12" rx="3" fill="#B91C1C"/>
+  <text x="54" y="108" class="small">CAF = 0 (Dormant / Archived)</text>
+  <rect x="251" y="98" width="12" height="12" rx="3" fill="#D97706"/>
+  <text x="269" y="108" class="small">CAF = 1 (Solo Maintainer &gt;=50%)</text>
+  <rect x="466" y="98" width="12" height="12" rx="3" fill="#2563EB"/>
+  <text x="484" y="108" class="small">CAF = 2 (Two Maintainers)</text>
+  <rect x="651" y="98" width="12" height="12" rx="3" fill="#0F766E"/>
+  <text x="669" y="108" class="small">CAF &gt;= 3 (Team)</text>
+  <text x="36" y="136" class="label">All Mapped Dependency Repos (n = 291)</text>
+  <rect x="36.0" y="146" width="214.1" height="38" rx="4" fill="#B91C1C"/>
+  <text x="143.8" y="169" text-anchor="middle" class="val-light">74 (25.4%)</text>
+  <rect x="251.6" y="146" width="418.1" height="38" rx="4" fill="#D97706"/>
+  <text x="461.5" y="169" text-anchor="middle" class="val-light">144 (49.5%)</text>
+  <rect x="671.3" y="146" width="103.4" height="38" rx="4" fill="#2563EB"/>
+  <text x="723.7" y="169" text-anchor="middle" class="val-light">36 (12.4%)</text>
+  <rect x="776.2" y="146" width="106.3" height="38" rx="4" fill="#0F766E"/>
+  <text x="830.1" y="169" text-anchor="middle" class="val-light">37 (12.7%)</text>
+  <text x="36" y="214" class="label">Weak Dependencies · Live Scorecard &lt; 5.0 (n = 126)</text>
+  <rect x="36.0" y="224" width="375.4" height="38" rx="4" fill="#B91C1C"/>
+  <text x="224.4" y="247" text-anchor="middle" class="val-light">56 (44.4%)</text>
+  <rect x="412.9" y="224" width="355.2" height="38" rx="4" fill="#D97706"/>
+  <text x="591.2" y="247" text-anchor="middle" class="val-light">53 (42.1%)</text>
+  <rect x="769.6" y="224" width="99.5" height="38" rx="4" fill="#2563EB"/>
+  <text x="820.1" y="247" text-anchor="middle" class="val-light">15 (11.9%)</text>
+  <rect x="870.5" y="224" width="12.0" height="38" rx="4" fill="#0F766E"/>
+  <line x1="36" y1="270" x2="769.6" y2="270" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="402.8" y="286" text-anchor="middle" class="val" fill="#92400E">109/126 (86.5%) weak repos have 0 or 1 human carrying >=50% of commits — only 2 (1.6%) have CAF >= 3</text>
+  <line x1="36" y1="308" x2="884" y2="308" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="36" y="330" class="sec">Share of Weak (&lt; 5.0) Repos at CAF &lt;= 1 by Ecosystem (SQLite: caf_capacity_by_weakness_and_ecosystem)</text>
+  <rect x="36" y="344" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="50" y="366" class="label">CARGO</text>
+  <text x="222" y="366" text-anchor="end" class="val" fill="#B45309">79.2%</text>
+  <rect x="50" y="376" width="172" height="8" rx="4" fill="#F1EFEA"/>
+  <rect x="50" y="376" width="136.2" height="8" rx="4" fill="#D97706"/>
+  <text x="50" y="402" class="small">Weak CAF&lt;=1: 38/48 repos</text>
+  <text x="50" y="417" class="small">Total: 116 · Archived: 3</text>
+  <rect x="252" y="344" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="266" y="366" class="label">GO</text>
+  <text x="438" y="366" text-anchor="end" class="val" fill="#B45309">85.0%</text>
+  <rect x="266" y="376" width="172" height="8" rx="4" fill="#F1EFEA"/>
+  <rect x="266" y="376" width="146.2" height="8" rx="4" fill="#D97706"/>
+  <text x="266" y="402" class="small">Weak CAF&lt;=1: 34/40 repos</text>
+  <text x="266" y="417" class="small">Total: 64 · Archived: 3</text>
+  <rect x="468" y="344" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="482" y="366" class="label">NPM</text>
+  <text x="654" y="366" text-anchor="end" class="val" fill="#B45309">97.0%</text>
+  <rect x="482" y="376" width="172" height="8" rx="4" fill="#F1EFEA"/>
+  <rect x="482" y="376" width="166.8" height="8" rx="4" fill="#D97706"/>
+  <text x="482" y="402" class="small">Weak CAF&lt;=1: 32/33 repos</text>
+  <text x="482" y="417" class="small">Total: 84 · Archived: 1</text>
+  <rect x="684" y="344" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="698" y="366" class="label">PYPI</text>
+  <text x="870" y="366" text-anchor="end" class="val" fill="#B45309">100.0%</text>
+  <rect x="698" y="376" width="172" height="8" rx="4" fill="#F1EFEA"/>
+  <rect x="698" y="376" width="172.0" height="8" rx="4" fill="#D97706"/>
+  <text x="698" y="402" class="small">Weak CAF&lt;=1: 5/5 repos</text>
+  <text x="698" y="417" class="small">Total: 27 · Archived: 0</text>
+  <text x="36" y="452" class="foot">Source: inherited-risk-multi-eco offline SQLite warehouse (data/repo_capacity_truth.csv). Exact CHAOSS CAF method aligned with Salkimmich/cybersecurity-2026-review (Dec 2026).</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="920" height="450" role="img" aria-label="Tooling Truth Distortions and Discovery-vs-Meaning Vulnerability Funnel">
+  <title>Tooling Truth Distortions and Discovery-vs-Meaning Vulnerability Funnel</title>
+  <defs>
+    <style>
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #141413; letter-spacing: -0.02em; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #52524E; }
+      .sec { font: 700 13px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #1C1C1A; letter-spacing: 0.01em; }
+      .label { font: 600 12px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #262624; }
+      .small { font: 400 11px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #575753; }
+      .val { font: 700 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+      .val-light { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FFFFFF; }
+      .kicker { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0F766E; letter-spacing: 0.08em; text-transform: uppercase; }
+      .foot { font: 400 10.5px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #6B6B66; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="920" height="450" rx="12" fill="#FAF9F6" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="36" y="34" class="kicker">OPENSSF BEAR · TOOLING TRUTH &amp; DISCOVERY-VS-MEANING FUNNEL</text>
+  <text x="36" y="60" class="title">Signal Joins Distort Scores — While Only 1.4% of OSV Hits Are in CISA KEV</text>
+  <text x="36" y="81" class="subtitle">Left: 5 measured data-join &amp; CI-verifiability blind spots across 291 repos / 396 pkgs · Right: OSV -> CVE -> govulncheck -> EPSS -> CISA KEV narrowing</text>
+  <rect x="36" y="102" width="424" height="312" rx="10" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
+  <rect x="476" y="102" width="408" height="312" rx="10" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="54" y="128" class="sec">A. Measured Join &amp; CI Blind Spots (#86, #94, #101, #105)</text>
+  <text x="54" y="152" class="label">deps.dev Scorecard &gt;30d stale</text>
+  <text x="438" y="152" text-anchor="end" class="val">225/236 (98d med, 17 flips)</text>
+  <rect x="54" y="159" width="384" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="54" y="159" width="366.1" height="14" rx="4" fill="#B91C1C"/>
+  <text x="54" y="204" class="label">Workflows NOT fully SHA-pinned</text>
+  <text x="438" y="204" text-anchor="end" class="val">183/238 (76.9%)</text>
+  <rect x="54" y="211" width="384" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="54" y="211" width="295.3" height="14" rx="4" fill="#C2410C"/>
+  <text x="54" y="256" class="label">Pinned release &gt;1yr behind HEAD</text>
+  <text x="438" y="256" text-anchor="end" class="val">216/327 (936d median)</text>
+  <rect x="54" y="263" width="384" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="54" y="263" width="253.7" height="14" rx="4" fill="#D97706"/>
+  <text x="54" y="308" class="label">Registry-attested Signed-Releases miss</text>
+  <text x="438" y="308" text-anchor="end" class="val">10/16 (62.5%)</text>
+  <rect x="54" y="315" width="384" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="54" y="315" width="240.0" height="14" rx="4" fill="#1E3A5F"/>
+  <text x="54" y="360" class="label">Uppercase slug 404 -&gt; live recovery</text>
+  <text x="438" y="360" text-anchor="end" class="val">6/12 (50.0%, 5 weak)</text>
+  <rect x="54" y="367" width="384" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="54" y="367" width="192.0" height="14" rx="4" fill="#0F766E"/>
+  <text x="494" y="128" class="sec">B. Discovery vs. Meaning Funnel (4 Ecosystems)</text>
+  <text x="494" y="152" class="label">1. Unique Public OSV Advisories</text>
+  <text x="862" y="152" text-anchor="end" class="val">140 (100%)</text>
+  <rect x="494" y="159" width="368" height="15" rx="4" fill="#F1EFEA"/>
+  <rect x="494.0" y="159" width="368.0" height="15" rx="4" fill="#334155"/>
+  <text x="494" y="202" class="label">2. Mapped to Canonical CVE</text>
+  <text x="862" y="202" text-anchor="end" class="val">108 CVEs (77.1%)</text>
+  <rect x="494" y="209" width="368" height="15" rx="4" fill="#F1EFEA"/>
+  <rect x="536.1" y="209" width="283.9" height="15" rx="4" fill="#1E3A5F"/>
+  <text x="494" y="252" class="label">3. Go Symbol-Reachable (govulncheck)</text>
+  <text x="862" y="252" text-anchor="end" class="val">13/101 (12.9%)</text>
+  <rect x="494" y="259" width="368" height="15" rx="4" fill="#F1EFEA"/>
+  <rect x="654.3" y="259" width="47.4" height="15" rx="4" fill="#2563EB"/>
+  <text x="494" y="302" class="label">4. High Exploit Prob (EPSS &gt;= 0.10)</text>
+  <text x="862" y="302" text-anchor="end" class="val">6 IDs / 4 CVEs (4.3%)</text>
+  <rect x="494" y="309" width="368" height="15" rx="4" fill="#F1EFEA"/>
+  <rect x="663.3" y="309" width="29.4" height="15" rx="4" fill="#D97706"/>
+  <text x="494" y="352" class="label">5. Actively Exploited (CISA KEV)</text>
+  <text x="862" y="352" text-anchor="end" class="val">2 (1.4%)</text>
+  <rect x="494" y="359" width="368" height="15" rx="4" fill="#F1EFEA"/>
+  <rect x="665.0" y="359" width="26.0" height="15" rx="4" fill="#B91C1C"/>
+  <text x="494" y="401" class="small">CISA KEV hits: CVE-2026-48710 (starlette@0.38.6) &amp; CVE-2023-44487 (x/net@v0.10.0)</text>
+  <text x="36" y="434" class="foot">Snapshot: 2026-12-17 · CISA KEV 2026.12.16 (1849 entries) · FIRST.org EPSS v1 · govulncheck@v1.11.0.</text>
+</svg>

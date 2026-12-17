@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Multi-Ecosystem Inherited Supply-Chain Risk, Maintainer Capacity (CHAOSS CAF), and Toolchain Truth Audit"
+message: "If you use this dataset, SQLite warehouse, or methodology, please cite it using the metadata below."
+type: dataset
+authors:
+  - family-names: Mishra
+    given-names: Ashutosh
+    alias: ashum9
+repository-code: "https://github.com/ashum9/inherited-risk-multi-eco"
+url: "https://bear-inherited-risk-explorer.vercel.app"
+license: Apache-2.0
+date-released: "2026-12-17"
+keywords:
+  - openssf
+  - supply-chain-security
+  - scorecard
+  - syft
+  - guac
+  - osv
+  - chaoss-contributor-absence-factor
+  - sbom
+  - epss
+  - cisa-kev

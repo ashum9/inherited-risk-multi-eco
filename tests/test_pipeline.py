@@ -22,7 +22,13 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from inherited_risk.analyze import analyze_dataset
+from inherited_risk.capacity_and_truth import (
+    audit_workflow_texts,
+    classify_support_quadrant,
+    compute_caf_from_log_lines,
+)
 from inherited_risk.cargo_audit import inspect_depsdev_against_manifest, parse_crates_io_manifest
+from inherited_risk.charts import generate_all_charts
 from inherited_risk.cli import main as cli_main
 from inherited_risk.models import (
     coverage_triplet,
@@ -439,6 +445,168 @@ class InheritedRiskPipelineTests(unittest.TestCase):
             self.assertEqual(len(res["queries"]["coverage_by_ecosystem"]), 4)
             self.assertGreaterEqual(len(res["queries"]["q3_shared_packages_and_version_splits"]), 10)
             self.assertEqual(len(res["queries"]["go_reachability_summary"]), 8)
+            self.assertEqual(res["audited_repos_total"], 291)
+            self.assertEqual(len(res["queries"]), 10)
+
+    def test_chaoss_caf_bot_and_ai_agent_filtering(self) -> None:
+        """CHAOSS CAF excludes bots/AI agents, respects date window, and computes exact CAF."""
+        lines = [
+            "Alice\talice@example.org\t2026-01-10",
+            "Alice\talice@example.org\t2026-02-11",
+            "Alice\talice@example.org\t2026-03-12",
+            "Bob\tbob@example.org\t2026-04-01",
+            "Bob\tbob@example.org\t2026-04-02",
+            "dependabot[bot]\t49699333+dependabot[bot]@users.noreply.github.com\t2026-05-01",
+            "claude\tnoreply@anthropic.com\t2026-05-02",
+            "copilot-swe-agent\tcopilot@github.com\t2026-05-03",
+            "OldAuthor\told@example.org\t2025-11-30",  # outside CAF_WINDOW
+        ]
+        res = compute_caf_from_log_lines(lines)
+        self.assertEqual(res["human_commits"], 5)
+        self.assertEqual(res["bot_commits"], 3)
+        self.assertEqual(res["agent_commits"], 2)
+        self.assertEqual(res["authors"], 2)
+        self.assertEqual(res["caf"], 1)  # Alice has 3/5 = 60% >= 50%
+        self.assertEqual(res["top1_share"], 0.6)
+
+        dormant = compute_caf_from_log_lines(["dependabot[bot]\tbot@example.com\t2026-06-01"])
+        self.assertEqual(dormant["human_commits"], 0)
+        self.assertEqual(dormant["caf"], 0)
+
+    def test_ci_workflow_verifiability_and_support_quadrants(self) -> None:
+        """Workflow parser extracts SHA pinning/provenance/actions and routes non-shaming quadrants."""
+        wf = """
+on: [push, pull_request_target]
+jobs:
+  release:
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - uses: release-plz/action@a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2
+      - uses: sigstore/cosign-installer@v3
+      - uses: ./local-action
+"""
+        res = audit_workflow_texts([wf])
+        self.assertEqual(res["uses_refs"], 3)
+        self.assertEqual(res["sha_pinned"], 2)
+        self.assertEqual(res["fully_pinned"], 0)
+        self.assertEqual(res["sigstore_sign"], 1)
+        self.assertEqual(res["provenance"], 1)
+        self.assertEqual(res["pull_request_target"], 1)
+        self.assertEqual(res["third_party_action_repos"], ["release-plz/action", "sigstore/cosign-installer"])
+
+        self.assertEqual(
+            classify_support_quadrant(
+                is_archived=False,
+                human_commits=10,
+                caf=1,
+                scorecard_score=4.5,
+                has_verified_provenance_or_signing=False,
+                scorecard_signed_or_pkg_minus1=False,
+                case_404_recovered=True,
+                osv_count=0,
+            ),
+            "Q4_FIX_OPENSSF_TOOLING",
+        )
+        self.assertEqual(
+            classify_support_quadrant(
+                is_archived=True,
+                human_commits=5,
+                caf=1,
+                scorecard_score=3.2,
+                has_verified_provenance_or_signing=False,
+                scorecard_signed_or_pkg_minus1=False,
+                case_404_recovered=False,
+                osv_count=0,
+            ),
+            "Q3_DOWNSTREAM_UPGRADE_OR_REPLACE",
+        )
+        self.assertEqual(
+            classify_support_quadrant(
+                is_archived=False,
+                human_commits=20,
+                caf=1,
+                scorecard_score=4.2,
+                has_verified_provenance_or_signing=False,
+                scorecard_signed_or_pkg_minus1=False,
+                case_404_recovered=False,
+                osv_count=0,
+            ),
+            "Q2_SOLO_MAINTAINER_STEWARDSHIP",
+        )
+        self.assertEqual(
+            classify_support_quadrant(
+                is_archived=False,
+                human_commits=50,
+                caf=3,
+                scorecard_score=4.6,
+                has_verified_provenance_or_signing=False,
+                scorecard_signed_or_pkg_minus1=False,
+                case_404_recovered=False,
+                osv_count=0,
+            ),
+            "Q1_MULTI_MAINTAINER_HYGIENE_PR",
+        )
+
+    def test_capacity_truth_sql_queries_and_svg_charts(self) -> None:
+        """All 5 capacity/truth SQL queries and 3 SVG figures execute cleanly offline and parse as XML."""
+        import tempfile
+        import xml.etree.ElementTree as ET
+
+        repo_root = Path(__file__).resolve().parents[1]
+        cap_data = json.loads((repo_root / "data" / "capacity_and_truth_raw.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as td:
+            res = build_warehouse_and_run_queries(
+                dataset_path=repo_root / "data" / "dataset.json",
+                go_cohort_path=repo_root / "data" / "go_cohort_8.json",
+                sql_path=repo_root / "sql" / "bear_queries.sql",
+                db_path=Path(td) / "test.sqlite",
+                results_json_path=Path(td) / "results.json",
+                capacity_truth_path=repo_root / "data" / "capacity_and_truth_raw.json",
+            )
+            truth = res["queries"]["scorecard_truth_case_and_staleness"][0]
+            self.assertEqual(truth["repos_audited"], 291)
+            self.assertEqual(truth["case_404_recovered_repos"], 6)
+            self.assertEqual(truth["threshold_5_flips_due_to_staleness"], 17)
+
+            funnel = res["queries"]["discovery_vs_meaning_epss_kev_funnel"][0]
+            self.assertEqual(funnel["unique_osv_advisories"], 140)
+            self.assertEqual(funnel["advisories_in_cisa_kev"], 2)
+
+            quads = {r["support_quadrant"]: r for r in res["queries"]["support_quadrant_action_matrix"]}
+            self.assertEqual(sum(r["weak_repos_lt5"] for r in quads.values()), 126)
+
+            svgs = generate_all_charts(
+                capacity_truth=cap_data,
+                warehouse_results=res,
+                charts_dir=Path(td) / "charts",
+            )
+            self.assertEqual(len(svgs), 3)
+            for p in svgs:
+                txt = p.read_text(encoding="utf-8")
+                ET.fromstring(txt)
+                self.assertNotIn("antigravity", txt.lower())
+
+    def test_live_guac_v1_1_0_audit_receipts_and_upgraded_explorer(self) -> None:
+        """Verify live GUAC v1.1.0 32-SBOM receipts (sanitized paths) and upgraded Explorer panels."""
+        repo_root = Path(__file__).resolve().parents[1]
+        guac = json.loads((repo_root / "data" / "guac_live_v1_1_0_audit.json").read_text(encoding="utf-8"))
+        self.assertEqual(guac["sboms_total_ingested_attempt"], 32)
+        self.assertEqual(guac["cdx_1_7_rejection_test"]["has_sbom_nodes_created_from_1_7"], 0)
+        for case in guac["cdx_1_7_rejection_test"]["cases"]:
+            self.assertTrue(case["rejected_as_unknown_or_error"])
+            self.assertNotIn("/Users/", case["log_excerpt"])
+        gc = guac["graphql_counts"]
+        self.assertEqual(gc["has_sbom_total"], 32)
+        self.assertGreater(gc["is_dependency_total"], 1000)
+        self.assertEqual(gc["certify_scorecard_dates"].get("2026-08-24"), gc["certify_scorecard_total"])
+        self.assertGreater(gc["certify_vuln_edges_with_osv"], 100)
+
+        explorer = (repo_root / "docs" / "explorer.html").read_text(encoding="utf-8")
+        self.assertIn('id="capacity"', explorer)
+        self.assertIn('id="cap-quad-pills"', explorer)
+        self.assertIn('id="guac-live-grid"', explorer)
+        self.assertIn("01-inherited-caf-capacity.svg", explorer)
+        self.assertNotIn("antigravity", explorer.lower())
 
 
 if __name__ == "__main__":

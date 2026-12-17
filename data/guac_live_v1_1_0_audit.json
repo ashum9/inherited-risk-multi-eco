@@ -1,0 +1,293 @@
+{
+  "backend": "keyvalue (in-memory)",
+  "cdx_1_7_rejection_test": {
+    "cases": [
+      {
+        "file": "cargo_axum_0.7.5.cdx.json",
+        "log_excerpt": "{\"level\":\"error\",\"ts\":1797461792.5879838,\"caller\":\"cmd/files.go:185\",\"msg\":\"completed ingestion with error, 0 of 1 were successful - the following files did not ingest successfully:  file://<repo>/data/sboms/cargo_axum_0",
+        "rejected_as_unknown_or_error": true,
+        "returncode": 0
+      },
+      {
+        "file": "pypi_fastapi_0.115.0.cdx.json",
+        "log_excerpt": "{\"level\":\"error\",\"ts\":1797461792.63449,\"caller\":\"cmd/files.go:185\",\"msg\":\"completed ingestion with error, 0 of 1 were successful - the following files did not ingest successfully:  file://<repo>/data/sboms/pypi_fastapi_0",
+        "rejected_as_unknown_or_error": true,
+        "returncode": 0
+      },
+      {
+        "file": "npm_axios_1.7.7.cdx.json",
+        "log_excerpt": "{\"level\":\"error\",\"ts\":1797461792.679845,\"caller\":\"cmd/files.go:185\",\"msg\":\"completed ingestion with error, 0 of 1 were successful - the following files did not ingest successfully:  file://<repo>/data/sboms/npm_axios_1.7",
+        "rejected_as_unknown_or_error": true,
+        "returncode": 0
+      },
+      {
+        "file": "go_github.com__gin-gonic__gin_v1.9.1.cdx.json",
+        "log_excerpt": "{\"level\":\"error\",\"ts\":1797461792.721243,\"caller\":\"cmd/files.go:185\",\"msg\":\"completed ingestion with error, 0 of 1 were successful - the following files did not ingest successfully:  file://<repo>/data/sboms/go_github.com",
+        "rejected_as_unknown_or_error": true,
+        "returncode": 0
+      }
+    ],
+    "has_sbom_nodes_created_from_1_7": 0,
+    "tested_files": 4
+  },
+  "depsdevclient_git_scheme_log_errors": 13,
+  "enrichment_flags": [
+    "--add-vuln-on-ingest",
+    "--add-depsdev-on-ingest"
+  ],
+  "graphql_counts": {
+    "certify_scorecard_dates": {
+      "2026-08-24": 205
+    },
+    "certify_scorecard_total": 205,
+    "certify_scorecard_unique_repos": 205,
+    "certify_vuln_by_ecosystem": {
+      "cargo": 5,
+      "golang": 144,
+      "npm": 42,
+      "pypi": 24
+    },
+    "certify_vuln_edges_with_osv": 215,
+    "certify_vuln_unique_ids": 148,
+    "has_sbom_total": 32,
+    "has_source_at_by_ecosystem": {
+      "cargo": 237,
+      "golang": 40,
+      "npm": 83,
+      "pypi": 35
+    },
+    "has_source_at_total": 395,
+    "is_dependency_by_ecosystem": {
+      "cargo": {
+        "DIRECT": 515
+      },
+      "guac": {
+        "DIRECT": 8,
+        "UNKNOWN": 490
+      },
+      "npm": {
+        "DIRECT": 173
+      },
+      "pypi": {
+        "DIRECT": 44
+      }
+    },
+    "is_dependency_by_kind": {
+      "DIRECT": 740,
+      "UNKNOWN": 490
+    },
+    "is_dependency_total": 1230,
+    "package_versions_by_type": {
+      "cargo": 203,
+      "golang": 42,
+      "guac": 37,
+      "npm": 84,
+      "pypi": 30
+    }
+  },
+  "guac_version": "v1.1.0 (github.com/guacsec/guac@v1.1.0)",
+  "has_source_at_hosts": {
+    "github.com/Actyx": 2,
+    "github.com/BurntSushi": 4,
+    "github.com/ChALkeR": 1,
+    "github.com/Frommi/miniz_oxide/tree/master": 1,
+    "github.com/Raynos": 2,
+    "github.com/Rob--W": 1,
+    "github.com/RustCrypto": 1,
+    "github.com/Stebalien": 1,
+    "github.com/agronholm": 4,
+    "github.com/alacritty": 1,
+    "github.com/alexindigo": 1,
+    "github.com/allan2": 1,
+    "github.com/annotated-types": 1,
+    "github.com/axios": 1,
+    "github.com/beorn7": 1,
+    "github.com/bitflags": 2,
+    "github.com/bluss": 1,
+    "github.com/briansmith": 2,
+    "github.com/broofa": 1,
+    "github.com/bytecodealliance": 3,
+    "github.com/bytedance": 1,
+    "github.com/certifi": 2,
+    "github.com/cespare": 1,
+    "github.com/chalk": 1,
+    "github.com/chenzhuoyu": 1,
+    "github.com/chronotope": 1,
+    "github.com/clap-rs": 3,
+    "github.com/comex": 1,
+    "github.com/component": 2,
+    "github.com/dalek-cryptography": 1,
+    "github.com/dbader": 1,
+    "github.com/dougwilson": 1,
+    "github.com/dtolnay": 18,
+    "github.com/encode": 3,
+    "github.com/es-shims": 5,
+    "github.com/expressjs": 3,
+    "github.com/fastapi": 1,
+    "github.com/fitzgen": 1,
+    "github.com/follow-redirects": 1,
+    "github.com/gabriel-vasile": 1,
+    "github.com/gentoo90": 1,
+    "github.com/gimli-rs": 3,
+    "github.com/gin-contrib": 1,
+    "github.com/gin-gonic": 1,
+    "github.com/go-playground": 3,
+    "github.com/goccy": 1,
+    "github.com/gorilla": 1,
+    "github.com/hsivonen": 5,
+    "github.com/hyperium": 14,
+    "github.com/ibraheemdev": 1,
+    "github.com/inconshreveable": 1,
+    "github.com/indexmap-rs": 2,
+    "github.com/inspect-js": 4,
+    "github.com/jawah": 1,
+    "github.com/jonathanong": 1,
+    "github.com/jshttp": 21,
+    "github.com/json-iterator": 1,
+    "github.com/kjd": 3,
+    "github.com/klauspost": 1,
+    "github.com/kornelski": 2,
+    "github.com/krisprice": 1,
+    "github.com/lambda-fairy": 1,
+    "github.com/leodido": 1,
+    "github.com/ljharb": 20,
+    "github.com/lukeed": 1,
+    "github.com/marshallpierce": 1,
+    "github.com/matklad": 2,
+    "github.com/mattn": 1,
+    "github.com/matttproud": 1,
+    "github.com/mcgoo": 1,
+    "github.com/microsoft": 16,
+    "github.com/modern-go": 2,
+    "github.com/mullvad": 2,
+    "github.com/mystor": 1,
+    "github.com/nox": 2,
+    "github.com/oyvindln": 1,
+    "github.com/pallets": 6,
+    "github.com/pallets-eco": 1,
+    "github.com/pelletier": 1,
+    "github.com/pillarjs": 5,
+    "github.com/polyfill-rs": 2,
+    "github.com/prometheus": 4,
+    "github.com/psf": 1,
+    "github.com/pydantic": 3,
+    "github.com/pyfisch": 1,
+    "github.com/python": 2,
+    "github.com/python-hyper": 1,
+    "github.com/python-trio": 1,
+    "github.com/python-validators": 1,
+    "github.com/r-efi": 1,
+    "github.com/raphlinus": 2,
+    "github.com/rapidfuzz": 1,
+    "github.com/rust-cli": 6,
+    "github.com/rust-lang": 24,
+    "github.com/rust-native-tls": 1,
+    "github.com/rust-openssl": 2,
+    "github.com/rust-random": 1,
+    "github.com/rusticstuff": 1,
+    "github.com/rustls": 7,
+    "github.com/seanmonstar": 6,
+    "github.com/serde-rs": 8,
+    "github.com/servo": 6,
+    "github.com/servo/rust-url": 3,
+    "github.com/sfackler": 2,
+    "github.com/simov": 1,
+    "github.com/sindresorhus": 1,
+    "github.com/sirupsen": 1,
+    "github.com/smallvec": 2,
+    "github.com/smol-rs": 3,
+    "github.com/spf13": 2,
+    "github.com/steffengy": 1,
+    "github.com/storyyeller": 1,
+    "github.com/stream-utils": 3,
+    "github.com/sunfishcode": 1,
+    "github.com/taiki-e": 5,
+    "github.com/theskumar": 1,
+    "github.com/thomcc": 1,
+    "github.com/tj": 1,
+    "github.com/tokio-rs": 18,
+    "github.com/tower-rs": 4,
+    "github.com/twitchyliquid64": 1,
+    "github.com/ugorji": 1,
+    "github.com/uiri": 1,
+    "github.com/unicode-org": 18,
+    "github.com/unicode-rs": 1,
+    "github.com/urllib3": 1,
+    "github.com/vercel": 1,
+    "github.com/visionmedia": 2,
+    "github.com/wasm-bindgen": 1,
+    "github.com/wasm-bindgen/wasm-bindgen/tree/main/crates": 1,
+    "github.com/wasm-bindgen/wasm-bindgen/tree/master/crates": 5,
+    "github.com/wesleytodd": 1,
+    "github.com/yaahc": 1,
+    "github.com/zeit": 1,
+    "go.googlesource.com": 10
+  },
+  "ingest_returncode": 0,
+  "ingest_seconds": 25.66,
+  "sboms_total_ingested_attempt": 32,
+  "schema_version": "1.0.0",
+  "snapshot_date": "2026-12-17",
+  "top_shared_packages_in_guac": [
+    {
+      "package": "cargo:libc",
+      "parent_packages": 20
+    },
+    {
+      "package": "cargo:proc-macro2",
+      "parent_packages": 16
+    },
+    {
+      "package": "cargo:quote",
+      "parent_packages": 16
+    },
+    {
+      "package": "cargo:tokio",
+      "parent_packages": 16
+    },
+    {
+      "package": "cargo:bytes",
+      "parent_packages": 14
+    },
+    {
+      "package": "cargo:pin-project-lite",
+      "parent_packages": 14
+    },
+    {
+      "package": "cargo:syn",
+      "parent_packages": 14
+    },
+    {
+      "package": "cargo:windows-sys",
+      "parent_packages": 14
+    },
+    {
+      "package": "cargo:http",
+      "parent_packages": 11
+    },
+    {
+      "package": "npm:es-errors",
+      "parent_packages": 11
+    },
+    {
+      "package": "cargo:cfg-if",
+      "parent_packages": 10
+    },
+    {
+      "package": "cargo:futures-core",
+      "parent_packages": 10
+    },
+    {
+      "package": "cargo:serde",
+      "parent_packages": 10
+    },
+    {
+      "package": "cargo:tower-service",
+      "parent_packages": 9
+    },
+    {
+      "package": "cargo:futures-util",
+      "parent_packages": 8
+    }
+  ]
+}

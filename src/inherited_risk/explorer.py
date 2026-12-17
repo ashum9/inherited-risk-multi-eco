@@ -69,6 +69,8 @@ def _build_explorer_payload(
     cargo_audit: dict[str, Any],
     sbom_audit: dict[str, Any] | None = None,
     cargo_audit_csv: Path | None = None,
+    capacity_truth: dict[str, Any] | None = None,
+    guac_live: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Assemble compact, self-contained JSON payload embedded safely inside the static HTML."""
     nodes_by_purl = {n["purl"]: n for n in dataset["nodes"]}
@@ -154,6 +156,63 @@ def _build_explorer_payload(
             "guac_shared_packages_ge_2_roots_count": sbom_audit.get("guac_shared_packages_ge_2_roots_count", 65),
         }
 
+    capacity_payload = None
+    if capacity_truth:
+        repos = capacity_truth.get("repo_records") or []
+        weak_repos = [r for r in repos if r.get("canonical_score") is not None and float(r["canonical_score"]) < 5.0]
+        funnel = capacity_truth.get("vuln_meaning_funnel") or {}
+        pkgs = capacity_truth.get("package_provenance") or []
+        att_pkgs = [p for p in pkgs if int(p.get("verified_attestations") or 0) > 0]
+        wf_repos = [r for r in repos if int(r.get("workflows") or 0) > 0]
+        capacity_payload = {
+            "snapshot_date": capacity_truth.get("snapshot_date", "2026-12-17"),
+            "caf_window": capacity_truth.get("caf_window", ["2025-12-01", "2026-11-30"]),
+            "total_repos": len(repos),
+            "weak_repos": len(weak_repos),
+            "weak_caf_le1": sum(1 for r in weak_repos if int(r["caf"]) <= 1),
+            "weak_caf_3plus": sum(1 for r in weak_repos if int(r["caf"]) >= 3),
+            "with_workflows": len(wf_repos),
+            "fully_pinned": sum(1 for r in wf_repos if int(r["fully_pinned"]) == 1),
+            "all_three_verifiable": sum(
+                1 for r in repos if int(r["fully_pinned"]) and int(r["sigstore_sign"]) and int(r["provenance"])
+            ),
+            "pull_request_target": sum(1 for r in repos if int(r["pull_request_target"]) == 1),
+            "case_404_recovered": sum(1 for r in repos if int(r["case_404_recovered"]) == 1),
+            "uppercase_repos": sum(1 for r in repos if int(r["has_uppercase"]) == 1),
+            "threshold_5_flips": sum(1 for r in repos if int(r["threshold_5_flip"]) == 1),
+            "attested_pkgs": len(att_pkgs),
+            "attested_sr_miss": sum(1 for p in att_pkgs if p.get("live_signed_releases") in (-1, 0, None)),
+            "osv_total": int(funnel.get("unique_osv_advisories") or 0),
+            "cves_mapped": int(funnel.get("unique_cves_mapped") or 0),
+            "go_vulns_total": int(funnel.get("go_osv_dep_vulns_total") or 0),
+            "go_vulns_reachable": int(funnel.get("go_osv_dep_vulns_reachable") or 0),
+            "epss_ge_0_10": int(funnel.get("advisories_epss_ge_0_10") or 0),
+            "cisa_kev": int(funnel.get("advisories_in_cisa_kev") or 0),
+            "repos": [
+                {
+                    "slug": r["canonical_slug"],
+                    "score": r.get("canonical_score"),
+                    "dd": r.get("depsdev_score"),
+                    "caf": int(r["caf"]),
+                    "commits": int(r["human_commits"]),
+                    "arch": int(r["is_archived"]),
+                    "quad": r["support_quadrant"],
+                    "pin": int(r["fully_pinned"]),
+                    "c404": int(r["case_404_recovered"]),
+                    "flip": int(r["threshold_5_flip"]),
+                }
+                for r in sorted(
+                    repos,
+                    key=lambda x: (
+                        0 if (x.get("canonical_score") is not None and float(x["canonical_score"]) < 5.0) else 1,
+                        float(x["canonical_score"]) if x.get("canonical_score") is not None else 99.0,
+                        int(x["caf"]),
+                        x["canonical_slug"].lower(),
+                    ),
+                )
+            ],
+        }
+
     return {
         "retrieved_at": dataset["retrieved_at"],
         "audit_date": cargo_audit.get("audit_date", "2026-12-07"),
@@ -173,6 +232,8 @@ def _build_explorer_payload(
         "cargo_leaking_crates": _load_top_leaking_crates(cargo_audit_csv),
         "cargo_pilot_deltas": cargo_audit.get("roots_runtime_vs_depsdev_delta") or [],
         "sbom_audit_headline": sbom_headline,
+        "capacity_audit": capacity_payload,
+        "guac_live": guac_live,
     }
 
 
@@ -184,6 +245,8 @@ def generate_explorer_html(
     *,
     sbom_audit: dict[str, Any] | None = None,
     cargo_audit_csv: Path | None = None,
+    capacity_truth: dict[str, Any] | None = None,
+    guac_live: dict[str, Any] | None = None,
 ) -> list[Path]:
     """Write a zero-backend interactive HTML explorer to one or more output paths."""
     payload = _build_explorer_payload(
@@ -192,6 +255,8 @@ def generate_explorer_html(
         cargo_audit,
         sbom_audit=sbom_audit,
         cargo_audit_csv=cargo_audit_csv,
+        capacity_truth=capacity_truth,
+        guac_live=guac_live,
     )
     embedded_json = json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
     repo_url = html.escape(payload["repo_url"])
@@ -1455,6 +1520,96 @@ def generate_explorer_html(
         margin-top: var(--s-3);
       }}
     }}
+    /* Capacity, 4-Quadrant Support Router & Live GUAC v1.1.0 Section */
+    .cap-kpis {{
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: var(--s-4);
+    }}
+    .cap-kpi {{
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 16px 18px;
+    }}
+    .cap-kpi .t-stat {{
+      font-size: clamp(24px, 2.8vw, 34px);
+      line-height: 1.05;
+      margin: 4px 0 6px;
+    }}
+    .cap-filters {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }}
+    .cap-pill-row {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }}
+    .cap-pill {{
+      border: 1px solid var(--line);
+      background: #f6f5f2;
+      color: var(--p-ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }}
+    .cap-pill[aria-pressed="true"] {{
+      background: var(--p-ink);
+      border-color: var(--p-ink);
+      color: #ffffff;
+    }}
+    .cap-table-scroll {{
+      max-height: 360px;
+      overflow-y: auto;
+    }}
+    .cap-charts-grid {{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: var(--s-4);
+    }}
+    .cap-chart-card {{
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }}
+    .cap-chart-card img {{
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      display: block;
+    }}
+    .quad-badge {{
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+    }}
+    .quad-q3 {{ background: #fee2e2; color: #991b1b; }}
+    .quad-q2 {{ background: #fef3c7; color: #92400e; }}
+    .quad-q1 {{ background: #dbeafe; color: #1e40af; }}
+    .quad-q4 {{ background: #ccfbf1; color: #115e59; }}
+    @media (max-width: 960px) {{
+      .cap-kpis {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+      .cap-charts-grid {{ grid-template-columns: 1fr; }}
+    }}
     @media (max-width: 639px) {{
       main > section#workbench,
       main > section#sweep,
@@ -1736,6 +1891,7 @@ def generate_explorer_html(
         <div class="nav__item"><a class="nav__link" href="#findings">Findings</a></div>
         <div class="nav__item"><a class="nav__link" href="#sweep">Thresholds</a></div>
         <div class="nav__item"><a class="nav__link" href="#deps">Dependencies</a></div>
+        <div class="nav__item"><a class="nav__link" href="#capacity">Capacity &amp; GUAC</a></div>
         <div class="nav__item"><a class="nav__link" href="#audit-lab">Lockfile Lab</a></div>
         <div class="nav__item"><a class="nav__link" href="#provenance">Verify Data</a></div>
       </nav>
@@ -1755,9 +1911,9 @@ def generate_explorer_html(
       <div class="wrap">
         <div class="hero-text">
           <div class="hero__c">
-            <a class="pill" href="#provenance"><span>Snapshot 2026-12-07</span><span class="muted">24 pilot roots · M=50 Cargo audit · Verify JSON</span></a>
+            <a class="pill" href="#capacity"><span>Snapshot 2026-12-17</span><span class="muted">32 roots (4 ecos) · 291 repos CHAOSS CAF · Live GUAC v1.1.0</span></a>
             <h1 id="hero-h">Open-source dependency security explorer</h1>
-            <p class="hero__lead">Scrub Scorecard thresholds across 24 pinned Cargo, PyPI, and npm trees, inspect lockfile edges, and review missing check signals.</p>
+            <p class="hero__lead">Scrub Scorecard thresholds across Cargo, PyPI, npm, and Go trees, inspect maintainer capacity (CHAOSS CAF) across 291 repos, and verify live GUAC v1.1.0 &amp; upstream Go fixes offline.</p>
             <div class="btn-row">
               <a class="btn btn--primary" href="#workbench">Compare trees</a>
               <a class="btn btn--secondary" href="#findings">Read findings</a>
@@ -2057,6 +2213,65 @@ def generate_explorer_html(
       </div>
     </section>
 
+    <!-- SCREEN 5A-2: WHO CARRIES THE INHERITED FLOOD? (291-REPO CHAOSS CAF + 4-QUADRANT ROUTER + LIVE GUAC v1.1.0) -->
+    <section class="section" id="capacity" aria-labelledby="cap-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="cap-h">Who carries the inherited flood? (291 repos · 4 ecosystems · Live GUAC v1.1.0)</h2>
+          <p class="t-body findings-sub">Joining CHAOSS Contributor Absence Factor (<code class="mono">2025-12-01..2026-11-30</code>, excluding bots &amp; AI agents), CI release verifiability, Scorecard case/staleness truth, <code class="mono">govulncheck</code>/EPSS/CISA KEV, and live <code class="mono">GUAC v1.1.0</code> across Cargo, PyPI, npm, and Go.</p>
+        </div>
+
+        <div id="cap-kpis" class="cap-kpis" aria-live="polite"></div>
+
+        <div class="ui ui-panel wb-panel-table" style="margin-top: var(--s-4);" data-visual>
+          <div class="cap-filters">
+            <div class="cap-pill-row" id="cap-quad-pills" role="group" aria-label="Filter by non-shaming support quadrant">
+              <button type="button" class="cap-pill" data-quad="WEAK_ALL" aria-pressed="true">All Weak &lt;5.0 (126)</button>
+              <button type="button" class="cap-pill" data-quad="Q3_DOWNSTREAM_UPGRADE_OR_REPLACE" aria-pressed="false">Q3 Downstream (55)</button>
+              <button type="button" class="cap-pill" data-quad="Q2_SOLO_MAINTAINER_STEWARDSHIP" aria-pressed="false">Q2 Solo CAF=1 (48)</button>
+              <button type="button" class="cap-pill" data-quad="Q1_MULTI_MAINTAINER_HYGIENE_PR" aria-pressed="false">Q1 1-PR Hygiene (17)</button>
+              <button type="button" class="cap-pill" data-quad="Q4_FIX_OPENSSF_TOOLING" aria-pressed="false">Q4 Fix Tooling (6)</button>
+              <button type="button" class="cap-pill" data-quad="ALL_291" aria-pressed="false">All 291 Repos</button>
+            </div>
+            <input id="cap-search-input" class="wb-input" type="search" placeholder="Search 291 GitHub repos..." style="max-width: 240px;">
+          </div>
+          <div class="cap-table-scroll">
+            <table class="wb-table">
+              <caption id="cap-table-caption">Non-shaming 4-quadrant support routing across 291 mapped GitHub dependency repositories</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Repository (canonical casing)</th>
+                  <th scope="col">Live Scorecard</th>
+                  <th scope="col">CHAOSS CAF</th>
+                  <th scope="col">12m Human Commits</th>
+                  <th scope="col">Signals</th>
+                  <th scope="col">Non-shaming Support Quadrant</th>
+                </tr>
+              </thead>
+              <tbody id="cap-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="guac-live-grid" class="grid" style="margin-top: var(--s-4);"></div>
+
+        <div class="cap-charts-grid">
+          <a class="cap-chart-card" href="charts/01-inherited-caf-capacity.svg" target="_blank" rel="noopener noreferrer">
+            <img src="charts/01-inherited-caf-capacity.svg" alt="CHAOSS CAF distribution across 291 dependency repos" loading="lazy">
+            <span class="t-small"><strong>Figure 1:</strong> 86.5% of weak deps sit at CAF &lt;= 1</span>
+          </a>
+          <a class="cap-chart-card" href="charts/02-tooling-truth-and-meaning-funnel.svg" target="_blank" rel="noopener noreferrer">
+            <img src="charts/02-tooling-truth-and-meaning-funnel.svg" alt="Signal join distortions and OSV to CISA KEV funnel" loading="lazy">
+            <span class="t-small"><strong>Figure 2:</strong> Tooling truth &amp; OSV -> KEV funnel</span>
+          </a>
+          <a class="cap-chart-card" href="charts/03-non-shaming-support-quadrants.svg" target="_blank" rel="noopener noreferrer">
+            <img src="charts/03-non-shaming-support-quadrants.svg" alt="Non-shaming 4-quadrant support matrix" loading="lazy">
+            <span class="t-small"><strong>Figure 3:</strong> Non-shaming 4-quadrant action router</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- SCREEN 5B: BEFORE/AFTER DEV-LEAK GRAPH + IN-BROWSER LOCKFILE LAB -->
     <section class="section" id="audit-lab" aria-labelledby="audit-lab-h">
       <div class="wrap">
@@ -2139,13 +2354,15 @@ def generate_explorer_html(
               <span class="t-label">Source repository &amp; raw data files</span>
               <div class="prov-links">
                 <a href="{repo_url}" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+                <a href="CAPACITY_AND_TRUTH_REPORT.md">291-Repo CAF &amp; Truth Report</a>
+                <a href="CROSS_TOOL_TRUTH_MATRIX.md">4-Eco Truth Matrix</a>
+                <a href="DATA_DICTIONARY.md">Data Dictionary</a>
                 <a href="METHOD.md">METHOD.md</a>
-                <a href="SBOM_AND_GUAC_AUDIT.md">24-SBOM &amp; GUAC audit</a>
+                <a href="SBOM_AND_GUAC_AUDIT.md">SBOM &amp; GUAC Audit</a>
                 <a href="REPORTING_PRINCIPLES.md">Fair reporting rules</a>
-                <a href="{repo_url}/blob/main/data/dataset.json" target="_blank" rel="noopener noreferrer">dataset.json</a>
-                <a href="{repo_url}/blob/main/data/cargo_audit_summary.json" target="_blank" rel="noopener noreferrer">cargo_audit_summary.json</a>
-                <a href="{repo_url}/blob/main/data/sbom_audit_summary.json" target="_blank" rel="noopener noreferrer">sbom_audit_summary.json</a>
-                <a href="{repo_url}/blob/main/data/manifest.sha256" target="_blank" rel="noopener noreferrer">manifest.sha256 (136 files)</a>
+                <a href="{repo_url}/blob/main/data/repo_capacity_truth.csv" target="_blank" rel="noopener noreferrer">repo_capacity_truth.csv</a>
+                <a href="{repo_url}/blob/main/data/guac_live_v1_1_0_audit.json" target="_blank" rel="noopener noreferrer">Live GUAC v1.1.0 JSON</a>
+                <a href="{repo_url}/blob/main/data/manifest.sha256" target="_blank" rel="noopener noreferrer">manifest.sha256</a>
                 <a href="https://github.com/ossf/scorecard/pull/5548" target="_blank" rel="noopener noreferrer">Upstream Scorecard #5548</a>
               </div>
             </div>
@@ -3447,6 +3664,133 @@ def generate_explorer_html(
           lfInput.value = "";
           renderLockfileResult();
         }});
+      }}
+
+      // --- 291-Repo CHAOSS CAF, 4-Quadrant Support Router & Live GUAC v1.1.0 ---
+      const capSec = document.getElementById("capacity");
+      if (capSec && DATA.capacity_audit) {{
+        const ca = DATA.capacity_audit;
+        const kpiBox = document.getElementById("cap-kpis");
+        if (kpiBox) {{
+          const wkPct = (100 * ca.weak_caf_le1 / Math.max(ca.weak_repos, 1)).toFixed(1);
+          const kevPct = (100 * ca.cisa_kev / Math.max(ca.osv_total, 1)).toFixed(1);
+          const goPct = (100 * ca.go_vulns_reachable / Math.max(ca.go_vulns_total, 1)).toFixed(1);
+          const kpis = [
+            ["Weak deps at CAF <= 1", `${{wkPct}}%`, `${{ca.weak_caf_le1}}/${{ca.weak_repos}} weak (<5.0) repos; only ${{ca.weak_caf_3plus}} have CAF >= 3`],
+            ["CI all-3 verifiable", `${{ca.all_three_verifiable}} / ${{ca.total_repos}}`, `${{ca.fully_pinned}}/${{ca.with_workflows}} SHA-pinned · ${{ca.pull_request_target}} pull_request_target`],
+            ["deps.dev staleness flips", `${{ca.threshold_5_flips}}`, `98d median lag · ${{ca.case_404_recovered}}/${{ca.uppercase_repos}} case-404 recovered · ${{ca.attested_sr_miss}}/${{ca.attested_pkgs}} attested SR miss`],
+            ["OSV -> CISA KEV funnel", `${{ca.cisa_kev}} / ${{ca.osv_total}}`, `${{kevPct}}% KEV · ${{ca.epss_ge_0_10}} EPSS>=0.1 · Go reachable ${{ca.go_vulns_reachable}}/${{ca.go_vulns_total}} (${{goPct}}%)`],
+          ];
+          for (const [lbl, val, sub] of kpis) {{
+            const c = el("div", "cap-kpi");
+            c.appendChild(el("div", "t-label muted", lbl));
+            c.appendChild(el("div", "t-stat", val));
+            c.appendChild(el("div", "t-small muted", sub));
+            kpiBox.appendChild(c);
+          }}
+        }}
+
+        const QUAD_META = {{
+          Q3_DOWNSTREAM_UPGRADE_OR_REPLACE: ["Q3 · Downstream Upgrade", "quad-q3"],
+          Q2_SOLO_MAINTAINER_STEWARDSHIP: ["Q2 · Solo Stewardship", "quad-q2"],
+          Q1_MULTI_MAINTAINER_HYGIENE_PR: ["Q1 · 1-PR Hygiene", "quad-q1"],
+          Q4_FIX_OPENSSF_TOOLING: ["Q4 · Fix OpenSSF Tooling", "quad-q4"],
+        }};
+        let activeQuad = "WEAK_ALL";
+        const capTbody = document.getElementById("cap-tbody");
+        const capSearch = document.getElementById("cap-search-input");
+        const capCaption = document.getElementById("cap-table-caption");
+
+        function renderCapTable() {{
+          if (!capTbody) return;
+          const q = (capSearch && capSearch.value || "").trim().toLowerCase();
+          const filtered = ca.repos.filter((r) => {{
+            if (activeQuad === "WEAK_ALL") {{
+              if (r.score === null || r.score >= 5.0) return false;
+            }} else if (activeQuad !== "ALL_291") {{
+              if (r.quad !== activeQuad || r.score === null || r.score >= 5.0) return false;
+            }}
+            if (q && !r.slug.toLowerCase().includes(q) && !r.quad.toLowerCase().includes(q)) return false;
+            return true;
+          }});
+          capTbody.textContent = "";
+          if (capCaption) {{
+            capCaption.textContent = `Showing ${{filtered.length}} of ${{ca.total_repos}} audited GitHub dependency repositories (CAF window ${{ca.caf_window[0]}}..${{ca.caf_window[1]}})`;
+          }}
+          for (const r of filtered.slice(0, 80)) {{
+            const tr = document.createElement("tr");
+            const th = document.createElement("th");
+            th.scope = "row";
+            const a = document.createElement("a");
+            a.href = `https://github.com/${{r.slug}}`;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.className = "mono";
+            a.textContent = r.slug;
+            th.appendChild(a);
+            tr.appendChild(th);
+
+            const tdSc = el("td", "mono", r.score === null ? "unscored" : r.score.toFixed(1));
+            tdSc.dataset.label = "Live Scorecard";
+            tr.appendChild(tdSc);
+
+            const tdCaf = el("td", "mono", r.arch ? `${{r.caf}} (archived)` : String(r.caf));
+            tdCaf.dataset.label = "CHAOSS CAF";
+            tr.appendChild(tdCaf);
+
+            const tdCom = el("td", "mono", String(r.commits));
+            tdCom.dataset.label = "12m Human Commits";
+            tr.appendChild(tdCom);
+
+            const sigs = [];
+            if (r.c404) sigs.push("case-404");
+            if (r.flip) sigs.push(`flip:${{r.dd}}->${{r.score}}`);
+            if (r.pin) sigs.push("SHA-pinned");
+            const tdSig = el("td", "t-small mono", sigs.join(" · ") || "—");
+            tdSig.dataset.label = "Signals";
+            tr.appendChild(tdSig);
+
+            const tdQ = document.createElement("td");
+            tdQ.dataset.label = "Support Quadrant";
+            const [qlbl, qcls] = QUAD_META[r.quad] || [r.quad, ""];
+            tdQ.appendChild(el("span", `quad-badge ${{qcls}}`, qlbl));
+            tr.appendChild(tdQ);
+            capTbody.appendChild(tr);
+          }}
+        }}
+
+        document.querySelectorAll("#cap-quad-pills .cap-pill").forEach((btn) => {{
+          btn.addEventListener("click", () => {{
+            activeQuad = btn.dataset.quad || "WEAK_ALL";
+            document.querySelectorAll("#cap-quad-pills .cap-pill").forEach((b) => {{
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            }});
+            renderCapTable();
+          }});
+        }});
+        if (capSearch) capSearch.addEventListener("input", renderCapTable);
+        renderCapTable();
+
+        const guacGrid = document.getElementById("guac-live-grid");
+        if (guacGrid) {{
+          const g = DATA.guac_live;
+          const card1 = el("div", "span-6 ui ui-panel lab-panel");
+          card1.appendChild(el("h3", "t-card", g ? `Live GUAC ${{g.guac_version || "v1.1.0"}} execution (32 SBOMs · 4 ecosystems)` : "GUAC v1.1.0 & CycloneDX order-invariance proof"));
+          if (g && g.graphql_counts) {{
+            const gc = g.graphql_counts;
+            card1.appendChild(el("p", "t-small", `Ran live guacgql + guacone (keyvalue in-memory) across all ${{g.sboms_total_ingested_attempt}} real Syft SBOMs (Cargo, PyPI, npm, Go). CycloneDX 1.7 rejected (${{g.cdx_1_7_rejection_test.has_sbom_nodes_created_from_1_7}} HasSBOM); CycloneDX 1.6 pinning ingested ${{gc.has_sbom_total}} HasSBOM, ${{gc.is_dependency_total}} IsDependency edges, ${{gc.has_source_at_total}} HasSourceAt, ${{gc.certify_scorecard_total}} CertifyScorecard, and ${{gc.certify_vuln_edges_with_osv}} CertifyVuln records.`));
+          }} else {{
+            card1.appendChild(el("p", "t-small", "Two-pass adjacency-indexed CycloneDX parser recovers 594/594 indirect edges identically in forward and reversed order across Cargo, PyPI, and npm."));
+          }}
+          guacGrid.appendChild(card1);
+
+          const card2 = el("div", "span-6 start-7 ui ui-panel lab-panel");
+          card2.appendChild(el("h3", "t-card", "Two upstream Go PRs across core BEAR tools"));
+          card2.appendChild(el("p", "t-small", "1) ossf/scorecard#5548 (22/22 CI green): fixes Rust release-plz Packaging: -1 detection (axum, libc, hashbrown). 2) anchore/syft#5706 (fix/package-lock-scoped-relationships): fixes npm package-lock.json v2/v3 ancestor node_modules scoping, eliminating phantom direct edges on express@5.1.0 (28->27), fastify@5.3.2 (16->15), and express@4.21.1 (32->31)."));
+          guacGrid.appendChild(card2);
+        }}
+      }} else if (capSec) {{
+        capSec.hidden = true;
       }}
 
       // --- Download Public Snapshot JSON (Feature #5) ---

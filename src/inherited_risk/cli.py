@@ -19,6 +19,7 @@ from .analyze import (
     export_one_page_visual_summary,
 )
 from .cargo_audit import filter_depsdev_cargo_tree, run_cargo_audit
+from .charts import generate_all_charts
 from .collect import run_collection
 from .explorer import generate_explorer_html
 from .sbom_audit import (
@@ -26,7 +27,11 @@ from .sbom_audit import (
     generate_pypi_and_npm_sboms,
     run_sbom_audit,
 )
-from .warehouse import build_warehouse_and_run_queries, export_cross_tool_truth_matrix
+from .warehouse import (
+    build_warehouse_and_run_queries,
+    export_capacity_and_truth_report,
+    export_cross_tool_truth_matrix,
+)
 
 
 def _tool_version(cmd: list[str]) -> str:
@@ -306,6 +311,28 @@ def main(argv: list[str] | None = None) -> int:
                     syft_npm_audit=syft_npm,
                     out_path=docs_dir / "CROSS_TOOL_TRUTH_MATRIX.md",
                 )
+            cap_data = None
+            cap_path = args.out / "capacity_and_truth_raw.json"
+            if cap_path.exists():
+                cap_data = json.loads(cap_path.read_text(encoding="utf-8"))
+                generate_all_charts(
+                    capacity_truth=cap_data,
+                    warehouse_results=wh_res,
+                    charts_dir=docs_dir / "charts",
+                )
+                export_capacity_and_truth_report(
+                    warehouse_results=wh_res,
+                    capacity_truth=cap_data,
+                    out_path=docs_dir / "CAPACITY_AND_TRUTH_REPORT.md",
+                )
+        else:
+            cap_data = None
+        guac_live_path = args.out / "guac_live_v1_1_0_audit.json"
+        guac_live = (
+            json.loads(guac_live_path.read_text(encoding="utf-8"))
+            if guac_live_path.exists()
+            else None
+        )
         generate_explorer_html(
             ds,
             ana,
@@ -313,6 +340,8 @@ def main(argv: list[str] | None = None) -> int:
             out_paths=(docs_dir / "explorer.html", docs_dir / "index.html"),
             sbom_audit=sbom_aud,
             cargo_audit_csv=args.out / "cargo_audit_50.csv",
+            capacity_truth=cap_data,
+            guac_live=guac_live,
         )
         headlines = _extract_headlines(ds, ana, aud)
         _print_headline_table(ds, ana, aud, headlines)
@@ -380,6 +409,20 @@ def main(argv: list[str] | None = None) -> int:
             syft_npm_audit=syft_npm,
             out_path=args.report,
         )
+        cap_path = args.out / "capacity_and_truth_raw.json"
+        if cap_path.exists():
+            cap_data = json.loads(cap_path.read_text(encoding="utf-8"))
+            docs_dir = args.report.parent
+            generate_all_charts(
+                capacity_truth=cap_data,
+                warehouse_results=wh_res,
+                charts_dir=docs_dir / "charts",
+            )
+            export_capacity_and_truth_report(
+                warehouse_results=wh_res,
+                capacity_truth=cap_data,
+                out_path=docs_dir / "CAPACITY_AND_TRUTH_REPORT.md",
+            )
         print(
             json.dumps(
                 {

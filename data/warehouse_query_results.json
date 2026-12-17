@@ -9,6 +9,7 @@
   "roots_total": 32,
   "unique_packages_total": 396,
   "dependency_edges_total": 457,
+  "audited_repos_total": 291,
   "queries": {
     "coverage_by_ecosystem": [
       {
@@ -671,6 +672,134 @@
         "dep_vulns_total": 0,
         "dep_vulns_reachable": 0,
         "reachable_pct": null
+      }
+    ],
+    "caf_capacity_by_weakness_and_ecosystem": [
+      {
+        "ecosystem": "CARGO",
+        "repos_total": 116,
+        "weak_repos_lt5": 48,
+        "caf_0_dormant": 15,
+        "caf_1_solo": 64,
+        "caf_2_pair": 19,
+        "caf_3plus_team": 18,
+        "weak_caf_le1": 38,
+        "weak_caf_le1_pct": 79.2,
+        "archived_repos": 3,
+        "ai_agent_commits": 270
+      },
+      {
+        "ecosystem": "GO",
+        "repos_total": 64,
+        "weak_repos_lt5": 40,
+        "caf_0_dormant": 24,
+        "caf_1_solo": 17,
+        "caf_2_pair": 8,
+        "caf_3plus_team": 15,
+        "weak_caf_le1": 34,
+        "weak_caf_le1_pct": 85.0,
+        "archived_repos": 3,
+        "ai_agent_commits": 0
+      },
+      {
+        "ecosystem": "NPM",
+        "repos_total": 84,
+        "weak_repos_lt5": 33,
+        "caf_0_dormant": 28,
+        "caf_1_solo": 49,
+        "caf_2_pair": 4,
+        "caf_3plus_team": 3,
+        "weak_caf_le1": 32,
+        "weak_caf_le1_pct": 97.0,
+        "archived_repos": 1,
+        "ai_agent_commits": 7
+      },
+      {
+        "ecosystem": "PYPI",
+        "repos_total": 27,
+        "weak_repos_lt5": 5,
+        "caf_0_dormant": 7,
+        "caf_1_solo": 14,
+        "caf_2_pair": 5,
+        "caf_3plus_team": 1,
+        "weak_caf_le1": 5,
+        "weak_caf_le1_pct": 100.0,
+        "archived_repos": 0,
+        "ai_agent_commits": 0
+      }
+    ],
+    "scorecard_truth_case_and_staleness": [
+      {
+        "repos_audited": 291,
+        "repos_with_uppercase_slug": 12,
+        "case_404_recovered_repos": 6,
+        "case_404_recovered_weak_lt5": 5,
+        "repos_with_both_dates": 236,
+        "depsdev_stale_gt_30d": 225,
+        "mean_depsdev_lag_days": 88.4,
+        "max_depsdev_lag_days": 114,
+        "threshold_5_flips_due_to_staleness": 17
+      }
+    ],
+    "ci_pipeline_and_registry_provenance_gaps": [
+      {
+        "scope": "repos_ci_verifiability",
+        "total_units": 291,
+        "with_github_workflows": 238,
+        "fully_sha_pinned": 55,
+        "sigstore_signing": 4,
+        "build_provenance": 25,
+        "all_three_verifiable": 1,
+        "pull_request_target_uses": 35,
+        "harden_runner_uses": 0
+      }
+    ],
+    "discovery_vs_meaning_epss_kev_funnel": [
+      {
+        "unique_osv_advisories": 140,
+        "advisories_mapped_to_cve": 134,
+        "advisories_with_epss": 134,
+        "advisories_epss_ge_0_10": 6,
+        "advisories_epss_ge_0_50": 6,
+        "advisories_in_cisa_kev": 2
+      }
+    ],
+    "support_quadrant_action_matrix": [
+      {
+        "support_quadrant": "Q3_DOWNSTREAM_UPGRADE_OR_REPLACE",
+        "all_repos": 72,
+        "weak_repos_lt5": 55,
+        "weak_share_pct": 43.7,
+        "archived_count": 7,
+        "caf_1_count": 2,
+        "caf_2plus_count": 0
+      },
+      {
+        "support_quadrant": "Q2_SOLO_MAINTAINER_STEWARDSHIP",
+        "all_repos": 137,
+        "weak_repos_lt5": 48,
+        "weak_share_pct": 38.1,
+        "archived_count": 0,
+        "caf_1_count": 137,
+        "caf_2plus_count": 0
+      },
+      {
+        "support_quadrant": "Q1_MULTI_MAINTAINER_HYGIENE_PR",
+        "all_repos": 71,
+        "weak_repos_lt5": 17,
+        "weak_share_pct": 13.5,
+        "archived_count": 0,
+        "caf_1_count": 0,
+        "caf_2plus_count": 71
+      },
+      {
+        "support_quadrant": "Q4_FIX_OPENSSF_TOOLING",
+        "all_repos": 11,
+        "weak_repos_lt5": 6,
+        "weak_share_pct": 4.8,
+        "archived_count": 0,
+        "caf_1_count": 5,
+        "caf_2plus_count": 2
       }
     ]
   }
