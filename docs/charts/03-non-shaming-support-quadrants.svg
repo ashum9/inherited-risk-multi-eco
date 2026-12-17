@@ -23,16 +23,17 @@
   <text x="54" y="150" class="small">Dormant (CAF = 0) or Archived Upstream</text>
   <text x="436" y="138" text-anchor="end" style="font: 700 22px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #B91C1C;">55</text>
   <text x="436" y="154" text-anchor="end" class="small">43.7% of weak (72 all)</text>
-  <text x="54" y="184" class="small" fill="#262624">No human committed in 12 months. Do NOT spam upstream PRs</text>
-  <text x="54" y="201" class="small" fill="#262624">— fix belongs in downstream upgrades or replacements.</text>
+  <text x="54" y="184" class="small" fill="#262624">No human committed in 12 months. Do NOT spam upstream</text>
+  <text x="54" y="201" class="small" fill="#262624">PRs; the fix belongs in downstream upgrades or</text>
+  <text x="54" y="218" class="small" fill="#262624">replacements.</text>
   <rect x="468" y="106" width="416" height="140" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-opacity="0.35" stroke-width="1.2"/>
   <rect x="468" y="106" width="6" height="140" rx="3" fill="#B45309"/>
   <text x="486" y="132" class="sec" fill="#B45309">Q2 · Solo-Maintainer Stewardship</text>
   <text x="486" y="150" class="small">Active Solo Human (CAF = 1)</text>
   <text x="868" y="138" text-anchor="end" style="font: 700 22px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #B45309;">48</text>
   <text x="868" y="154" text-anchor="end" class="small">38.1% of weak (137 all)</text>
-  <text x="486" y="184" class="small" fill="#262624">One person carries &gt;=50% of commits. Offer funding, or —</text>
-  <text x="486" y="201" class="small" fill="#262624">co-maintainers, low-friction opt-in automation never</text>
+  <text x="486" y="184" class="small" fill="#262624">One person carries &gt;=50% of commits. Offer funding, co-</text>
+  <text x="486" y="201" class="small" fill="#262624">maintainers, or low-friction opt-in automation, never</text>
   <text x="486" y="218" class="small" fill="#262624">drive-by shaming.</text>
   <rect x="36" y="262" width="416" height="140" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-opacity="0.35" stroke-width="1.2"/>
   <rect x="36" y="262" width="6" height="140" rx="3" fill="#1D4ED8"/>
@@ -41,16 +42,16 @@
   <text x="436" y="294" text-anchor="end" style="font: 700 22px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1D4ED8;">17</text>
   <text x="436" y="310" text-anchor="end" class="small">13.5% of weak (71 all)</text>
   <text x="54" y="340" class="small" fill="#262624">Real review capacity exists. Respectful, scoped 1-PR CI</text>
-  <text x="54" y="357" class="small" fill="#262624">hygiene (permissions:, SHA pinning, SECURITY.md) actually</text>
-  <text x="54" y="374" class="small" fill="#262624">lands.</text>
+  <text x="54" y="357" class="small" fill="#262624">hygiene (permissions:, SHA pinning, SECURITY.md)</text>
+  <text x="54" y="374" class="small" fill="#262624">actually lands.</text>
   <rect x="468" y="262" width="416" height="140" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-opacity="0.35" stroke-width="1.2"/>
   <rect x="468" y="262" width="6" height="140" rx="3" fill="#0F766E"/>
   <text x="486" y="288" class="sec" fill="#0F766E">Q4 · Fix OpenSSF Tooling First</text>
   <text x="486" y="306" class="small">Scorecard Blind Spot / Case-404 / Attested -1</text>
   <text x="868" y="294" text-anchor="end" style="font: 700 22px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0F766E;">6</text>
   <text x="868" y="310" text-anchor="end" class="small">4.8% of weak (11 all)</text>
-  <text x="486" y="340" class="small" fill="#262624">Maintainer already ships provenance or has a real score by</text>
-  <text x="486" y="357" class="small" fill="#262624">hidden lowercase 404. Fix Scorecard / BEAR tooling — don&#x27;t</text>
-  <text x="486" y="374" class="small" fill="#262624">nag them!</text>
-  <text x="36" y="426" class="foot">SQLite query: support_quadrant_action_matrix (sql/bear_queries.sql) · Only 13.5% (17/126) of weak deps are suitable for upstream PRs; 81.7% need downstream upgrades or solo stewardship.</text>
+  <text x="486" y="340" class="small" fill="#262624">Maintainer already ships provenance or has a real score</text>
+  <text x="486" y="357" class="small" fill="#262624">hidden by lowercase 404. Fix Scorecard and BEAR tooling</text>
+  <text x="486" y="374" class="small" fill="#262624">rather than nagging them.</text>
+  <text x="36" y="426" class="foot">SQLite: support_quadrant_action_matrix (sql/bear_queries.sql) · Only 13.5% (17/126) fit upstream PRs; 81.7% need upgrades or solo stewardship.</text>
 </svg>

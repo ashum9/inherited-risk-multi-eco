@@ -15,8 +15,8 @@
   </defs>
   <rect x="0" y="0" width="920" height="450" rx="12" fill="#FAF9F6" stroke="#E5E2DC" stroke-width="1"/>
   <text x="36" y="34" class="kicker">OPENSSF BEAR · TOOLING TRUTH &amp; DISCOVERY-VS-MEANING FUNNEL</text>
-  <text x="36" y="60" class="title">Signal Joins Distort Scores — While Only 1.4% of OSV Hits Are in CISA KEV</text>
-  <text x="36" y="81" class="subtitle">Left: 5 measured data-join &amp; CI-verifiability blind spots across 291 repos / 396 pkgs · Right: OSV -> CVE -> govulncheck -> EPSS -> CISA KEV narrowing</text>
+  <text x="36" y="60" class="title">Signal Joins Distort Scores, While Only 1.4% of OSV Hits Are in CISA KEV</text>
+  <text x="36" y="81" class="subtitle">Left: 5 live join &amp; CI blind spots (291 repos / 396 pkgs) · Right: OSV -&gt; CVE -&gt; govulncheck -&gt; EPSS -&gt; CISA KEV narrowing</text>
   <rect x="36" y="102" width="424" height="312" rx="10" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
   <rect x="476" y="102" width="408" height="312" rx="10" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
   <text x="54" y="128" class="sec">A. Measured Join &amp; CI Blind Spots (#86, #94, #101, #105)</text>
@@ -61,6 +61,6 @@
   <text x="862" y="352" text-anchor="end" class="val">2 (1.4%)</text>
   <rect x="494" y="359" width="368" height="15" rx="4" fill="#F1EFEA"/>
   <rect x="665.0" y="359" width="26.0" height="15" rx="4" fill="#B91C1C"/>
-  <text x="494" y="401" class="small">CISA KEV hits: CVE-2026-48710 (starlette@0.38.6) &amp; CVE-2023-44487 (x/net@v0.10.0)</text>
+  <text x="494" y="401" class="small">KEV hits: CVE-2026-48710 (starlette) &amp; CVE-2023-44487 (x/net)</text>
   <text x="36" y="434" class="foot">Snapshot: 2026-12-17 · CISA KEV 2026.12.16 (1849 entries) · FIRST.org EPSS v1 · govulncheck@v1.11.0.</text>
 </svg>

@@ -16,6 +16,7 @@ from pathlib import Path
 import subprocess
 from typing import Any
 
+from .excalidraw_flowcharts import generate_excalidraw_flowcharts
 from .models import make_purl
 
 REPO_BASE_URL = "https://github.com/ashum9/inherited-risk-multi-eco"
@@ -258,12 +259,16 @@ def generate_explorer_html(
         capacity_truth=capacity_truth,
         guac_live=guac_live,
     )
+    if out_paths:
+        payload["excalidraw_flows"] = generate_excalidraw_flowcharts(
+            out_paths[0].parent / "excalidraw"
+        )
     embedded_json = json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
     repo_url = html.escape(payload["repo_url"])
     git_commit = html.escape(payload["git_commit"])
     retrieved_at = html.escape(payload["retrieved_at"])
 
-    page_title = "BEAR Inherited Risk — Fair Support Card & Threshold Explorer"
+    page_title = "BEAR Inherited Risk | Fair Support Card & Threshold Explorer"
     doc = f"""<!doctype html>
 <html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion>
 <head>
@@ -284,7 +289,7 @@ def generate_explorer_html(
   <meta name="page-type" content="software">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Excalifont&family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/system.css">
   <link rel="stylesheet" href="assets/ui/cards.css">
   <link rel="stylesheet" href="assets/ui/base.css">
@@ -1606,6 +1611,19 @@ def generate_explorer_html(
     .quad-q2 {{ background: #fef3c7; color: #92400e; }}
     .quad-q1 {{ background: #dbeafe; color: #1e40af; }}
     .quad-q4 {{ background: #ccfbf1; color: #115e59; }}
+    .brand-lockup {{ display: inline-flex; align-items: center; gap: 8px; }}
+    .brand-lockup img {{ display: block; height: 20px; width: auto; }}
+    .brand-lockup .brand-sep {{ width: 1px; height: 15px; background: color-mix(in oklab, var(--ink) 20%, transparent); }}
+    .ex-panel {{ background: #ffffff; padding: var(--s-5); display: grid; gap: var(--s-4); margin-top: var(--s-4); }}
+    .ex-frame {{
+      background: #fdfcf8;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 10px;
+      overflow-x: auto;
+    }}
+    .ex-frame img {{ width: 100%; height: auto; display: block; border-radius: 6px; }}
+    .ex-foot {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }}
     @media (max-width: 960px) {{
       .cap-kpis {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
       .cap-charts-grid {{ grid-template-columns: 1fr; }}
@@ -1855,7 +1873,12 @@ def generate_explorer_html(
   <header class="nav">
     <div class="wrap nav__bar">
       <a class="skip-link" href="#top">Skip to content</a>
-      <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>BEAR</a>
+      <a class="nav__logo brand-lockup" href="#top">
+        <img src="assets/icons/lfx-logo.png" alt="LFX Mentorship" width="64" height="20">
+        <span class="brand-sep" aria-hidden="true"></span>
+        <img src="assets/icons/bear-logo.svg" alt="OpenSSF BEAR" width="14" height="22" style="height:22px;width:auto;">
+        <span>BEAR</span>
+      </a>
       <nav class="nav__links" aria-label="Main">
         <div class="nav__item">
           <a class="nav__link" href="#workbench">Workbench <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -1911,7 +1934,11 @@ def generate_explorer_html(
       <div class="wrap">
         <div class="hero-text">
           <div class="hero__c">
-            <a class="pill" href="#capacity"><span>Snapshot 2026-12-17</span><span class="muted">32 roots (4 ecos) · 291 repos CHAOSS CAF · Live GUAC v1.1.0</span></a>
+            <a class="pill" href="#capacity">
+              <img src="assets/icons/lfx-logo.png" alt="" width="48" height="15" style="height:14px;width:auto;display:block;">
+              <span>Winter 2027 LFX</span>
+              <span class="muted">32 roots (4 ecos) · 291 repos CHAOSS CAF · Live GUAC v1.1.0</span>
+            </a>
             <h1 id="hero-h">Open-source dependency security explorer</h1>
             <p class="hero__lead">Scrub Scorecard thresholds across Cargo, PyPI, npm, and Go trees, inspect maintainer capacity (CHAOSS CAF) across 291 repos, and verify live GUAC v1.1.0 &amp; upstream Go fixes offline.</p>
             <div class="btn-row">
@@ -2269,6 +2296,26 @@ def generate_explorer_html(
             <span class="t-small"><strong>Figure 3:</strong> Non-shaming 4-quadrant action router</span>
           </a>
         </div>
+
+        <div class="ui ui-panel ex-panel" id="flowcharts" data-visual>
+          <div class="lab-head">
+            <div>
+              <h3 class="t-card">Excalidraw visual storyboards (4 interactive flowcharts + <code>.excalidraw</code> scenes)</h3>
+              <p class="t-small muted" id="ex-summary">Walk through how native lockfiles survive the Dec 14 cutoff, how two upstream Go bugs became PRs, and the non-shaming CAF router.</p>
+            </div>
+            <div class="cap-pill-row" id="ex-tabs" role="tablist" aria-label="Excalidraw flowcharts"></div>
+          </div>
+          <div class="ex-frame">
+            <img id="ex-img" src="excalidraw/01-post-dec14-lockfile-pipeline.svg" alt="Excalidraw flowchart showing the post-Dec-14 BEAR pipeline">
+          </div>
+          <div class="ex-foot">
+            <span class="t-small muted" id="ex-title-sub">Flow 01: Post-Dec-14 pipeline</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn--secondary" id="ex-open-svg" href="excalidraw/01-post-dec14-lockfile-pipeline.svg" target="_blank" rel="noopener noreferrer">Open SVG</a>
+              <a class="btn btn--secondary" id="ex-dl-scene" href="excalidraw/01-post-dec14-lockfile-pipeline.excalidraw" download>Download .excalidraw</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2389,7 +2436,12 @@ def generate_explorer_html(
       <div class="closing__links">
         <div class="grid">
           <div class="span-4 stack-4">
-            <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>BEAR</a>
+            <a class="nav__logo brand-lockup" href="#top">
+              <img src="assets/icons/lfx-logo.png" alt="LFX Mentorship" width="56" height="18">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <img src="assets/icons/bear-logo.svg" alt="OpenSSF BEAR" width="14" height="22" style="height:22px;width:auto;">
+              <span>BEAR</span>
+            </a>
             <p class="footer__lede">Zero-backend dependency risk workbench.</p>
           </div>
           <div class="span-2 footer__col">
@@ -2879,7 +2931,7 @@ def generate_explorer_html(
         ];
 
         sweepNote.textContent =
-          `Active cohort: ${{activeEco}} — ${{qualified.length}} of ${{pool.length}} roots meet Scorecard >= ${{cutoff.toFixed(1)}}` +
+          `Active cohort: ${{activeEco}} (${{qualified.length}} of ${{pool.length}} roots meet Scorecard >= ${{cutoff.toFixed(1)}})` +
           (qualified.length === 0 ? " (lower cutoff below 6.8 or select All to include Cargo roots)." : ".");
 
         if (!sweepTbody._rows) {{
@@ -3062,7 +3114,7 @@ def generate_explorer_html(
               await navigator.clipboard.writeText(`# ${{issueTitle}}\\n\\n${{issueBody}}`);
               showToast(`Copied issue template for ${{node.package}}`);
             }} catch (_err) {{
-              showToast("Clipboard unavailable — use Draft support issue link");
+              showToast("Clipboard unavailable; use Draft support issue link");
             }}
           }});
           actionRow.appendChild(copyIssueBtn);
@@ -3392,7 +3444,7 @@ def generate_explorer_html(
           }}, 1800);
           showToast(`Copied support card for ${{root.name}}@${{root.version}}`);
         }} catch (_err) {{
-          showToast("Clipboard unavailable — inspect sample cards in docs/sample_cards/");
+          showToast("Clipboard unavailable; inspect sample cards in docs/sample_cards/");
         }}
       }});
 
@@ -3519,12 +3571,12 @@ def generate_explorer_html(
                 optionalOnly,
                 samples: devSamples,
                 note: devOnly > 0
-                  ? `Excluded ${{devOnly}} dev-only packages tagged "dev": true — naive all-packages scans would inflate this tree by ${{Math.round((devOnly / Math.max(1, runtime)) * 100)}}%.`
+                  ? `Excluded ${{devOnly}} dev-only packages tagged "dev": true (naive scans would inflate this tree by ${{Math.round((devOnly / Math.max(1, runtime)) * 100)}}%).`
                   : "No dev-only packages detected in this package-lock.json (already clean runtime-only tree)."
               }};
             }}
           }} catch (_err) {{
-            return {{ error: "Invalid JSON — expected a valid npm package-lock.json (lockfileVersion 2 or 3)." }};
+            return {{ error: "Invalid JSON: expected a valid npm package-lock.json (lockfileVersion 2 or 3)." }};
           }}
         }}
         if (txt.includes("[[package]]")) {{
@@ -3551,10 +3603,10 @@ def generate_explorer_html(
             edges: edgeCount,
             multiVer,
             samples: names.slice(0, 8),
-            note: "Honesty note (Finding B): Cargo.lock resolves normal + build crates but does not tag dev vs. normal dependency kinds — pair with cargo metadata --format-version 1 to isolate strict runtime edges."
+            note: "Honesty note (Finding B): Cargo.lock resolves normal + build crates but does not tag dev vs. normal dependency kinds. Pair with cargo metadata --format-version 1 to isolate strict runtime edges."
           }};
         }}
-        return {{ error: "Unrecognized format — paste an npm package-lock.json (v2/v3) or Cargo.lock." }};
+        return {{ error: "Unrecognized format: paste an npm package-lock.json (v2/v3) or Cargo.lock." }};
       }}
 
       function renderLockfileResult() {{
@@ -3746,7 +3798,7 @@ def generate_explorer_html(
             if (r.c404) sigs.push("case-404");
             if (r.flip) sigs.push(`flip:${{r.dd}}->${{r.score}}`);
             if (r.pin) sigs.push("SHA-pinned");
-            const tdSig = el("td", "t-small mono", sigs.join(" · ") || "—");
+            const tdSig = el("td", "t-small mono", sigs.join(" · ") || "none");
             tdSig.dataset.label = "Signals";
             tr.appendChild(tdSig);
 
@@ -3791,6 +3843,36 @@ def generate_explorer_html(
         }}
       }} else if (capSec) {{
         capSec.hidden = true;
+      }}
+
+      // --- Excalidraw Visual Storyboards Switcher ---
+      const exFlows = DATA.excalidraw_flows || [];
+      const exTabsEl = document.getElementById("ex-tabs");
+      const exImgEl = document.getElementById("ex-img");
+      const exSummaryEl = document.getElementById("ex-summary");
+      const exSubEl = document.getElementById("ex-title-sub");
+      const exOpenSvg = document.getElementById("ex-open-svg");
+      const exDlScene = document.getElementById("ex-dl-scene");
+      if (exTabsEl && exImgEl) {{
+        const pickEx = (idx) => {{
+          const item = exFlows[idx];
+          if (!item) return;
+          exImgEl.src = item.svg;
+          exImgEl.alt = item.title;
+          if (exSummaryEl) exSummaryEl.textContent = item.summary;
+          if (exSubEl) exSubEl.textContent = item.title;
+          if (exOpenSvg) exOpenSvg.href = item.svg;
+          if (exDlScene) exDlScene.href = item.excalidraw;
+          exTabsEl.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
+        }};
+        exFlows.forEach((item, idx) => {{
+          const b = el("button", "cap-pill", item.id.slice(0, 2) + ". " + item.title.split("·")[1].trim().slice(0, 24));
+          b.type = "button";
+          b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+          b.addEventListener("click", () => pickEx(idx));
+          exTabsEl.appendChild(b);
+        }});
+        if (exFlows.length) pickEx(0);
       }}
 
       // --- Download Public Snapshot JSON (Feature #5) ---

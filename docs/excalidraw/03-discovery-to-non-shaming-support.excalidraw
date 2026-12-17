@@ -1,0 +1,584 @@
+{
+  "appState": {
+    "gridSize": 20,
+    "viewBackgroundColor": "#fdfcf8"
+  },
+  "elements": [
+    {
+      "angle": 0,
+      "backgroundColor": "#f8f9fa",
+      "fillStyle": "hachure",
+      "height": 82,
+      "id": "rect-b3-o1",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 693348,
+      "strokeColor": "#495057",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 192,
+      "x": 24,
+      "y": 78
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 62,
+      "id": "txt-b3-o1",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 859862,
+      "strokeColor": "#212529",
+      "strokeWidth": 1,
+      "text": "140 Public OSVs\nAll advisories across 32\nroots & 396 pkg versions",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 172,
+      "x": 34,
+      "y": 88
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "height": 82,
+      "id": "rect-b3-o2",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 443083,
+      "strokeColor": "#1971c2",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 214,
+      "x": 246,
+      "y": 78
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 62,
+      "id": "txt-b3-o2",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 547473,
+      "strokeColor": "#1864ab",
+      "strokeWidth": 1,
+      "text": "Go Symbol Reachability\n13 / 101 (12.9%) Go dep\nadvisories reachable",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 194,
+      "x": 256,
+      "y": 88
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#fff9db",
+      "fillStyle": "hachure",
+      "height": 82,
+      "id": "rect-b3-o3",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 109454,
+      "strokeColor": "#e67700",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 198,
+      "x": 490,
+      "y": 78
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 62,
+      "id": "txt-b3-o3",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 454949,
+      "strokeColor": "#d9480f",
+      "strokeWidth": 1,
+      "text": "Exploit Probability\n6 advisories (4 CVEs)\nwith FIRST EPSS >= 0.10",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 178,
+      "x": 500,
+      "y": 88
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ffe3e3",
+      "fillStyle": "hachure",
+      "height": 82,
+      "id": "rect-b3-o4",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 906358,
+      "strokeColor": "#e03131",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 178,
+      "x": 718,
+      "y": 78
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 62,
+      "id": "txt-b3-o4",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 793846,
+      "strokeColor": "#c92a2a",
+      "strokeWidth": 1,
+      "text": "Active Exploitation\nOnly 2 (1.4%) in KEV:\nCVE-2026-48710 & 44487",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 158,
+      "x": 728,
+      "y": 88
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "hachure",
+      "height": 52,
+      "id": "rect-b3-caf",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 273918,
+      "strokeColor": "#6741d9",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 872,
+      "x": 24,
+      "y": 188
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 32,
+      "id": "txt-b3-caf",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 162129,
+      "strokeColor": "#5f3dc4",
+      "strokeWidth": 1,
+      "text": "126 Weak Inherited Repos (< 5.0 Scorecard) Evaluated Across 291 Repos with CHAOSS CAF\n109 / 126 (86.5%) sit at CAF <= 1 (dormant or solo human); only 1/291 (kjd/idna) passes all 3 CI verifiability gates",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 852,
+      "x": 34,
+      "y": 198
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#f8f9fa",
+      "fillStyle": "hachure",
+      "height": 124,
+      "id": "rect-b3-q1",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 894579,
+      "strokeColor": "#495057",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 206,
+      "x": 24,
+      "y": 270
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 104,
+      "id": "txt-b3-q1",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 532604,
+      "strokeColor": "#212529",
+      "strokeWidth": 1,
+      "text": "43.7% (55) Dormant\nCAF = 0 or archived\nAction: upgrade or swap\ndownstream dep version\nDo not file PRs upstream",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 186,
+      "x": 34,
+      "y": 280
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#fff9db",
+      "fillStyle": "hachure",
+      "height": 124,
+      "id": "rect-b3-q2",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 124831,
+      "strokeColor": "#e67700",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 206,
+      "x": 246,
+      "y": 270
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 104,
+      "id": "txt-b3-q2",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 879624,
+      "strokeColor": "#d9480f",
+      "strokeWidth": 1,
+      "text": "38.1% (48) Solo Human\nCAF = 1 active maintainer\nAction: stewardship &\nfunding support\nNever blame-card spam",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 186,
+      "x": 256,
+      "y": 280
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "height": 124,
+      "id": "rect-b3-q3",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 623562,
+      "strokeColor": "#1971c2",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 206,
+      "x": 468,
+      "y": 270
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 104,
+      "id": "txt-b3-q3",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 506461,
+      "strokeColor": "#1864ab",
+      "strokeWidth": 1,
+      "text": "4.8% (6) Tooling Gaps\nFalse low Scorecard due\nto release-plz / -1\nAction: upstream Go PR\nin Scorecard or Syft",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 186,
+      "x": 478,
+      "y": 280
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "height": 124,
+      "id": "rect-b3-q4",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 784677,
+      "strokeColor": "#2f9e44",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 206,
+      "x": 690,
+      "y": 270
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 104,
+      "id": "txt-b3-q4",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 788573,
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 1,
+      "text": "13.5% (17) Ready Teams\nCAF >= 2 active core\nAction: scoped 1-PR CI\nhygiene help (SAST or\nAction SHA pinning)",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 186,
+      "x": 700,
+      "y": 280
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-b3-a1",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 705440,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 30,
+      "x": 216,
+      "y": 119
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-b3-a2",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 328633,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 30,
+      "x": 460,
+      "y": 119
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-b3-a3",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 324354,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 30,
+      "x": 688,
+      "y": 119
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 30,
+      "id": "arr-b3-r1",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "roughness": 1,
+      "seed": 496714,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 127,
+      "y": 240
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 30,
+      "id": "arr-b3-r2",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "roughness": 1,
+      "seed": 932922,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 349,
+      "y": 240
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 30,
+      "id": "arr-b3-r3",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "roughness": 1,
+      "seed": 453493,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 571,
+      "y": 240
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 30,
+      "id": "arr-b3-r4",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "roughness": 1,
+      "seed": 814950,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 793,
+      "y": 240
+    }
+  ],
+  "files": {},
+  "source": "https://github.com/ashum9/inherited-risk-multi-eco",
+  "type": "excalidraw",
+  "version": 2
+}

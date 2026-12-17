@@ -1,0 +1,304 @@
+{
+  "appState": {
+    "gridSize": 20,
+    "viewBackgroundColor": "#fdfcf8"
+  },
+  "elements": [
+    {
+      "angle": 0,
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "height": 142,
+      "id": "rect-b2-sc",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 307311,
+      "strokeColor": "#1971c2",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 424,
+      "x": 24,
+      "y": 78
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 122,
+      "id": "txt-b2-sc",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 532106,
+      "strokeColor": "#1864ab",
+      "strokeWidth": 1,
+      "text": "Finding 1: 85/87 (97.7%) Cargo Got Packaging: -1\nCrates like tokio-rs/axum and rust-lang/libc\npublish with release-plz/action, not cargo publish\nOpened ossf/scorecard#5548 + WithNot dry_run: false",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 404,
+      "x": 34,
+      "y": 88
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "height": 142,
+      "id": "rect-b2-syft",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 531943,
+      "strokeColor": "#2f9e44",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 424,
+      "x": 472,
+      "y": 78
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 122,
+      "id": "txt-b2-syft",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 720623,
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 1,
+      "text": "Finding 2: Syft Phantom Duplicate Direct Edges\nSyft v1.57.2 stripped node_modules/ prefixes in lock v2/3\nMulti-version deps fanned into phantom edges\nOpened anchore/syft#5706: express 28->27, fastify 16->15",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 404,
+      "x": 482,
+      "y": 88
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#fff9db",
+      "fillStyle": "hachure",
+      "height": 124,
+      "id": "rect-b2-j1",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 78234,
+      "strokeColor": "#e67700",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 274,
+      "x": 24,
+      "y": 248
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 104,
+      "id": "txt-b2-j1",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 175826,
+      "strokeColor": "#d9480f",
+      "strokeWidth": 1,
+      "text": "Join Bug A: Case Sensitivity\nLowercase slug query 404s\n6/12 uppercase repos hidden\n(5/6 of those were weak)\nFix: GraphQL canonical casing",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 254,
+      "x": 34,
+      "y": 258
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "hachure",
+      "height": 124,
+      "id": "rect-b2-j2",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 782248,
+      "strokeColor": "#6741d9",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 276,
+      "x": 322,
+      "y": 248
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 104,
+      "id": "txt-b2-j2",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 553401,
+      "strokeColor": "#5f3dc4",
+      "strokeWidth": 1,
+      "text": "Join Bug B: 98-Day Lag & -1\nGUAC Scorecards frozen 2026-08-24\n98-day median lag flipped 17/236\nPinned version vs HEAD lag: 936d\n10/16 attested show Signed: -1/0",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 256,
+      "x": 332,
+      "y": 258
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e6fcf5",
+      "fillStyle": "hachure",
+      "height": 124,
+      "id": "rect-b2-j3",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 693700,
+      "strokeColor": "#0c8599",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 274,
+      "x": 622,
+      "y": 248
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 104,
+      "id": "txt-b2-j3",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 189735,
+      "strokeColor": "#0b7285",
+      "strokeWidth": 1,
+      "text": "Join Bug C: Graph & Vanity Gaps\nSingle-pass CDX dropped 69.2%\n2-pass BFS recovers 594/594\n?go-get=1 mapped 25/30 Go vanity\nLifted Go coverage to 90.5%",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 254,
+      "x": 632,
+      "y": 258
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 28,
+      "id": "arr-b2-a1",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -76,
+          28
+        ]
+      ],
+      "roughness": 1,
+      "seed": 123853,
+      "startArrowhead": null,
+      "strokeColor": "#1864ab",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 76,
+      "x": 236,
+      "y": 220
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 28,
+      "id": "arr-b2-a2",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          28
+        ]
+      ],
+      "roughness": 1,
+      "seed": 778992,
+      "startArrowhead": null,
+      "strokeColor": "#5f3dc4",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 460,
+      "y": 220
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 28,
+      "id": "arr-b2-a3",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          76,
+          28
+        ]
+      ],
+      "roughness": 1,
+      "seed": 247661,
+      "startArrowhead": null,
+      "strokeColor": "#0b7285",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 76,
+      "x": 684,
+      "y": 220
+    }
+  ],
+  "files": {},
+  "source": "https://github.com/ashum9/inherited-risk-multi-eco",
+  "type": "excalidraw",
+  "version": 2
+}

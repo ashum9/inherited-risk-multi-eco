@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" width="920" height="410" role="img" aria-label="Surviving the deps.dev Cutoff: Native Lockfiles, Syft Parity &amp; Guarded GUAC">
+  <title>Surviving the deps.dev Cutoff: Native Lockfiles, Syft Parity &amp; Guarded GUAC</title>
+  <defs>
+    <pattern id="ex-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#d0cdc4" opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="920" height="410" rx="12" fill="#fdfcf8" stroke="#dcd9cf"/>
+  <rect x="10" y="10" width="900" height="390" rx="8" fill="url(#ex-dots)"/>
+  <text x="24" y="30" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.0" font-weight="700" fill="#495057" letter-spacing="0.06em">EXCALIDRAW FLOW 01 · POST-DEC-14 ARCHITECTURE FOR WG-BEAR</text>
+  <text x="24" y="54" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="20.0" font-weight="700" fill="#1e1e1c">Surviving the deps.dev Cutoff: Native Lockfiles, Syft Parity &amp; Guarded GUAC</text>
+  <path d="M 34.0 78.0 L 418.0 78.0 Q 428.0 78.0 428.0 88.0 L 428.0 154.0 Q 428.0 164.0 418.0 164.0 L 34.0 164.0 Q 24.0 164.0 24.0 154.0 L 24.0 88.0 Q 24.0 78.0 34.0 78.0 Z" fill="#ffe3e3" opacity="0.96"/>
+  <path d="M 32.0 94.0 L 40.0 86.0 M 32.0 102.0 L 48.0 86.0" stroke="#e03131" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 28.4 78.2 Q 225.5 78.1 422.6 78.3 M 428.4 83.5 Q 427.5 120.7 428.0 159.5 M 423.3 163.8 Q 224.8 163.0 28.9 164.4 M 23.9 159.0 Q 23.6 121.0 24.0 82.8" fill="none" stroke="#e03131" stroke-width="1.95" stroke-linecap="round" stroke-dasharray="6 4"/>
+  <path d="M 29.5 78.2 Q 224.8 77.4 422.6 77.8 M 427.5 82.5 Q 427.4 121.2 428.3 158.6 M 422.5 164.5 Q 227.0 164.5 28.7 164.2 M 23.4 158.4 Q 23.8 119.9 24.0 82.7" fill="none" stroke="#e03131" stroke-width="1.1" stroke-linecap="round" opacity="0.58" stroke-dasharray="6 4"/>
+  <rect x="288.4" y="68.0" width="129.6" height="19" rx="9" fill="#e03131"/>
+  <text x="353.2" y="81.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700" fill="#ffffff">DEPRECATED DEC 14</text>
+  <text x="226.0" y="101.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="13.0" font-weight="700" fill="#c92a2a">Old Route: deps.dev Transitive API Only</text>
+  <text x="226.0" y="118.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="10.1" fill="#1e293b">Stops new npm/PyPI/Cargo/Maven graphs Dec 14 (deps.dev#427)</text>
+  <text x="226.0" y="133.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="10.1" fill="#1e293b">Cargo M=50: 24/50 errors (48%) + 14/14 dev-dep leaks (OSV 0/4 to 3/4)</text>
+  <path d="M 482.0 78.0 L 886.0 78.0 Q 896.0 78.0 896.0 88.0 L 896.0 154.0 Q 896.0 164.0 886.0 164.0 L 482.0 164.0 Q 472.0 164.0 472.0 154.0 L 472.0 88.0 Q 472.0 78.0 482.0 78.0 Z" fill="#fff9db" opacity="0.96"/>
+  <path d="M 480.0 94.0 L 488.0 86.0 M 480.0 102.0 L 496.0 86.0" stroke="#e67700" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 477.3 78.3 Q 684.0 79.1 890.9 78.2 M 895.5 83.3 Q 896.7 121.6 896.0 159.5 M 891.5 164.3 Q 682.8 165.0 476.7 163.8 M 471.8 159.3 Q 471.3 120.5 472.3 82.7" fill="none" stroke="#e67700" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 476.4 77.6 Q 683.8 77.2 890.5 77.7 M 895.6 83.5 Q 897.1 120.0 895.8 159.4 M 891.1 164.0 Q 684.7 165.1 476.9 164.4 M 472.4 158.9 Q 471.0 122.2 472.1 82.7" fill="none" stroke="#e67700" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <rect x="776.8" y="68.0" width="109.2" height="19" rx="9" fill="#e67700"/>
+  <text x="831.4" y="81.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700" fill="#ffffff">5 GUARDS ADDED</text>
+  <text x="684.0" y="101.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="13.0" font-weight="700" fill="#d9480f">Live GUAC v1.1.0 Blind Spots Without Guards</text>
+  <text x="684.0" y="118.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="10.1" fill="#26251e">CDX 1.7 rejected 0/1 while guacone exited 0; CDX 1.6 lost INDIRECT</text>
+  <text x="684.0" y="133.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="10.1" fill="#26251e">205/205 Scorecards stuck at 2026-08-24 (17/236 flips) + 13 git:// drops</text>
+  <path d="M 34.0 200.0 L 206.0 200.0 Q 216.0 200.0 216.0 210.0 L 216.0 298.0 Q 216.0 308.0 206.0 308.0 L 34.0 308.0 Q 24.0 308.0 24.0 298.0 L 24.0 210.0 Q 24.0 200.0 34.0 200.0 Z" fill="#f8f9fa" opacity="0.96"/>
+  <path d="M 32.0 216.0 L 40.0 208.0 M 32.0 224.0 L 48.0 208.0" stroke="#495057" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 28.4 200.1 Q 121.1 200.4 210.6 200.0 M 215.6 205.4 Q 216.0 253.9 216.5 303.3 M 210.5 308.2 Q 121.1 309.1 28.7 308.3 M 23.5 302.8 Q 24.0 254.8 24.4 205.1" fill="none" stroke="#495057" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 28.8 199.8 Q 120.1 198.9 211.4 200.3 M 216.1 204.6 Q 216.8 254.2 215.8 303.4 M 210.5 307.6 Q 120.4 307.8 28.6 308.2 M 23.9 303.3 Q 24.3 253.1 23.5 204.7" fill="none" stroke="#495057" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="120.0" y="223.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="13.8" font-weight="700" fill="#212529">1. Native Lockfiles</text>
+  <text x="120.0" y="240.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#495057">32 pinned roots (4 ecos)</text>
+  <text x="120.0" y="255.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#495057">Cargo.lock &amp; uv.lock</text>
+  <text x="120.0" y="270.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#495057">package-lock &amp; go.mod</text>
+  <text x="120.0" y="285.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#495057">Runtime vs dev isolated</text>
+  <path d="M 256.0 200.0 L 440.0 200.0 Q 450.0 200.0 450.0 210.0 L 450.0 298.0 Q 450.0 308.0 440.0 308.0 L 256.0 308.0 Q 246.0 308.0 246.0 298.0 L 246.0 210.0 Q 246.0 200.0 256.0 200.0 Z" fill="#e7f5ff" opacity="0.96"/>
+  <path d="M 254.0 216.0 L 262.0 208.0 M 254.0 224.0 L 270.0 208.0" stroke="#1971c2" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 251.2 199.4 Q 348.4 198.9 445.6 200.3 M 449.4 204.5 Q 449.4 253.3 450.5 303.4 M 445.4 307.5 Q 347.9 306.9 251.4 307.8 M 245.6 303.5 Q 245.0 253.8 246.1 204.8" fill="none" stroke="#1971c2" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 251.3 200.2 Q 349.0 200.2 444.7 200.2 M 449.9 205.5 Q 449.1 253.2 449.5 303.3 M 444.9 307.5 Q 348.2 307.6 250.4 308.1 M 245.8 303.3 Q 246.9 254.9 246.2 205.1" fill="none" stroke="#1971c2" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <rect x="371.6" y="190.0" width="68.4" height="19" rx="9" fill="#1971c2"/>
+  <text x="405.8" y="203.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700" fill="#ffffff">32 SBOMs</text>
+  <text x="348.0" y="223.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="13.8" font-weight="700" fill="#1864ab">2. Syft v1.57.2 SBOM</text>
+  <text x="348.0" y="240.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">Pinned CycloneDX 1.6</text>
+  <text x="348.0" y="255.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">Strips type=file wrappers</text>
+  <text x="348.0" y="270.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">anchore/syft#5706 fix</text>
+  <text x="348.0" y="285.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">(name, ver) set parity</text>
+  <path d="M 490.0 200.0 L 668.0 200.0 Q 678.0 200.0 678.0 210.0 L 678.0 298.0 Q 678.0 308.0 668.0 308.0 L 490.0 308.0 Q 480.0 308.0 480.0 298.0 L 480.0 210.0 Q 480.0 200.0 490.0 200.0 Z" fill="#f3f0ff" opacity="0.96"/>
+  <path d="M 488.0 216.0 L 496.0 208.0 M 488.0 224.0 L 504.0 208.0" stroke="#6741d9" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 484.9 200.1 Q 578.2 200.9 672.8 199.5 M 678.5 205.1 Q 678.3 253.3 678.0 303.0 M 673.0 307.5 Q 579.8 308.7 485.5 307.7 M 480.3 303.4 Q 479.8 253.9 480.0 205.2" fill="none" stroke="#6741d9" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 485.4 200.0 Q 578.4 198.8 673.0 200.1 M 678.0 205.5 Q 678.9 252.9 677.8 303.3 M 673.0 307.6 Q 578.8 309.1 485.5 307.6 M 479.9 303.2 Q 481.1 252.8 480.0 205.6" fill="none" stroke="#6741d9" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="579.0" y="223.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="13.8" font-weight="700" fill="#5f3dc4">3. GUAC + SQLite</text>
+  <text x="579.0" y="240.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">GUAC main (post-#3361)</text>
+  <text x="579.0" y="255.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">2-pass BFS cross-check</text>
+  <text x="579.0" y="270.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">Guards #116 &amp; /tree/</text>
+  <text x="579.0" y="285.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">9-table SQLite warehouse</text>
+  <path d="M 718.0 200.0 L 886.0 200.0 Q 896.0 200.0 896.0 210.0 L 896.0 298.0 Q 896.0 308.0 886.0 308.0 L 718.0 308.0 Q 708.0 308.0 708.0 298.0 L 708.0 210.0 Q 708.0 200.0 718.0 200.0 Z" fill="#e6fcf5" opacity="0.96"/>
+  <path d="M 716.0 216.0 L 724.0 208.0 M 716.0 224.0 L 732.0 208.0" stroke="#0c8599" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 713.0 200.1 Q 802.1 199.1 890.6 200.4 M 895.9 205.3 Q 896.5 254.2 895.8 302.6 M 890.6 308.6 Q 801.1 307.0 712.6 308.5 M 708.6 302.5 Q 709.1 254.2 707.6 204.5" fill="none" stroke="#0c8599" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 712.6 200.3 Q 802.8 199.4 890.4 199.7 M 896.0 204.7 Q 897.1 252.9 896.2 302.7 M 890.9 307.7 Q 802.9 307.9 713.6 308.0 M 708.1 303.2 Q 708.8 255.0 707.4 204.6" fill="none" stroke="#0c8599" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="802.0" y="223.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="13.8" font-weight="700" fill="#0b7285">4. Truth &amp; Capacity</text>
+  <text x="802.0" y="240.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">Live canonical Scorecard</text>
+  <text x="802.0" y="255.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">Keeps -1 apart from 0..10</text>
+  <text x="802.0" y="270.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">CHAOSS CAF (291 repos)</text>
+  <text x="802.0" y="285.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.4" fill="#1e293b">govulncheck + EPSS + KEV</text>
+  <path d="M 34.0 332.0 L 886.0 332.0 Q 896.0 332.0 896.0 342.0 L 896.0 380.0 Q 896.0 390.0 886.0 390.0 L 34.0 390.0 Q 24.0 390.0 24.0 380.0 L 24.0 342.0 Q 24.0 332.0 34.0 332.0 Z" fill="#ebfbee" opacity="0.96"/>
+  <path d="M 32.0 348.0 L 40.0 340.0 M 32.0 356.0 L 48.0 340.0" stroke="#2f9e44" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 29.0 331.4 Q 459.2 331.6 891.0 332.5 M 895.5 337.5 Q 896.1 360.4 896.4 385.2 M 890.6 389.7 Q 459.2 389.5 28.5 390.2 M 23.9 385.4 Q 23.9 362.1 24.3 337.3" fill="none" stroke="#2f9e44" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 28.8 331.7 Q 460.9 331.0 891.2 332.3 M 895.5 336.4 Q 895.9 359.9 896.0 385.3 M 891.2 390.0 Q 459.4 390.3 29.1 389.7 M 24.0 384.8 Q 23.7 361.6 23.4 336.8" fill="none" stroke="#2f9e44" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <rect x="790.4" y="322.0" width="95.6" height="19" rx="9" fill="#2f9e44"/>
+  <text x="838.2" y="335.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700" fill="#ffffff">REPRODUCIBLE</text>
+  <text x="460.0" y="355.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="12.2" font-weight="700" fill="#2b8a3e">5. Non-Shaming FAIR Outputs (CC BY 4.0 Dataset, Zero Blame Lists)</text>
+  <text x="460.0" y="372.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="10.1" fill="#1e293b">[Optimistic Floor, Missing Ceiling] bounds + 4-Quadrant Support Cards + Live Vercel Explorer + 151/151 SHA-256 checks</text>
+  <path d="M 216.0 254.0 Q 231.0 254.8 246.0 254.0" fill="none" stroke="#343a40" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 216.5 254.4 Q 230.5 255.4 246.0 254.0" fill="none" stroke="#343a40" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <path d="M 237.2 258.8 L 246.0 254.0 L 236.8 250.1" fill="none" stroke="#343a40" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 450.0 254.0 Q 465.0 253.9 480.0 254.0" fill="none" stroke="#343a40" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 450.5 254.4 Q 464.5 254.5 480.0 254.0" fill="none" stroke="#343a40" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <path d="M 471.0 258.3 L 480.0 254.0 L 471.0 249.6" fill="none" stroke="#343a40" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 678.0 254.0 Q 693.0 254.7 708.0 254.0" fill="none" stroke="#343a40" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 678.5 254.4 Q 692.5 255.3 708.0 254.0" fill="none" stroke="#343a40" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <path d="M 699.2 258.7 L 708.0 254.0 L 698.8 250.1" fill="none" stroke="#343a40" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 460.0 308.0 Q 459.5 320.0 460.0 332.0" fill="none" stroke="#2b8a3e" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 460.5 308.4 Q 459.0 320.6 460.0 332.0" fill="none" stroke="#2b8a3e" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <path d="M 455.3 323.2 L 460.0 332.0 L 464.0 322.8" fill="none" stroke="#2b8a3e" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 684.0 164.0 Q 631.2 179.7 580.0 200.0" fill="none" stroke="#d9480f" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M 684.5 164.4 Q 630.7 180.3 580.0 200.0" fill="none" stroke="#d9480f" stroke-width="1.1" stroke-linecap="round" opacity="0.58" stroke-dasharray="7 5"/>
+  <path d="M 586.8 192.6 L 580.0 200.0 L 590.0 200.7" fill="none" stroke="#d9480f" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="615.2" y="171.0" width="97.6" height="21" rx="6" fill="#fff9db" stroke="#d9480f" stroke-width="1.0" opacity="0.96"/>
+  <text x="664.0" y="185.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.2" font-weight="600" fill="#d9480f">Guarded here</text>
+</svg>

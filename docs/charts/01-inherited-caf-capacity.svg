@@ -43,7 +43,7 @@
   <text x="820.1" y="247" text-anchor="middle" class="val-light">15 (11.9%)</text>
   <rect x="870.5" y="224" width="12.0" height="38" rx="4" fill="#0F766E"/>
   <line x1="36" y1="270" x2="769.6" y2="270" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3"/>
-  <text x="402.8" y="286" text-anchor="middle" class="val" fill="#92400E">109/126 (86.5%) weak repos have 0 or 1 human carrying >=50% of commits — only 2 (1.6%) have CAF >= 3</text>
+  <text x="402.8" y="286" text-anchor="middle" class="val" fill="#92400E">109/126 (86.5%) weak repos have 0 or 1 human carrying >=50% of commits, while only 2 (1.6%) have CAF >= 3</text>
   <line x1="36" y1="308" x2="884" y2="308" stroke="#E5E2DC" stroke-width="1"/>
   <text x="36" y="330" class="sec">Share of Weak (&lt; 5.0) Repos at CAF &lt;= 1 by Ecosystem (SQLite: caf_capacity_by_weakness_and_ecosystem)</text>
   <rect x="36" y="344" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
@@ -74,5 +74,5 @@
   <rect x="698" y="376" width="172.0" height="8" rx="4" fill="#D97706"/>
   <text x="698" y="402" class="small">Weak CAF&lt;=1: 5/5 repos</text>
   <text x="698" y="417" class="small">Total: 27 · Archived: 0</text>
-  <text x="36" y="452" class="foot">Source: inherited-risk-multi-eco offline SQLite warehouse (data/repo_capacity_truth.csv). Exact CHAOSS CAF method aligned with Salkimmich/cybersecurity-2026-review (Dec 2026).</text>
+  <text x="36" y="452" class="foot">Source: inherited-risk-multi-eco offline SQLite warehouse (data/repo_capacity_truth.csv) · CHAOSS CAF method aligned with Salkimmich/cybersecurity-2026-review.</text>
 </svg>

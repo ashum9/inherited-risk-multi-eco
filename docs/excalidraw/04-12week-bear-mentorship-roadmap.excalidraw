@@ -1,0 +1,333 @@
+{
+  "appState": {
+    "gridSize": 20,
+    "viewBackgroundColor": "#fdfcf8"
+  },
+  "elements": [
+    {
+      "angle": 0,
+      "backgroundColor": "#f8f9fa",
+      "fillStyle": "hachure",
+      "height": 142,
+      "id": "rect-b4-w1",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 98238,
+      "strokeColor": "#495057",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 194,
+      "x": 24,
+      "y": 92
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 122,
+      "id": "txt-b4-w1",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 415105,
+      "strokeColor": "#212529",
+      "strokeWidth": 1,
+      "text": "Weeks 1 to 4\nAgree sample (N=120 to 200+)\nLock runtime vs dev scope\nSign off 5 design choices\nMerge protocol & license PR",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 174,
+      "x": 34,
+      "y": 102
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "height": 142,
+      "id": "rect-b4-w2",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 455158,
+      "strokeColor": "#1971c2",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 200,
+      "x": 250,
+      "y": 92
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 122,
+      "id": "txt-b4-w2",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 653354,
+      "strokeColor": "#1864ab",
+      "strokeWidth": 1,
+      "text": "Weeks 5 & 6 (Midterm)\nLockfile -> Syft (CDX 1.6)\n(name, ver) set parity (#115)\nLive canonical Scorecard (-1)\n?go-get=1 & freeze SHA-256",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 180,
+      "x": 260,
+      "y": 102
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "hachure",
+      "height": 142,
+      "id": "rect-b4-w3",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 358046,
+      "strokeColor": "#6741d9",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 200,
+      "x": 482,
+      "y": 92
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 122,
+      "id": "txt-b4-w3",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 757766,
+      "strokeColor": "#5f3dc4",
+      "strokeWidth": 1,
+      "text": "Weeks 7 & 8\nIngest into GUAC main (#3361)\nGuard #116 & git:// & /tree/\nAlias-deduped OSV join\nFirst Q1/Q2/Q3 [floor, ceil]",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 180,
+      "x": 492,
+      "y": 102
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "height": 142,
+      "id": "rect-b4-w4",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 807124,
+      "strokeColor": "#2f9e44",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 182,
+      "x": 714,
+      "y": 92
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 122,
+      "id": "txt-b4-w4",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 483551,
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 1,
+      "text": "Weeks 9 to 12\nCHAOSS CAF + govulncheck\nSensitivity (4..8, #38 LOO)\n2-wk courtesy notices first\nCC BY 4.0 + GUIDE.md + talk",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 162,
+      "x": 724,
+      "y": 102
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#fff9db",
+      "fillStyle": "hachure",
+      "height": 48,
+      "id": "rect-b4-note",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 306646,
+      "strokeColor": "#e67700",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 872,
+      "x": 24,
+      "y": 254
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 28,
+      "id": "txt-b4-note",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 19880,
+      "strokeColor": "#d9480f",
+      "strokeWidth": 1,
+      "text": "Co-Mentee Pair Workflow + Zero-API Replay + Public OSV Disclosure Discipline\nBoth mentees cross-check GUAC GraphQL vs SQLite counts; zero LLM inference in measurement; private vendor alerts only if new bugs surface",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 852,
+      "x": 34,
+      "y": 264
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-b4-a1",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 714040,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 32,
+      "x": 218,
+      "y": 163
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-b4-a2",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 281610,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 32,
+      "x": 450,
+      "y": 163
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-b4-a3",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 66625,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 32,
+      "x": 682,
+      "y": 163
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 20,
+      "id": "arr-b4-a4",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          20
+        ]
+      ],
+      "roughness": 1,
+      "seed": 638322,
+      "startArrowhead": null,
+      "strokeColor": "#d9480f",
+      "strokeStyle": "dashed",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 460,
+      "y": 234
+    }
+  ],
+  "files": {},
+  "source": "https://github.com/ashum9/inherited-risk-multi-eco",
+  "type": "excalidraw",
+  "version": 2
+}

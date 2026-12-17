@@ -9,6 +9,7 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 import statistics
+import textwrap
 from typing import Any
 
 
@@ -111,7 +112,7 @@ def _chart_01_caf_capacity(capacity_truth: dict[str, Any], warehouse_results: di
     )
     s.append(
         f'  <text x="{bar_x + le1_w / 2:.1f}" y="286" text-anchor="middle" class="val" fill="#92400E">'
-        f'{weak_le1}/{n_weak} ({weak_le1_pct:.1f}%) weak repos have 0 or 1 human carrying >=50% of commits — only {b_weak[3]} ({100.0*b_weak[3]/max(n_weak,1):.1f}%) have CAF >= 3</text>'
+        f'{weak_le1}/{n_weak} ({weak_le1_pct:.1f}%) weak repos have 0 or 1 human carrying >=50% of commits, while only {b_weak[3]} ({100.0*b_weak[3]/max(n_weak,1):.1f}%) have CAF >= 3</text>'
     )
 
     # Ecosystem mini-cards at bottom
@@ -139,8 +140,8 @@ def _chart_01_caf_capacity(capacity_truth: dict[str, Any], warehouse_results: di
         )
 
     s.append(
-        '  <text x="36" y="452" class="foot">Source: inherited-risk-multi-eco offline SQLite warehouse (data/repo_capacity_truth.csv). '
-        'Exact CHAOSS CAF method aligned with Salkimmich/cybersecurity-2026-review (Dec 2026).</text>'
+        '  <text x="36" y="452" class="foot">Source: inherited-risk-multi-eco offline SQLite warehouse (data/repo_capacity_truth.csv) · '
+        'CHAOSS CAF method aligned with Salkimmich/cybersecurity-2026-review.</text>'
     )
     s.append("</svg>\n")
     return "\n".join(s)
@@ -179,10 +180,10 @@ def _chart_02_tooling_truth_and_funnel(capacity_truth: dict[str, Any]) -> str:
     s = _svg_open(w, h, "Tooling Truth Distortions and Discovery-vs-Meaning Vulnerability Funnel")
     s.append('  <text x="36" y="34" class="kicker">OPENSSF BEAR · TOOLING TRUTH &amp; DISCOVERY-VS-MEANING FUNNEL</text>')
     kev_pct = 100.0 * kev_n / max(osv_n, 1)
-    s.append(f'  <text x="36" y="60" class="title">Signal Joins Distort Scores — While Only {kev_pct:.1f}% of OSV Hits Are in CISA KEV</text>')
+    s.append(f'  <text x="36" y="60" class="title">Signal Joins Distort Scores, While Only {kev_pct:.1f}% of OSV Hits Are in CISA KEV</text>')
     s.append(
-        '  <text x="36" y="81" class="subtitle">Left: 5 measured data-join &amp; CI-verifiability blind spots across 291 repos / 396 pkgs · '
-        'Right: OSV -> CVE -> govulncheck -> EPSS -> CISA KEV narrowing</text>'
+        '  <text x="36" y="81" class="subtitle">Left: 5 live join &amp; CI blind spots (291 repos / 396 pkgs) · '
+        'Right: OSV -&gt; CVE -&gt; govulncheck -&gt; EPSS -&gt; CISA KEV narrowing</text>'
     )
 
     # Panel containers
@@ -227,7 +228,7 @@ def _chart_02_tooling_truth_and_funnel(capacity_truth: dict[str, Any]) -> str:
         s.append(f'  <rect x="{bx:.1f}" y="{y + 7}" width="{bw:.1f}" height="15" rx="4" fill="{col}"/>')
 
     s.append(
-        '  <text x="494" y="401" class="small">CISA KEV hits: CVE-2026-48710 (starlette@0.38.6) &amp; CVE-2023-44487 (x/net@v0.10.0)</text>'
+        '  <text x="494" y="401" class="small">KEV hits: CVE-2026-48710 (starlette) &amp; CVE-2023-44487 (x/net)</text>'
     )
     s.append(
         f'  <text x="36" y="434" class="foot">Snapshot: {escape(str(capacity_truth.get("snapshot_date", "2026-12-17")))} · '
@@ -247,7 +248,7 @@ def _chart_03_support_quadrants(warehouse_results: dict[str, Any]) -> str:
             "Q3_DOWNSTREAM_UPGRADE_OR_REPLACE",
             "Q3 · Downstream Upgrade / Replace",
             "Dormant (CAF = 0) or Archived Upstream",
-            "No human committed in 12 months. Do NOT spam upstream PRs — fix belongs in downstream upgrades or replacements.",
+            "No human committed in 12 months. Do NOT spam upstream PRs; the fix belongs in downstream upgrades or replacements.",
             "#FEF2F2",
             "#B91C1C",
             36,
@@ -257,7 +258,7 @@ def _chart_03_support_quadrants(warehouse_results: dict[str, Any]) -> str:
             "Q2_SOLO_MAINTAINER_STEWARDSHIP",
             "Q2 · Solo-Maintainer Stewardship",
             "Active Solo Human (CAF = 1)",
-            "One person carries >=50% of commits. Offer funding, co-maintainers, or low-friction opt-in automation — never drive-by shaming.",
+            "One person carries >=50% of commits. Offer funding, co-maintainers, or low-friction opt-in automation, never drive-by shaming.",
             "#FFFBEB",
             "#B45309",
             468,
@@ -277,7 +278,7 @@ def _chart_03_support_quadrants(warehouse_results: dict[str, Any]) -> str:
             "Q4_FIX_OPENSSF_TOOLING",
             "Q4 · Fix OpenSSF Tooling First",
             "Scorecard Blind Spot / Case-404 / Attested -1",
-            "Maintainer already ships provenance or has a real score hidden by lowercase 404. Fix Scorecard / BEAR tooling — don't nag them!",
+            "Maintainer already ships provenance or has a real score hidden by lowercase 404. Fix Scorecard and BEAR tooling rather than nagging them.",
             "#F0FDFA",
             "#0F766E",
             468,
@@ -307,30 +308,9 @@ def _chart_03_support_quadrants(warehouse_results: dict[str, Any]) -> str:
         s.append(f'  <text x="{x + cw - 16}" y="{y + 32}" text-anchor="end" style="font: 700 22px {MONO}; fill: {accent};">{wk}</text>')
         s.append(f'  <text x="{x + cw - 16}" y="{y + 48}" text-anchor="end" class="small">{pct:.1f}% of weak ({al} all)</text>')
 
-        # Simple 2-line wrap for body copy
-        words = body.split()
-        line1, line2 = [], []
-        for wd in words:
-            if len(" ".join(line1 + [wd])) <= 58:
-                line1.append(wd)
-            else:
-                line2.append(wd)
-        s.append(f'  <text x="{x + 18}" y="{y + 78}" class="small" fill="#262624">{escape(" ".join(line1))}</text>')
-        if line2:
-            line2_str = " ".join(line2)
-            # Split into line2 and line3 if still long
-            if len(line2_str) > 62:
-                w2 = line2
-                l2, l3 = [], []
-                for wd in w2:
-                    if len(" ".join(l2 + [wd])) <= 58:
-                        l2.append(wd)
-                    else:
-                        l3.append(wd)
-                s.append(f'  <text x="{x + 18}" y="{y + 95}" class="small" fill="#262624">{escape(" ".join(l2))}</text>')
-                s.append(f'  <text x="{x + 18}" y="{y + 112}" class="small" fill="#262624">{escape(" ".join(l3))}</text>')
-            else:
-                s.append(f'  <text x="{x + 18}" y="{y + 95}" class="small" fill="#262624">{escape(line2_str)}</text>')
+        wrapped = textwrap.wrap(body, width=56)
+        for li, line in enumerate(wrapped[:3]):
+            s.append(f'  <text x="{x + 18}" y="{y + 78 + li * 17}" class="small" fill="#262624">{escape(line)}</text>')
 
     q1_w = int((rows.get("Q1_MULTI_MAINTAINER_HYGIENE_PR") or {}).get("weak_repos_lt5", 0))
     q2_w = int((rows.get("Q2_SOLO_MAINTAINER_STEWARDSHIP") or {}).get("weak_repos_lt5", 0))
@@ -338,8 +318,8 @@ def _chart_03_support_quadrants(warehouse_results: dict[str, Any]) -> str:
     q1_pct = 100.0 * q1_w / max(total_weak, 1)
     q23_pct = 100.0 * (q2_w + q3_w) / max(total_weak, 1)
     s.append(
-        f'  <text x="36" y="426" class="foot">SQLite query: support_quadrant_action_matrix (sql/bear_queries.sql) · '
-        f'Only {q1_pct:.1f}% ({q1_w}/{total_weak}) of weak deps are suitable for upstream PRs; {q23_pct:.1f}% need downstream upgrades or solo stewardship.</text>'
+        f'  <text x="36" y="426" class="foot">SQLite: support_quadrant_action_matrix (sql/bear_queries.sql) · '
+        f'Only {q1_pct:.1f}% ({q1_w}/{total_weak}) fit upstream PRs; {q23_pct:.1f}% need upgrades or solo stewardship.</text>'
     )
     s.append("</svg>\n")
     return "\n".join(s)
